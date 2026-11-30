@@ -1702,22 +1702,26 @@
 
       <!-- Tab 2: All Saved Bills Log, Reprint & Void/Delete -->
       <div id="mgrTabBills" class="card hidden" style="border-top:4px solid #0f766e;">
-        <div class="mgr-filter-bar" style="background:linear-gradient(90deg, #f0fdfa 0%, #ecfdf5 100%); border-color:#99f6e4;">
-          <div class="mgr-filter-group">
+        <div class="mgr-filter-bar" style="background:linear-gradient(90deg, #f0fdfa 0%, #ecfdf5 100%); border-color:#99f6e4; flex-wrap:nowrap; overflow-x:auto; gap:8px; padding:8px 10px;">
+          <div class="mgr-filter-group" style="gap:4px; font-size:0.78rem; white-space:nowrap;">
             <label for="mgrBillStaffFilter">Staff:</label>
-            <select id="mgrBillStaffFilter">
+            <select id="mgrBillStaffFilter" style="padding:5px 6px; font-size:0.78rem;">
               <option value="ALL">All Staff</option>
             </select>
           </div>
-          <div class="mgr-filter-group">
-            <label for="mgrBillDateFilter">Date:</label>
-            <input type="text" id="mgrBillDateFilter" placeholder="dd-mm-yyyy" maxlength="10" inputmode="numeric" style="width:112px;" />
+          <div class="mgr-filter-group" style="gap:4px; font-size:0.78rem; white-space:nowrap;">
+            <label for="mgrBillFromDateFilter">From:</label>
+            <input type="text" id="mgrBillFromDateFilter" placeholder="dd-mm-yyyy" maxlength="10" inputmode="numeric" style="width:96px; padding:5px 5px; font-size:0.78rem; text-align:center;" />
           </div>
-          <div class="mgr-filter-group" style="flex:1; min-width:140px;">
-            <input type="text" id="mgrBillSearchInput" placeholder="Search Est No..." style="width:100%;" />
+          <div class="mgr-filter-group" style="gap:4px; font-size:0.78rem; white-space:nowrap;">
+            <label for="mgrBillToDateFilter">To:</label>
+            <input type="text" id="mgrBillToDateFilter" placeholder="dd-mm-yyyy" maxlength="10" inputmode="numeric" style="width:96px; padding:5px 5px; font-size:0.78rem; text-align:center;" />
           </div>
-          <button type="button" class="mini-btn" id="mgrClearBillFiltersBtn">All 3 Years</button>
-          <button type="button" class="mini-btn" id="mgrExportBillsCsvBtn" style="background:#dcfce7; color:#15803d; border-color:#86efac;">⬇ Export Bills Report (CSV)</button>
+          <div class="mgr-filter-group" style="flex:1; min-width:110px;">
+            <input type="text" id="mgrBillSearchInput" placeholder="Search Est No..." style="width:100%; padding:5px 8px; font-size:0.78rem;" />
+          </div>
+          <button type="button" class="mini-btn" id="mgrClearBillFiltersBtn" style="padding:5px 10px; font-size:0.78rem; white-space:nowrap; flex-shrink:0;">Show All</button>
+          <button type="button" class="mini-btn" id="mgrExportBillsCsvBtn" style="background:#dcfce7; color:#15803d; border-color:#86efac; padding:5px 10px; font-size:0.78rem; white-space:nowrap; flex-shrink:0;">⬇ Export CSV</button>
         </div>
         <div class="mgr-bills-list" id="mgrBillsList"></div>
       </div>
@@ -2024,58 +2028,58 @@
         <button type="button" class="close-btn" id="closeReportsModalBtn">✕</button>
       </div>
 
-      <div class="mgr-filter-bar" style="background:#fffbeb; border-color:#fde68a; margin-bottom:12px;">
-        <div class="mgr-filter-group" style="color:#92400e;">
+      <div class="mgr-filter-bar" style="background:#fffbeb; border-color:#fde68a; margin-bottom:14px; justify-content:center; align-items:center; flex-wrap:nowrap; overflow-x:auto; gap:8px; padding:8px 10px;">
+        <div class="mgr-filter-group" style="color:#92400e; gap:4px; font-size:0.78rem; white-space:nowrap;">
           <label for="reportPeriodTypeSelect">Period:</label>
-          <select id="reportPeriodTypeSelect" style="border-color:#f59e0b;">
-            <option value="daily">Daily (Today)</option>
-            <option value="weekly">Weekly (Last 7 Days)</option>
-            <option value="monthly">Monthly (This Month)</option>
-            <option value="quarterly">Quarterly (Last 3 Months)</option>
-            <option value="halfyearly">Half-Yearly (Last 6 Months)</option>
-            <option value="yearly">Yearly (Last 12 Months)</option>
-            <option value="custom">Custom Dates</option>
+          <select id="reportPeriodTypeSelect" style="border-color:#f59e0b; padding:5px 6px; font-size:0.78rem;">
+            <option value="daily">Daily</option>
+            <option value="weekly">Weekly</option>
+            <option value="monthly">Monthly</option>
+            <option value="quarterly">Quarterly</option>
+            <option value="halfyearly">Half-Yearly</option>
+            <option value="yearly">Yearly</option>
+            <option value="custom">Custom</option>
           </select>
         </div>
-        <div class="mgr-filter-group" style="color:#92400e;">
+        <div class="mgr-filter-group" style="color:#92400e; gap:4px; font-size:0.78rem; white-space:nowrap;">
           <label for="reportFromDateInput">From:</label>
-          <input type="text" id="reportFromDateInput" placeholder="dd-mm-yyyy" maxlength="10" inputmode="numeric" style="width:112px; border-color:#f59e0b;" />
+          <input type="text" id="reportFromDateInput" placeholder="dd-mm-yyyy" maxlength="10" inputmode="numeric" style="width:98px; border-color:#f59e0b; text-align:center; padding:5px 4px; font-size:0.78rem;" />
         </div>
-        <div class="mgr-filter-group" style="color:#92400e;">
+        <div class="mgr-filter-group" style="color:#92400e; gap:4px; font-size:0.78rem; white-space:nowrap;">
           <label for="reportToDateInput">To:</label>
-          <input type="text" id="reportToDateInput" placeholder="dd-mm-yyyy" maxlength="10" inputmode="numeric" style="width:112px; border-color:#f59e0b;" />
+          <input type="text" id="reportToDateInput" placeholder="dd-mm-yyyy" maxlength="10" inputmode="numeric" style="width:98px; border-color:#f59e0b; text-align:center; padding:5px 4px; font-size:0.78rem;" />
         </div>
-        <button type="button" class="mini-btn" id="reportDownloadCsvBtn" style="background:#dcfce7; color:#15803d; border-color:#86efac;">⬇ CSV</button>
+        <button type="button" class="mini-btn" id="reportDownloadCsvBtn" style="background:#dcfce7; color:#15803d; border-color:#86efac; padding:5px 10px; font-size:0.78rem; white-space:nowrap; flex-shrink:0;">⬇ CSV</button>
       </div>
 
-      <div class="mgr-kpi-grid" style="margin-bottom:14px;">
-        <div class="mgr-kpi-card kpi-amber">
+      <div class="mgr-kpi-grid" style="margin-bottom:14px; text-align:center;">
+        <div class="mgr-kpi-card kpi-amber" style="display:flex; flex-direction:column; align-items:center; justify-content:center; text-align:center;">
           <div class="mgr-kpi-label">Total Present Days</div>
           <div class="mgr-kpi-val" id="repTotalPresentDays">0 Days</div>
         </div>
-        <div class="mgr-kpi-card kpi-teal">
+        <div class="mgr-kpi-card kpi-teal" style="display:flex; flex-direction:column; align-items:center; justify-content:center; text-align:center;">
           <div class="mgr-kpi-label">🥇 Most Days Present</div>
           <div class="mgr-kpi-val" id="repTopAttendance" style="font-size:0.98rem;">—</div>
         </div>
-        <div class="mgr-kpi-card kpi-violet">
+        <div class="mgr-kpi-card kpi-violet" style="display:flex; flex-direction:column; align-items:center; justify-content:center; text-align:center;">
           <div class="mgr-kpi-label">🥇 Top Commission</div>
           <div class="mgr-kpi-val" id="repTopCommission" style="font-size:0.98rem;">—</div>
         </div>
-        <div class="mgr-kpi-card kpi-blue">
+        <div class="mgr-kpi-card kpi-blue" style="display:flex; flex-direction:column; align-items:center; justify-content:center; text-align:center;">
           <div class="mgr-kpi-label">🥇 Top Billing Amount</div>
           <div class="mgr-kpi-val" id="repTopBilling" style="font-size:0.98rem;">—</div>
         </div>
       </div>
 
       <div class="mgr-table-wrap">
-        <table class="mgr-table" style="min-width:540px;">
+        <table class="mgr-table" id="repBreakdownTable" style="min-width:540px;">
           <thead>
             <tr>
-              <th>Staff</th>
-              <th>Present Days</th>
-              <th>Bills</th>
-              <th>Billing Amount</th>
-              <th>Commission Earned</th>
+              <th style="text-align:center;">Staff names</th>
+              <th style="text-align:center;">Present Days</th>
+              <th style="text-align:center;">Bills</th>
+              <th style="text-align:center;">Billing Amount</th>
+              <th style="text-align:center;">Commission Earned</th>
             </tr>
           </thead>
           <tbody id="repStaffBreakdownBody"></tbody>
@@ -2933,6 +2937,19 @@
           };
         });
 
+        // Merge attendanceLog across local and cloud
+        const mergedAttLog = {};
+        const allStaffIds = new Set([
+          ...Object.keys((cloudSt && cloudSt.attendanceLog) || {}),
+          ...Object.keys((localSt && localSt.attendanceLog) || {})
+        ]);
+        allStaffIds.forEach((sid) => {
+          const cArr = (cloudSt && cloudSt.attendanceLog && Array.isArray(cloudSt.attendanceLog[sid])) ? cloudSt.attendanceLog[sid] : [];
+          const lArr = (localSt && localSt.attendanceLog && Array.isArray(localSt.attendanceLog[sid])) ? localSt.attendanceLog[sid] : [];
+          mergedAttLog[sid] = Array.from(new Set([...cArr, ...lArr])).sort();
+        });
+        merged.attendanceLog = mergedAttLog;
+
         pruneExpiredThreeYearData(merged);
         rebuildAggregatesFromBills(merged);
         return merged;
@@ -3087,7 +3104,21 @@
         }
       }
 
+      function syncRetentionLabelsAcrossApp() {
+        const yrs = Number(state.retentionYears || DEFAULT_RETENTION_YEARS);
+        const allOpt = document.querySelector('#mgrPeriodModeSelect option[value="all"]');
+        if (allOpt) allOpt.textContent = `All ${yrs} Years`;
+        const retSel = document.getElementById("mgrRetentionYearsSelect");
+        if (retSel) {
+          const strYrs = String(yrs);
+          if (Array.from(retSel.options).some((o) => o.value === strYrs)) {
+            retSel.value = strYrs;
+          }
+        }
+      }
+
       function updateStorageStatusLabel() {
+        syncRetentionLabelsAcrossApp();
         const totalBills = Array.isArray(state.savedBills) ? state.savedBills.length : 0;
         const persistText = persistentStorageGranted ? "Persistent Storage Granted" : "IndexedDB + Local Mirror";
         const yrs = Number(state.retentionYears || DEFAULT_RETENTION_YEARS);
@@ -3190,20 +3221,14 @@
 
       function exportFilteredBillsCsv() {
         const staffFilter = document.getElementById("mgrBillStaffFilter").value;
-        const rawDateFilter = (document.getElementById("mgrBillDateFilter").value || "").trim();
-        const dateFilterKey = parseDDMMYYYYToDateKey(rawDateFilter);
+        const fromDateKey = parseDDMMYYYYToDateKey((document.getElementById("mgrBillFromDateFilter").value || "").trim());
+        const toDateKey = parseDDMMYYYYToDateKey((document.getElementById("mgrBillToDateFilter").value || "").trim());
         const query = (document.getElementById("mgrBillSearchInput").value || "").trim().toLowerCase();
 
         const filtered = state.savedBills.filter((b) => {
           if (staffFilter !== "ALL" && b.staffId !== staffFilter) return false;
-          if (rawDateFilter) {
-            if (dateFilterKey) {
-              if (b.dateKey !== dateFilterKey) return false;
-            } else {
-              const disp = formatDateKeyToDDMMYYYY(b.dateKey, b.displayDate);
-              if (!disp.includes(rawDateFilter)) return false;
-            }
-          }
+          if (fromDateKey && (!b.dateKey || b.dateKey < fromDateKey)) return false;
+          if (toDateKey && (!b.dateKey || b.dateKey > toDateKey)) return false;
           if (query && !(b.estNo || "").toLowerCase().includes(query)) return false;
           return true;
         });
@@ -3237,8 +3262,8 @@
           ]);
         });
 
-        const tag = dateFilter || getTodayKey();
-        const cleanTag = dateFilter ? formatBackupDateTag(new Date(dateFilter + "T00:00:00")) : formatBackupDateTag(new Date());
+        const tagKey = fromDateKey || toDateKey || "";
+        const cleanTag = tagKey ? formatBackupDateTag(new Date(tagKey + "T00:00:00")) : formatBackupDateTag(new Date());
         downloadCsvFile(`SKH-Bills-Report-${cleanTag}.csv`, rows);
         showToast(`Exported ${filtered.length} bills to CSV`);
       }
@@ -4441,7 +4466,8 @@
           state.staff
             .map((s) => `<option value="${escapeHtml(s.id)}">${escapeHtml(s.name)} (${escapeHtml(s.code)})</option>`)
             .join("");
-        document.getElementById("mgrBillDateFilter").value = "";
+        document.getElementById("mgrBillFromDateFilter").value = "";
+        document.getElementById("mgrBillToDateFilter").value = "";
         document.getElementById("mgrBillSearchInput").value = "";
 
         renderHeaderManagerTitle();
@@ -4589,13 +4615,14 @@
       function renderManagerBillsList() {
         const listEl = document.getElementById("mgrBillsList");
         const staffFilter = document.getElementById("mgrBillStaffFilter").value;
-        const rawDateFilter = (document.getElementById("mgrBillDateFilter").value || "").trim();
-        const dateFilter = parseDDMMYYYYToDateKey(rawDateFilter);
+        const fromDateKey = parseDDMMYYYYToDateKey((document.getElementById("mgrBillFromDateFilter").value || "").trim());
+        const toDateKey = parseDDMMYYYYToDateKey((document.getElementById("mgrBillToDateFilter").value || "").trim());
         const query = (document.getElementById("mgrBillSearchInput").value || "").trim().toLowerCase();
 
         const filtered = state.savedBills.filter((b) => {
           if (staffFilter !== "ALL" && b.staffId !== staffFilter) return false;
-          if (dateFilter && b.dateKey !== dateFilter) return false;
+          if (fromDateKey && (!b.dateKey || b.dateKey < fromDateKey)) return false;
+          if (toDateKey && (!b.dateKey || b.dateKey > toDateKey)) return false;
           if (query && !(b.estNo || "").toLowerCase().includes(query)) return false;
           return true;
         });
@@ -5062,14 +5089,16 @@
           .map(
             (st) => `
             <tr>
-              <td>
-                <span class="mgr-staff-chip" style="background:${st.color};">${escapeHtml(st.name)}</span>
-                <span style="color:var(--muted); font-size:0.78rem; font-weight:700; margin-left:4px;">(${escapeHtml(st.code)})</span>
+              <td style="text-align:center;">
+                <div style="display:inline-flex; align-items:center; justify-content:center; gap:6px;">
+                  <span class="mgr-staff-chip" style="background:${st.color};">${escapeHtml(st.name)}</span>
+                  <span style="color:var(--muted); font-size:0.78rem; font-weight:700;">(${escapeHtml(st.code)})</span>
+                </div>
               </td>
-              <td><strong>${st.presentDays} days</strong></td>
-              <td><strong>${st.billsCount}</strong></td>
-              <td><strong style="color:#1e3a8a;">${formatMoney(st.billingAmount)}</strong></td>
-              <td style="color:var(--success); font-weight:900;">${formatMoney(st.commissionEarned)}</td>
+              <td style="text-align:center;"><strong>${st.presentDays} days</strong></td>
+              <td style="text-align:center;"><strong>${st.billsCount}</strong></td>
+              <td style="text-align:center;"><strong style="color:#1e3a8a;">${formatMoney(st.billingAmount)}</strong></td>
+              <td style="text-align:center; color:var(--success); font-weight:900;">${formatMoney(st.commissionEarned)}</td>
             </tr>`
           )
           .join("");
@@ -5219,10 +5248,19 @@
         window.addEventListener("touchstart", armHistoryGuardOnFirstGesture, { once: true, capture: true, passive: true });
         window.addEventListener("keydown", armHistoryGuardOnFirstGesture, { once: true, capture: true });
 
+        window.addEventListener("pageshow", () => {
+          if (!isExitingApp) {
+            pushHistoryGuardState();
+          }
+        });
+
         window.addEventListener("popstate", () => {
           if (isExitingApp) return;
-          // Re-arm history guard so Android/Chrome never closes the app without confirmation
-          pushHistoryGuardState();
+          // Always re-arm history guard immediately so Android/PWA back gesture stays inside the app until confirmed
+          try {
+            historyGuardCount += 1;
+            window.history.pushState({ skhPosGuard: historyGuardCount }, "", window.location.href);
+          } catch (err) {}
 
           const discOpen = !document.getElementById("discountModal").classList.contains("hidden");
           const printOpen = !document.getElementById("printModal").classList.contains("hidden");
@@ -5373,14 +5411,17 @@
         });
 
         document.getElementById("mgrBillStaffFilter").addEventListener("change", renderManagerBillsList);
-        attachDDMMYYYYMask(document.getElementById("mgrBillDateFilter"), renderManagerBillsList);
+        attachDDMMYYYYMask(document.getElementById("mgrBillFromDateFilter"), renderManagerBillsList);
+        attachDDMMYYYYMask(document.getElementById("mgrBillToDateFilter"), renderManagerBillsList);
         document.getElementById("mgrBillSearchInput").addEventListener("input", renderManagerBillsList);
         document.getElementById("mgrClearBillFiltersBtn").addEventListener("click", () => {
           document.getElementById("mgrBillStaffFilter").value = "ALL";
-          document.getElementById("mgrBillDateFilter").value = "";
+          document.getElementById("mgrBillFromDateFilter").value = "";
+          document.getElementById("mgrBillToDateFilter").value = "";
           document.getElementById("mgrBillSearchInput").value = "";
           renderManagerBillsList();
         });
+
 
         // Staff Management Modal Events
         function closeStaffManagementModal() {
