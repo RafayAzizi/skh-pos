@@ -1214,14 +1214,24 @@
     }
 
     .mgr-staff-chip {
-      display: inline-block;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      width: 124px;
+      min-width: 124px;
+      height: 28px;
       color: #ffffff;
-      font-weight: 900;
-      font-size: 0.8rem;
-      padding: 3px 9px;
+      font-weight: 800;
+      font-size: 0.78rem;
+      padding: 0 8px;
       border-radius: 8px;
       text-transform: uppercase;
-      letter-spacing: 0.3px;
+      letter-spacing: 0.4px;
+      text-align: center;
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+      box-shadow: 0 2px 6px rgba(15, 23, 42, 0.14);
     }
 
     .mgr-rate-input {
@@ -1624,7 +1634,9 @@
       <div class="mgr-tabs">
         <button type="button" class="mgr-tab-btn active" data-mgr-tab="overview">📊 Sales &amp; Staff Overview</button>
         <button type="button" class="mgr-tab-btn" data-mgr-tab="bills">🧾 Saved Bills</button>
-        <button type="button" class="mgr-tab-btn" data-mgr-tab="settings">⚙ POS Settings &amp; 3-Year Backup</button>
+        <button type="button" class="mgr-tab-btn" data-mgr-tab="settings">⚙ Security &amp; Backup</button>
+        <button type="button" class="mgr-tab-btn" id="mgrTopStaffMgmtBtn" style="background:#f5f3ff; color:#5b21b6; border-color:#c4b5fd;">👥 Staff Management</button>
+        <button type="button" class="mgr-tab-btn" id="mgrTopReportsBtn" style="background:#fef3c7; color:#92400e; border-color:#fcd34d;">🏆 Reports</button>
       </div>
 
       <!-- Tab 1: Shop Overview & Staff-Wise Performance (No Total Quantity KPI) -->
@@ -1724,15 +1736,7 @@
           </div>
         </div>
 
-        <div class="backup-box" style="border-color:#c4b5fd; background:#f5f3ff; margin-bottom:16px;">
-          <div class="backup-title" style="color:#5b21b6;">👥 Staff Management</div>
-          <div class="backup-status" style="color:#4c1d95;">
-            Manage staff names, login IDs/codes, login passwords, commission %, and password resets in one place.
-          </div>
-          <button type="button" class="btn-primary" id="openStaffManagementModalBtn" style="width:100%; background:#7c3aed; grid-column:auto;">
-            👥 Open Staff Management
-          </button>
-        </div>
+
 
         <div style="border-top:1px solid var(--border); padding-top:14px; margin-bottom:14px;">
           <div class="card-title" style="margin-bottom:8px; font-size:0.95rem;">
@@ -1771,8 +1775,16 @@
         </div>
 
         <div class="backup-box">
-          <div class="backup-title">Transfer to Mobile &amp; 3-Year Backup (1,095 Days)</div>
+          <div class="backup-title">Transfer to Mobile &amp; Multi-Year Backup</div>
           <div class="backup-status" id="mgrBackupStatusText">3-Year Retention Active</div>
+          <div style="display:flex; align-items:center; gap:8px; flex-wrap:wrap; margin-bottom:10px;">
+            <label for="mgrRetentionYearsSelect" style="font-size:0.8rem; font-weight:800; color:#334155;">Data Retention Period:</label>
+            <select id="mgrRetentionYearsSelect" style="padding:5px 9px; border:1px solid #cbd5e1; border-radius:7px; font-weight:800; font-size:0.82rem; background:#ffffff;">
+              <option value="3">3 Years (1,095 Days)</option>
+              <option value="5">5 Years (1,825 Days)</option>
+              <option value="10">10 Years (3,650 Days)</option>
+            </select>
+          </div>
           <div class="backup-actions-3">
             <button type="button" class="btn-primary" id="mgrExportPortableHtmlBtn" style="padding:9px 8px; font-size:0.82rem; grid-column:auto;">📱 Save App + Data (.html)</button>
             <button type="button" class="btn-secondary" id="mgrExportBackupBtn" style="padding:9px 8px; font-size:0.82rem;">⬇ Export Data (.json)</button>
@@ -1943,26 +1955,38 @@
 
   <!-- Staff Management Modal (Manager Only) -->
   <div class="modal-backdrop hidden" id="staffManagementModal">
-    <div class="modal-box" style="max-width:620px;">
+    <div class="modal-box" style="max-width:660px;">
       <div class="modal-header">
         <div>
           <div class="modal-title" style="color:#5b21b6;">👥 Staff Management</div>
           <div style="font-size:0.76rem; color:var(--muted); font-weight:600; margin-top:2px;">
-            Edit staff names, login IDs/codes, passwords &amp; commission %. Leave password blank for direct access.
+            Create, edit, or delete staff members, assign login IDs/codes, passwords &amp; commission %.
           </div>
         </div>
         <button type="button" class="close-btn" id="closeStaffManagementBtn">✕</button>
       </div>
 
+      <!-- Create New Staff Bar -->
+      <div style="background:#f5f3ff; border:1px solid #ddd6fe; border-radius:11px; padding:10px; margin-bottom:12px;">
+        <div style="font-size:0.8rem; font-weight:800; color:#5b21b6; margin-bottom:6px;">+ Create New Staff</div>
+        <div style="display:flex; gap:6px; flex-wrap:wrap; align-items:center;">
+          <input type="text" id="newStaffNameInput" class="form-control" placeholder="Staff Name" style="flex:1.4; min-width:120px; padding:7px 9px; font-size:0.85rem; background:#ffffff;" />
+          <input type="text" id="newStaffCodeInput" class="form-control" placeholder="Code (e.g. MK)" maxlength="8" style="width:84px; padding:7px 8px; font-size:0.85rem; text-transform:uppercase; background:#ffffff;" />
+          <input type="text" id="newStaffPassInput" class="form-control" placeholder="Password (opt)" style="width:110px; padding:7px 8px; font-size:0.85rem; background:#ffffff;" />
+          <input type="number" id="newStaffRateInput" class="form-control" placeholder="Com %" value="1" min="0" max="100" step="0.5" style="width:72px; padding:7px 8px; font-size:0.85rem; background:#ffffff;" />
+          <button type="button" class="btn-resume" id="mgrCreateStaffBtn" style="background:#7c3aed; padding:8px 12px;">+ Add Staff</button>
+        </div>
+      </div>
+
       <div style="overflow-x:auto; border:1px solid var(--border); border-radius:10px; margin-bottom:12px;">
-        <table class="staff-settings-table" style="min-width:480px; margin-top:0;">
+        <table class="staff-settings-table" style="min-width:520px; margin-top:0;">
           <thead>
             <tr style="background:#f8fafc;">
               <th style="padding-left:8px;">Name</th>
-              <th style="width:82px;">ID / Code</th>
-              <th style="width:120px;">Password</th>
-              <th style="width:72px;">Com %</th>
-              <th style="width:68px;">Reset</th>
+              <th style="width:78px;">ID / Code</th>
+              <th style="width:112px;">Password</th>
+              <th style="width:66px;">Com %</th>
+              <th style="width:118px;">Actions</th>
             </tr>
           </thead>
           <tbody id="mgrStaffEditRows"></tbody>
@@ -1983,6 +2007,79 @@
         <button type="button" class="mini-btn del" id="mgrResetAllStaffPassBtn" style="padding:10px 12px; font-size:0.84rem;">🔄 Reset All Passwords</button>
         <button type="button" class="btn-secondary" id="cancelStaffManagementBtn" style="flex:1; padding:10px;">Close</button>
         <button type="button" class="btn-primary" id="mgrSaveStaffMgmtBtn" style="flex:1.4; padding:10px; background:#7c3aed; grid-column:auto;">Save Staff Details</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Performance & Reward Reports Modal (Manager Only) -->
+  <div class="modal-backdrop hidden" id="performanceReportsModal">
+    <div class="modal-box" style="max-width:720px;">
+      <div class="modal-header">
+        <div>
+          <div class="modal-title" style="color:#92400e;">🏆 Staff Performance &amp; Reward Reports</div>
+          <div style="font-size:0.76rem; color:var(--muted); font-weight:600; margin-top:2px;">
+            Select period or custom dates to view present days, top attendance, top commission &amp; top billing.
+          </div>
+        </div>
+        <button type="button" class="close-btn" id="closeReportsModalBtn">✕</button>
+      </div>
+
+      <div class="mgr-filter-bar" style="background:#fffbeb; border-color:#fde68a; margin-bottom:12px;">
+        <div class="mgr-filter-group" style="color:#92400e;">
+          <label for="reportPeriodTypeSelect">Period:</label>
+          <select id="reportPeriodTypeSelect" style="border-color:#f59e0b;">
+            <option value="daily">Daily (Today)</option>
+            <option value="weekly">Weekly (Last 7 Days)</option>
+            <option value="monthly">Monthly (This Month)</option>
+            <option value="quarterly">Quarterly (Last 3 Months)</option>
+            <option value="halfyearly">Half-Yearly (Last 6 Months)</option>
+            <option value="yearly">Yearly (Last 12 Months)</option>
+            <option value="custom">Custom Dates</option>
+          </select>
+        </div>
+        <div class="mgr-filter-group" style="color:#92400e;">
+          <label for="reportFromDateInput">From:</label>
+          <input type="text" id="reportFromDateInput" placeholder="dd-mm-yyyy" maxlength="10" inputmode="numeric" style="width:112px; border-color:#f59e0b;" />
+        </div>
+        <div class="mgr-filter-group" style="color:#92400e;">
+          <label for="reportToDateInput">To:</label>
+          <input type="text" id="reportToDateInput" placeholder="dd-mm-yyyy" maxlength="10" inputmode="numeric" style="width:112px; border-color:#f59e0b;" />
+        </div>
+        <button type="button" class="mini-btn" id="reportDownloadCsvBtn" style="background:#dcfce7; color:#15803d; border-color:#86efac;">⬇ CSV</button>
+      </div>
+
+      <div class="mgr-kpi-grid" style="margin-bottom:14px;">
+        <div class="mgr-kpi-card kpi-amber">
+          <div class="mgr-kpi-label">Total Present Days</div>
+          <div class="mgr-kpi-val" id="repTotalPresentDays">0 Days</div>
+        </div>
+        <div class="mgr-kpi-card kpi-teal">
+          <div class="mgr-kpi-label">🥇 Most Days Present</div>
+          <div class="mgr-kpi-val" id="repTopAttendance" style="font-size:0.98rem;">—</div>
+        </div>
+        <div class="mgr-kpi-card kpi-violet">
+          <div class="mgr-kpi-label">🥇 Top Commission</div>
+          <div class="mgr-kpi-val" id="repTopCommission" style="font-size:0.98rem;">—</div>
+        </div>
+        <div class="mgr-kpi-card kpi-blue">
+          <div class="mgr-kpi-label">🥇 Top Billing Amount</div>
+          <div class="mgr-kpi-val" id="repTopBilling" style="font-size:0.98rem;">—</div>
+        </div>
+      </div>
+
+      <div class="mgr-table-wrap">
+        <table class="mgr-table" style="min-width:540px;">
+          <thead>
+            <tr>
+              <th>Staff</th>
+              <th>Present Days</th>
+              <th>Bills</th>
+              <th>Billing Amount</th>
+              <th>Commission Earned</th>
+            </tr>
+          </thead>
+          <tbody id="repStaffBreakdownBody"></tbody>
+        </table>
       </div>
     </div>
   </div>
@@ -2017,8 +2114,16 @@
       const IDB_VERSION = 1;
       const IDB_STORE = "pos_archive";
       const IDB_RECORD_KEY = "main_state";
-      const RETENTION_DAYS = 1095;
-      const RETENTION_MS = RETENTION_DAYS * 24 * 60 * 60 * 1000;
+      const DEFAULT_RETENTION_YEARS = 3;
+      function getRetentionDays() {
+        const yrs = (typeof state !== "undefined" && state && Number.isFinite(Number(state.retentionYears)) && Number(state.retentionYears) > 0)
+          ? Number(state.retentionYears)
+          : DEFAULT_RETENTION_YEARS;
+        return Math.round(yrs * 365);
+      }
+      function getRetentionMs() {
+        return getRetentionDays() * 24 * 60 * 60 * 1000;
+      }
 
       // 10 solid full-color themes matching the 10 staff members
       const STAFF_THEMES = [
@@ -2314,14 +2419,28 @@
         return memoryStore.data || null;
       }
 
+      const SAFETY_SNAPSHOT_KEY = "shanti_kangan_hall_pos_safety_snapshot_v1";
+      const CLOUD_URL_MIRROR_KEY = "skh_pos_cloud_url_mirror_v1";
+      const CLOUD_KEY_MIRROR_KEY = "skh_pos_cloud_key_mirror_v1";
+
       function writeStorage(payload, preserveTimestamp) {
         if (!preserveTimestamp || !Number.isFinite(Number(payload.updatedAt))) {
           payload.updatedAt = Date.now();
         }
-        payload.retentionDays = RETENTION_DAYS;
+        payload.retentionDays = getRetentionDays();
         memoryStore.data = payload;
         try {
-          window.localStorage.setItem(STORAGE_KEY, JSON.stringify(payload));
+          const serialized = JSON.stringify(payload);
+          window.localStorage.setItem(STORAGE_KEY, serialized);
+          if (payload.cloudSyncUrl && payload.cloudSyncUrl.trim()) {
+            window.localStorage.setItem(CLOUD_URL_MIRROR_KEY, payload.cloudSyncUrl.trim());
+          }
+          if (payload.cloudSyncKey && payload.cloudSyncKey.trim()) {
+            window.localStorage.setItem(CLOUD_KEY_MIRROR_KEY, payload.cloudSyncKey.trim());
+          }
+          if (Array.isArray(payload.savedBills) && payload.savedBills.length > 0) {
+            window.localStorage.setItem(SAFETY_SNAPSHOT_KEY, serialized);
+          }
         } catch (err) {
           // Ignore localStorage quota overflow; IndexedDB stores full 3-year archive
         }
@@ -2440,8 +2559,10 @@
           lastCloudSyncAt: 0,
           updatedAt: 0,
           settingsUpdatedAt: 0,
-          retentionDays: RETENTION_DAYS,
+          retentionYears: DEFAULT_RETENTION_YEARS,
+          retentionDays: DEFAULT_RETENTION_YEARS * 365,
           staff: DEFAULT_STAFF.map((s) => ({ ...s })),
+          attendanceLog: {},
           dailySales: {},
           monthlyCom: {},
           heldBills: {},
@@ -2456,14 +2577,14 @@
         if (typeof dateKey !== "string" || !/^\d{4}-\d{2}-\d{2}$/.test(dateKey)) return true;
         const parsed = Date.parse(dateKey + "T00:00:00");
         if (!Number.isFinite(parsed)) return true;
-        return nowMs - parsed <= RETENTION_MS;
+        return nowMs - parsed <= getRetentionMs();
       }
 
       function isWithinThreeYearsMonthKey(monthKey, nowMs) {
         if (typeof monthKey !== "string" || !/^\d{4}-\d{2}$/.test(monthKey)) return true;
         const parsed = Date.parse(monthKey + "-28T23:59:59");
         if (!Number.isFinite(parsed)) return true;
-        return nowMs - parsed <= RETENTION_MS;
+        return nowMs - parsed <= getRetentionMs();
       }
 
       function pruneExpiredThreeYearData(targetState) {
@@ -2489,7 +2610,7 @@
           targetState.savedBills = targetState.savedBills.filter((bill) => {
             if (!bill || typeof bill !== "object") return false;
             if (Number.isFinite(Number(bill.createdAt))) {
-              return nowMs - Number(bill.createdAt) <= RETENTION_MS;
+              return nowMs - Number(bill.createdAt) <= getRetentionMs();
             }
             if (bill.dateKey) {
               return isWithinThreeYearsDateKey(bill.dateKey, nowMs);
@@ -2516,7 +2637,15 @@
         fresh.lastCloudSyncAt = Number.isFinite(Number(rawObj.lastCloudSyncAt)) ? Number(rawObj.lastCloudSyncAt) : 0;
         fresh.updatedAt = Number.isFinite(Number(rawObj.updatedAt)) ? Number(rawObj.updatedAt) : 0;
         fresh.settingsUpdatedAt = Number.isFinite(Number(rawObj.settingsUpdatedAt)) ? Number(rawObj.settingsUpdatedAt) : 0;
-        fresh.retentionDays = RETENTION_DAYS;
+        const parsedYrs = Number(rawObj.retentionYears);
+        if (Number.isFinite(parsedYrs) && parsedYrs > 0 && parsedYrs <= 50) {
+          fresh.retentionYears = parsedYrs;
+        } else if (Number.isFinite(Number(rawObj.retentionDays)) && Number(rawObj.retentionDays) > 0) {
+          fresh.retentionYears = Math.max(1, Math.round(Number(rawObj.retentionDays) / 365));
+        } else {
+          fresh.retentionYears = DEFAULT_RETENTION_YEARS;
+        }
+        fresh.retentionDays = Math.round(fresh.retentionYears * 365);
         if (Array.isArray(rawObj.deletedBillIds)) {
           fresh.deletedBillIds = rawObj.deletedBillIds.filter((x) => typeof x === "string");
         }
@@ -2552,6 +2681,21 @@
         if (Array.isArray(rawObj.savedBills)) {
           fresh.savedBills = rawObj.savedBills;
         }
+        if (rawObj.attendanceLog && typeof rawObj.attendanceLog === "object") {
+          fresh.attendanceLog = rawObj.attendanceLog;
+        }
+
+        fresh.staff.forEach((s) => {
+          if (!Array.isArray(fresh.attendanceLog[s.id])) {
+            fresh.attendanceLog[s.id] = [];
+          }
+          if (s.lastPresentDate && !fresh.attendanceLog[s.id].includes(s.lastPresentDate)) {
+            fresh.attendanceLog[s.id].push(s.lastPresentDate);
+          }
+          if (s.manualAbsentDate) {
+            fresh.attendanceLog[s.id] = fresh.attendanceLog[s.id].filter((d) => d !== s.manualAbsentDate);
+          }
+        });
 
         pruneExpiredThreeYearData(fresh);
         return fresh;
@@ -2585,6 +2729,28 @@
         }
 
         state = normalizeStateObject(chosen);
+        try {
+          if (!state.cloudSyncUrl) {
+            const mUrl = window.localStorage.getItem(CLOUD_URL_MIRROR_KEY);
+            if (mUrl && mUrl.trim()) state.cloudSyncUrl = mUrl.trim();
+          }
+          if (!state.cloudSyncKey) {
+            const mKey = window.localStorage.getItem(CLOUD_KEY_MIRROR_KEY);
+            if (mKey && mKey.trim()) state.cloudSyncKey = mKey.trim();
+          }
+          if (!Array.isArray(state.savedBills) || state.savedBills.length === 0) {
+            const snapRaw = window.localStorage.getItem(SAFETY_SNAPSHOT_KEY);
+            if (snapRaw) {
+              const snapParsed = JSON.parse(snapRaw);
+              if (snapParsed && Array.isArray(snapParsed.savedBills) && snapParsed.savedBills.length > 0) {
+                const recovered = normalizeStateObject(snapParsed);
+                recovered.cloudSyncUrl = state.cloudSyncUrl || recovered.cloudSyncUrl;
+                recovered.cloudSyncKey = state.cloudSyncKey || recovered.cloudSyncKey;
+                state = recovered;
+              }
+            }
+          }
+        } catch (err) {}
         writeStorage(state, true);
 
         readFromIndexedDB().then((idbSaved) => {
@@ -2924,7 +3090,9 @@
       function updateStorageStatusLabel() {
         const totalBills = Array.isArray(state.savedBills) ? state.savedBills.length : 0;
         const persistText = persistentStorageGranted ? "Persistent Storage Granted" : "IndexedDB + Local Mirror";
-        const msg = `3-Year Retention Active (1,095 Days) • ${totalBills} Saved Bills • ${persistText}`;
+        const yrs = Number(state.retentionYears || DEFAULT_RETENTION_YEARS);
+        const days = getRetentionDays();
+        const msg = `${yrs}-Year Retention Active (${days.toLocaleString()} Days) • ${totalBills} Saved Bills • ${persistText}`;
         const mgrEl = document.getElementById("mgrBackupStatusText");
         if (mgrEl) mgrEl.textContent = msg;
       }
@@ -3118,9 +3286,12 @@
 
       function exportThreeYearBackup() {
         try {
+          const yrs = Number(state.retentionYears || DEFAULT_RETENTION_YEARS);
+          const days = getRetentionDays();
           const payload = {
             app: "Shanti Kangan Hall Retail POS",
-            retentionPolicy: "3-Years (1095 Days)",
+            retentionPolicy: `${yrs}-Years (${days} Days)`,
+            retentionYears: yrs,
             exportedAt: new Date().toISOString(),
             data: state
           };
@@ -3375,6 +3546,9 @@
           staff.manualAbsentDate = "";
           staff.daysPresent = Number(staff.daysPresent || 0) + 1;
           staff.attendanceUpdatedAt = Date.now();
+          if (!state.attendanceLog) state.attendanceLog = {};
+          if (!Array.isArray(state.attendanceLog[staff.id])) state.attendanceLog[staff.id] = [];
+          if (!state.attendanceLog[staff.id].includes(tKey)) state.attendanceLog[staff.id].push(tKey);
           if (!skipSave) {
             saveState();
           }
@@ -4126,19 +4300,30 @@
         document.getElementById("managerLockModal").classList.add("hidden");
       }
 
+      let pendingDeleteStaffIdx = null;
+      let pendingDeleteStaffTimer = null;
+
       function renderManagerStaffEditRows() {
         const tbody = document.getElementById("mgrStaffEditRows");
         if (!tbody) return;
         tbody.innerHTML = state.staff
           .map(
-            (s, i) => `
-            <tr>
-              <td><input type="text" data-mgr-edit-name="${i}" value="${escapeHtml(s.name)}" /></td>
-              <td><input type="text" data-mgr-edit-code="${i}" maxlength="8" value="${escapeHtml(s.loginId || s.code)}" style="text-transform:uppercase;" /></td>
-              <td><input type="text" data-mgr-edit-pass="${i}" value="${escapeHtml(s.password || "")}" placeholder="No password" /></td>
-              <td><input type="number" data-mgr-edit-rate="${i}" min="0" max="100" step="0.5" value="${s.commissionRate}" /></td>
-              <td><button type="button" class="mini-btn del" data-mgr-reset-staff-pass="${i}" title="Clear/Reset this staff member's password">Reset</button></td>
-            </tr>`
+            (s, i) => {
+              const isConfirmDel = pendingDeleteStaffIdx === i;
+              return `
+              <tr>
+                <td><input type="text" data-mgr-edit-name="${i}" value="${escapeHtml(s.name)}" /></td>
+                <td><input type="text" data-mgr-edit-code="${i}" maxlength="8" value="${escapeHtml(s.loginId || s.code)}" style="text-transform:uppercase;" /></td>
+                <td><input type="text" data-mgr-edit-pass="${i}" value="${escapeHtml(s.password || "")}" placeholder="No password" /></td>
+                <td><input type="number" data-mgr-edit-rate="${i}" min="0" max="100" step="0.5" value="${s.commissionRate}" /></td>
+                <td>
+                  <div style="display:flex; gap:4px; align-items:center;">
+                    <button type="button" class="mini-btn" data-mgr-reset-staff-pass="${i}" title="Reset password">Reset</button>
+                    <button type="button" class="mini-btn del" data-mgr-del-staff="${i}" title="Delete staff" style="${isConfirmDel ? "background:var(--danger); color:#ffffff;" : ""}">${isConfirmDel ? "Sure?" : "✕"}</button>
+                  </div>
+                </td>
+              </tr>`;
+            }
           )
           .join("");
 
@@ -4152,7 +4337,36 @@
             if (passInp) passInp.value = "";
             state.settingsUpdatedAt = Date.now();
             saveState();
-            showToast(`Password cleared/reset for ${staff.name}`);
+            showToast(`Password reset for ${staff.name}`);
+          });
+        });
+
+        tbody.querySelectorAll("[data-mgr-del-staff]").forEach((btn) => {
+          btn.addEventListener("click", () => {
+            const idx = Number(btn.getAttribute("data-mgr-del-staff"));
+            if (state.staff.length <= 1) {
+              showToast("At least one staff member must remain");
+              return;
+            }
+            if (pendingDeleteStaffIdx !== idx) {
+              pendingDeleteStaffIdx = idx;
+              if (pendingDeleteStaffTimer) clearTimeout(pendingDeleteStaffTimer);
+              pendingDeleteStaffTimer = setTimeout(() => {
+                pendingDeleteStaffIdx = null;
+                renderManagerStaffEditRows();
+              }, 3500);
+              renderManagerStaffEditRows();
+              return;
+            }
+            const removed = state.staff.splice(idx, 1)[0];
+            pendingDeleteStaffIdx = null;
+            state.settingsUpdatedAt = Date.now();
+            saveState();
+            renderManagerStaffEditRows();
+            if (managerDashboardOpen) {
+              renderManagerOverview();
+            }
+            showToast(`Removed staff ${removed ? removed.name : ""}`);
           });
         });
       }
@@ -4195,6 +4409,17 @@
           document.getElementById("mgrNewPasswordInput").value = "";
           document.getElementById("mgrConfirmPasswordInput").value = "";
           document.getElementById("mgrSecurityMsg").classList.add("hidden");
+          const retSel = document.getElementById("mgrRetentionYearsSelect");
+          if (retSel) {
+            const curYrs = String(state.retentionYears || DEFAULT_RETENTION_YEARS);
+            if (!Array.from(retSel.options).some((o) => o.value === curYrs)) {
+              const opt = document.createElement("option");
+              opt.value = curYrs;
+              opt.textContent = `${curYrs} Years (${Math.round(Number(curYrs) * 365).toLocaleString()} Days)`;
+              retSel.appendChild(opt);
+            }
+            retSel.value = curYrs;
+          }
           renderManagerStaffEditRows();
           updateStorageStatusLabel();
         }
@@ -4723,6 +4948,159 @@
         showToast("Manager password updated");
       }
 
+      function getPresetDateRange(periodType) {
+        const now = new Date();
+        const toKey = getTodayKey(now);
+        const startD = new Date(now.getFullYear(), now.getMonth(), now.getDate());
+
+        if (periodType === "daily") {
+          return { fromKey: toKey, toKey };
+        } else if (periodType === "weekly") {
+          startD.setDate(startD.getDate() - 6);
+        } else if (periodType === "monthly") {
+          startD.setDate(1);
+        } else if (periodType === "quarterly") {
+          startD.setMonth(startD.getMonth() - 2);
+          startD.setDate(1);
+        } else if (periodType === "halfyearly") {
+          startD.setMonth(startD.getMonth() - 5);
+          startD.setDate(1);
+        } else if (periodType === "yearly") {
+          startD.setMonth(startD.getMonth() - 11);
+          startD.setDate(1);
+        }
+
+        return { fromKey: getTodayKey(startD), toKey };
+      }
+
+      let lastReportRowsForCsv = [];
+
+      function computeAndRenderPerformanceReport() {
+        const periodType = document.getElementById("reportPeriodTypeSelect").value || "monthly";
+        const fromInput = document.getElementById("reportFromDateInput");
+        const toInput = document.getElementById("reportToDateInput");
+
+        let fromKey = parseDDMMYYYYToDateKey(fromInput.value || "");
+        let toKey = parseDDMMYYYYToDateKey(toInput.value || "");
+
+        if (periodType !== "custom") {
+          const range = getPresetDateRange(periodType);
+          fromKey = range.fromKey;
+          toKey = range.toKey;
+          fromInput.value = formatDateKeyToDDMMYYYY(fromKey);
+          toInput.value = formatDateKeyToDDMMYYYY(toKey);
+        } else if (!fromKey && !toKey) {
+          const range = getPresetDateRange("monthly");
+          fromKey = range.fromKey;
+          toKey = range.toKey;
+          fromInput.value = formatDateKeyToDDMMYYYY(fromKey);
+          toInput.value = formatDateKeyToDDMMYYYY(toKey);
+        }
+
+        const staffStats = state.staff.map((s, idx) => {
+          const theme = STAFF_THEMES[idx % STAFF_THEMES.length];
+          let billsCount = 0;
+          let billingAmount = 0;
+          let commissionEarned = 0;
+
+          (state.savedBills || []).forEach((b) => {
+            if (b.staffId !== s.id) return;
+            const bKey = b.dateKey || "";
+            if (fromKey && bKey < fromKey) return;
+            if (toKey && bKey > toKey) return;
+            billsCount += 1;
+            billingAmount += Number(b.finalAmount || 0);
+            commissionEarned += Number(b.commissionEarned || 0);
+          });
+
+          const logArr = (state.attendanceLog && Array.isArray(state.attendanceLog[s.id])) ? state.attendanceLog[s.id] : [];
+          let presentDays = 0;
+          if (logArr.length > 0) {
+            presentDays = logArr.filter((dKey) => {
+              if (fromKey && dKey < fromKey) return false;
+              if (toKey && dKey > toKey) return false;
+              return true;
+            }).length;
+          } else if (periodType === "yearly" || (!fromKey && !toKey)) {
+            presentDays = Number(s.daysPresent || 0);
+          }
+
+          return {
+            id: s.id,
+            name: s.name,
+            code: s.code,
+            color: theme.bg,
+            presentDays,
+            billsCount,
+            billingAmount,
+            commissionEarned
+          };
+        });
+
+        let totalPresentAll = 0;
+        let topAtt = null;
+        let topCom = null;
+        let topBill = null;
+
+        staffStats.forEach((st) => {
+          totalPresentAll += st.presentDays;
+          if (!topAtt || st.presentDays > topAtt.presentDays) topAtt = st;
+          if (!topCom || st.commissionEarned > topCom.commissionEarned) topCom = st;
+          if (!topBill || st.billingAmount > topBill.billingAmount) topBill = st;
+        });
+
+        document.getElementById("repTotalPresentDays").textContent = `${totalPresentAll} Days`;
+        document.getElementById("repTopAttendance").textContent =
+          topAtt && topAtt.presentDays > 0 ? `${topAtt.name} (${topAtt.presentDays}d)` : "—";
+        document.getElementById("repTopCommission").textContent =
+          topCom && topCom.commissionEarned > 0 ? `${topCom.name} (${formatMoney(topCom.commissionEarned)})` : "—";
+        document.getElementById("repTopBilling").textContent =
+          topBill && topBill.billingAmount > 0 ? `${topBill.name} (${formatMoney(topBill.billingAmount)})` : "—";
+
+        const tbody = document.getElementById("repStaffBreakdownBody");
+        tbody.innerHTML = staffStats
+          .map(
+            (st) => `
+            <tr>
+              <td>
+                <span class="mgr-staff-chip" style="background:${st.color};">${escapeHtml(st.name)}</span>
+                <span style="color:var(--muted); font-size:0.78rem; font-weight:700; margin-left:4px;">(${escapeHtml(st.code)})</span>
+              </td>
+              <td><strong>${st.presentDays} days</strong></td>
+              <td><strong>${st.billsCount}</strong></td>
+              <td><strong style="color:#1e3a8a;">${formatMoney(st.billingAmount)}</strong></td>
+              <td style="color:var(--success); font-weight:900;">${formatMoney(st.commissionEarned)}</td>
+            </tr>`
+          )
+          .join("");
+
+        const fromDisp = fromKey ? formatDateKeyToDDMMYYYY(fromKey) : "Start";
+        const toDisp = toKey ? formatDateKeyToDDMMYYYY(toKey) : "End";
+        lastReportRowsForCsv = [
+          ["Business", state.businessName, "Period", periodType.toUpperCase(), "Range", `${fromDisp} to ${toDisp}`],
+          [],
+          ["Staff Name", "Code", "Present Days", "Bills Count", "Billing Amount (INR)", "Commission Earned (INR)"],
+          ...staffStats.map((st) => [
+            st.name,
+            st.code,
+            st.presentDays,
+            st.billsCount,
+            st.billingAmount.toFixed(2),
+            st.commissionEarned.toFixed(2)
+          ])
+        ];
+      }
+
+      function openPerformanceReportsModal() {
+        document.getElementById("reportPeriodTypeSelect").value = "monthly";
+        computeAndRenderPerformanceReport();
+        document.getElementById("performanceReportsModal").classList.remove("hidden");
+      }
+
+      function closePerformanceReportsModal() {
+        document.getElementById("performanceReportsModal").classList.add("hidden");
+      }
+
       function bindEvents() {
         let exitConfirmAction = null;
         let isExitingApp = false;
@@ -4852,6 +5230,7 @@
           const staffLoginOpen = !document.getElementById("staffLoginModal").classList.contains("hidden");
           const editBillOpen = !document.getElementById("editSavedBillModal").classList.contains("hidden");
           const staffMgmtOpen = !document.getElementById("staffManagementModal").classList.contains("hidden");
+          const reportsOpen = !document.getElementById("performanceReportsModal").classList.contains("hidden");
           const exitModalOpen = !document.getElementById("exitConfirmModal").classList.contains("hidden");
 
           if (exitModalOpen) {
@@ -4862,10 +5241,11 @@
             closeEstimationPreviewWithoutClearing();
             return;
           }
-          if (discOpen || mgrLockOpen || staffLoginOpen || editBillOpen || staffMgmtOpen) {
+          if (discOpen || mgrLockOpen || staffLoginOpen || editBillOpen || staffMgmtOpen || reportsOpen) {
             document.getElementById("discountModal").classList.add("hidden");
             document.getElementById("managerLockModal").classList.add("hidden");
             document.getElementById("staffManagementModal").classList.add("hidden");
+            document.getElementById("performanceReportsModal").classList.add("hidden");
             closeStaffLoginModal();
             closeSavedBillEditor();
             return;
@@ -5008,10 +5388,90 @@
           document.getElementById("staffManagementModal").classList.add("hidden");
         }
 
-        document.getElementById("openStaffManagementModalBtn").addEventListener("click", () => {
+        function openStaffManagementModal() {
+          pendingDeleteStaffIdx = null;
           document.getElementById("resetAllStaffPassConfirmBar").classList.add("hidden");
+          document.getElementById("newStaffNameInput").value = "";
+          document.getElementById("newStaffCodeInput").value = "";
+          document.getElementById("newStaffPassInput").value = "";
+          document.getElementById("newStaffRateInput").value = "1";
           renderManagerStaffEditRows();
           document.getElementById("staffManagementModal").classList.remove("hidden");
+        }
+
+        document.getElementById("mgrTopStaffMgmtBtn").addEventListener("click", openStaffManagementModal);
+        document.getElementById("mgrTopReportsBtn").addEventListener("click", openPerformanceReportsModal);
+
+        document.getElementById("mgrCreateStaffBtn").addEventListener("click", () => {
+          const nameVal = (document.getElementById("newStaffNameInput").value || "").trim();
+          if (!nameVal) {
+            showToast("Enter a staff name first");
+            return;
+          }
+          const rawCode = (document.getElementById("newStaffCodeInput").value || "").trim().toUpperCase();
+          const autoCode = rawCode || nameVal.replace(/[^A-Za-z]/g, "").slice(0, 2).toUpperCase() || `S${state.staff.length + 1}`;
+          const passVal = (document.getElementById("newStaffPassInput").value || "").trim();
+          const rateNum = parseFloat(document.getElementById("newStaffRateInput").value);
+          const commissionRate = Number.isFinite(rateNum) && rateNum >= 0 ? rateNum : 1;
+
+          const newStaff = {
+            id: "s_" + Date.now() + "_" + Math.random().toString(36).slice(2, 5),
+            name: nameVal,
+            code: autoCode.slice(0, 4),
+            loginId: autoCode.slice(0, 8),
+            password: passVal,
+            commissionRate,
+            billSeq: 1,
+            daysPresent: 0,
+            lastPresentDate: "",
+            manualAbsentDate: "",
+            attendanceUpdatedAt: 0
+          };
+
+          state.staff.push(newStaff);
+          if (!state.attendanceLog) state.attendanceLog = {};
+          state.attendanceLog[newStaff.id] = [];
+          state.settingsUpdatedAt = Date.now();
+          saveState();
+
+          document.getElementById("newStaffNameInput").value = "";
+          document.getElementById("newStaffCodeInput").value = "";
+          document.getElementById("newStaffPassInput").value = "";
+          document.getElementById("newStaffRateInput").value = "1";
+
+          renderManagerStaffEditRows();
+          if (managerDashboardOpen) {
+            renderManagerOverview();
+          }
+          showToast(`Added staff ${newStaff.name} (${newStaff.code}) ✓`);
+        });
+
+        document.getElementById("closeReportsModalBtn").addEventListener("click", closePerformanceReportsModal);
+        document.getElementById("performanceReportsModal").addEventListener("click", (e) => {
+          if (e.target && e.target.id === "performanceReportsModal") closePerformanceReportsModal();
+        });
+        document.getElementById("reportPeriodTypeSelect").addEventListener("change", computeAndRenderPerformanceReport);
+        attachDDMMYYYYMask(document.getElementById("reportFromDateInput"), () => {
+          document.getElementById("reportPeriodTypeSelect").value = "custom";
+          computeAndRenderPerformanceReport();
+        });
+        attachDDMMYYYYMask(document.getElementById("reportToDateInput"), () => {
+          document.getElementById("reportPeriodTypeSelect").value = "custom";
+          computeAndRenderPerformanceReport();
+        });
+        document.getElementById("reportFromDateInput").addEventListener("change", () => {
+          document.getElementById("reportPeriodTypeSelect").value = "custom";
+          computeAndRenderPerformanceReport();
+        });
+        document.getElementById("reportToDateInput").addEventListener("change", () => {
+          document.getElementById("reportPeriodTypeSelect").value = "custom";
+          computeAndRenderPerformanceReport();
+        });
+        document.getElementById("reportDownloadCsvBtn").addEventListener("click", () => {
+          if (!lastReportRowsForCsv || lastReportRowsForCsv.length === 0) return;
+          const pType = document.getElementById("reportPeriodTypeSelect").value || "report";
+          downloadCsvFile(`SKH-Reward-Report-${pType}-${formatBackupDateTag(new Date())}.csv`, lastReportRowsForCsv);
+          showToast("Reward report CSV downloaded ✓");
         });
         document.getElementById("closeStaffManagementBtn").addEventListener("click", closeStaffManagementModal);
         document.getElementById("cancelStaffManagementBtn").addEventListener("click", closeStaffManagementModal);
@@ -5123,6 +5583,15 @@
           pullStateFromGoogleDrive(true);
         });
         document.getElementById("mgrExportPortableHtmlBtn").addEventListener("click", exportPortableHtml);
+        document.getElementById("mgrRetentionYearsSelect").addEventListener("change", (e) => {
+          const chosenYrs = Math.max(1, Math.min(25, parseInt(e.target.value, 10) || 3));
+          state.retentionYears = chosenYrs;
+          state.retentionDays = chosenYrs * 365;
+          state.settingsUpdatedAt = Date.now();
+          saveState();
+          updateStorageStatusLabel();
+          showToast(`Data retention set to ${chosenYrs} years ✓`);
+        });
         document.getElementById("mgrExportBackupBtn").addEventListener("click", exportThreeYearBackup);
 
         // Saved Bill View / Edit / Delete Modal Events
