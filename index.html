@@ -1,0 +1,4650 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Shanti Kangan Hall — Retail POS &amp; Staff Calculation</title>
+  <meta name="theme-color" content="#1e3a8a" />
+  <meta name="mobile-web-app-capable" content="yes" />
+  <meta name="apple-mobile-web-app-capable" content="yes" />
+  <meta name="apple-mobile-web-app-title" content="SKH POS" />
+  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 128 128'%3E%3Cdefs%3E%3ClinearGradient id='g' x1='0' y1='0' x2='1' y2='1'%3E%3Cstop offset='0%25' stop-color='%231d4ed8'/%3E%3Cstop offset='100%25' stop-color='%230f766e'/%3E%3C/linearGradient%3E%3C/defs%3E%3Crect width='128' height='128' rx='26' fill='url(%23g)'/%3E%3Ctext x='64' y='58' text-anchor='middle' font-family='Arial,sans-serif' font-weight='900' font-size='34' fill='%23ffffff'%3ESKH%3C/text%3E%3Ctext x='64' y='92' text-anchor='middle' font-family='Arial,sans-serif' font-weight='800' font-size='22' fill='%2399f6e4'%3EPOS%3C/text%3E%3C/svg%3E" />
+  <style>
+    :root {
+      --bg: #f1f5f9;
+      --surface: #ffffff;
+      --surface-alt: #f8fafc;
+      --text: #0f172a;
+      --muted: #64748b;
+      --border: #e2e8f0;
+      --primary: #1e3a8a;
+      --primary-hover: #172554;
+      --accent: #0f766e;
+      --accent-hover: #115e59;
+      --danger: #dc2626;
+      --danger-soft: #fee2e2;
+      --warning: #b45309;
+      --warning-soft: #fef3c7;
+      --warning-border: #fcd34d;
+      --success: #15803d;
+      --success-soft: #dcfce7;
+      --radius: 14px;
+      --shadow: 0 4px 18px rgba(15, 23, 42, 0.06);
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+      -webkit-tap-highlight-color: transparent;
+    }
+
+    body {
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+      background: var(--bg);
+      color: var(--text);
+      min-height: 100vh;
+      line-height: 1.4;
+      overflow-x: hidden;
+    }
+
+    .hidden {
+      display: none !important;
+    }
+
+    /* Top Header Bar */
+    .topbar {
+      background: var(--surface);
+      border-bottom: 1px solid var(--border);
+      padding: 12px 18px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      position: sticky;
+      top: 0;
+      z-index: 25;
+      box-shadow: 0 2px 10px rgba(15, 23, 42, 0.04);
+    }
+
+    .brand-block {
+      display: flex;
+      flex-direction: column;
+    }
+
+    /* Centered vibrant full-color box for business name on the front screen */
+    .topbar.front-topbar {
+      flex-direction: column;
+      align-items: center;
+      text-align: center;
+      gap: 8px;
+      padding: 14px 18px;
+    }
+
+    .topbar.front-topbar .brand-block {
+      width: 100%;
+      max-width: 440px;
+      align-items: center;
+      background: linear-gradient(135deg, #1d4ed8 0%, #0f766e 100%);
+      border: 2px solid #1e3a8a;
+      border-radius: 16px;
+      padding: 12px 20px;
+      box-shadow: 0 8px 20px rgba(29, 78, 216, 0.24);
+    }
+
+    .topbar.front-topbar .brand-title {
+      color: #ffffff;
+      text-align: center;
+      font-size: 1.38rem;
+      letter-spacing: 0.4px;
+      text-shadow: 0 1px 2px rgba(15, 23, 42, 0.28);
+    }
+
+    .topbar.front-topbar .brand-date {
+      justify-content: center;
+      color: rgba(255, 255, 255, 0.92);
+      margin-top: 5px;
+    }
+
+    .topbar.front-topbar .net-pill {
+      background: #ffffff;
+      color: #0f766e;
+      border-color: #99f6e4;
+    }
+
+    .topbar.front-topbar .net-pill.offline {
+      background: #fef3c7;
+      color: #92400e;
+      border-color: #fcd34d;
+    }
+
+    .brand-title {
+      font-size: 1.24rem;
+      font-weight: 900;
+      letter-spacing: 0.2px;
+      line-height: 1.15;
+      color: var(--primary);
+    }
+
+    .brand-title.staff-active-title {
+      font-size: 1.38rem;
+      text-transform: uppercase;
+      letter-spacing: 0.4px;
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      flex-wrap: wrap;
+    }
+
+    .header-staff-code {
+      font-size: 0.92rem;
+      font-weight: 900;
+      padding: 3px 9px;
+      border-radius: 8px;
+      background: var(--staff-code-bg, #eff6ff);
+      color: var(--staff-code-fg, var(--primary));
+      border: 1.5px solid var(--staff-code-border, #bfdbfe);
+      letter-spacing: 0.5px;
+    }
+
+    .brand-date {
+      font-size: 0.8rem;
+      color: var(--muted);
+      font-weight: 700;
+      margin-top: 3px;
+      display: flex;
+      align-items: center;
+      gap: 7px;
+      flex-wrap: wrap;
+    }
+
+    .net-pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 4px;
+      font-size: 0.72rem;
+      font-weight: 800;
+      padding: 2px 8px;
+      border-radius: 999px;
+      background: var(--success-soft);
+      color: var(--success);
+      border: 1px solid #86efac;
+    }
+
+    .net-pill.offline {
+      background: var(--warning-soft);
+      color: var(--warning);
+      border-color: var(--warning-border);
+    }
+
+    .topbar-actions {
+      display: flex;
+      gap: 8px;
+      align-items: center;
+    }
+
+    .staff-back-btn {
+      background: var(--staff-btn-bg, #1d4ed8);
+      border: 2px solid var(--staff-btn-border, #1e3a8a);
+      color: #ffffff;
+      border-radius: 12px;
+      padding: 12px 22px;
+      min-height: 52px;
+      min-width: 134px;
+      font-size: 1.12rem;
+      font-weight: 900;
+      text-transform: uppercase;
+      letter-spacing: 0.6px;
+      text-align: center;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      box-shadow: 0 5px 14px rgba(15, 23, 42, 0.22);
+      transition: transform 0.08s ease, box-shadow 0.15s ease, filter 0.15s ease;
+    }
+
+    .staff-back-arrow {
+      font-size: 1.5rem;
+      line-height: 1;
+      font-weight: 900;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+    }
+
+    .staff-back-btn:hover {
+      filter: brightness(1.08);
+      box-shadow: 0 7px 18px rgba(15, 23, 42, 0.25);
+    }
+
+    .staff-back-btn:active {
+      transform: scale(0.97);
+    }
+
+    /* Main Container */
+    .container {
+      max-width: 1020px;
+      margin: 0 auto;
+      padding: 18px;
+    }
+
+    /* Front Screen: 10 Solid Full-Color Staff Cards */
+    .staff-grid {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 12px;
+    }
+
+    @media (min-width: 640px) {
+      .staff-grid {
+        grid-template-columns: repeat(5, minmax(0, 1fr));
+      }
+    }
+
+    .staff-btn {
+      background: var(--card-bg, #1d4ed8);
+      border: 2px solid rgba(255, 255, 255, 0.24);
+      border-radius: 13px;
+      padding: 14px 10px;
+      text-align: center;
+      cursor: pointer;
+      box-shadow: 0 6px 16px rgba(15, 23, 42, 0.14);
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      gap: 6px;
+      min-height: 132px;
+      transition: transform 0.1s ease, box-shadow 0.15s ease, filter 0.15s ease;
+    }
+
+    .staff-btn:hover {
+      transform: translateY(-2px);
+      filter: brightness(1.07);
+      box-shadow: 0 10px 22px rgba(15, 23, 42, 0.2);
+    }
+
+    .staff-btn:active {
+      transform: translateY(1px);
+    }
+
+    .staff-btn-name {
+      font-size: 1.08rem;
+      font-weight: 900;
+      text-transform: uppercase;
+      letter-spacing: 0.4px;
+      color: #ffffff;
+      word-break: break-word;
+    }
+
+    .staff-btn-bills {
+      font-size: 0.84rem;
+      font-weight: 800;
+      color: #0f172a;
+      background: #ffffff;
+      padding: 3px 11px;
+      border-radius: 999px;
+      border: none;
+    }
+
+    .staff-btn-com {
+      font-size: 0.9rem;
+      font-weight: 900;
+      color: #14532d;
+      background: #dcfce7;
+      border: 1px solid #86efac;
+      padding: 3px 11px;
+      border-radius: 999px;
+    }
+
+    .staff-btn-held {
+      font-size: 0.74rem;
+      font-weight: 900;
+      color: #78350f;
+      background: #fef3c7;
+      border: 1px solid #fde68a;
+      padding: 2px 9px;
+      border-radius: 999px;
+      line-height: 1.2;
+    }
+
+    /* Front Screen Manager Lock Button */
+    .manager-front-wrap {
+      margin-top: 16px;
+    }
+
+    .manager-front-btn {
+      width: 100%;
+      background: #0f172a;
+      color: #ffffff;
+      border: 2px solid #334155;
+      border-radius: 14px;
+      padding: 15px 18px;
+      font-size: 1.04rem;
+      font-weight: 900;
+      letter-spacing: 0.6px;
+      text-transform: uppercase;
+      cursor: pointer;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 10px;
+      box-shadow: 0 6px 18px rgba(15, 23, 42, 0.16);
+      transition: transform 0.1s ease, filter 0.15s ease, box-shadow 0.15s ease;
+    }
+
+    .manager-front-btn:hover {
+      filter: brightness(1.14);
+      transform: translateY(-1px);
+      box-shadow: 0 10px 24px rgba(15, 23, 42, 0.22);
+    }
+
+    .manager-front-btn:active {
+      transform: translateY(1px);
+    }
+
+    /* POS Workspace Layout */
+    .workspace {
+      display: flex;
+      flex-direction: column;
+      gap: 18px;
+    }
+
+    .top-pos-grid {
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 18px;
+    }
+
+    @media (min-width: 780px) {
+      .top-pos-grid {
+        grid-template-columns: 1.04fr 0.96fr;
+        align-items: start;
+      }
+    }
+
+    .card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 16px;
+      box-shadow: var(--shadow);
+    }
+
+    .card-title {
+      font-size: 1rem;
+      font-weight: 800;
+      color: var(--text);
+      margin-bottom: 12px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+    }
+
+    /* Clean Calculator Screen & Keypad */
+    .calc-screen {
+      background: #0f172a;
+      color: #f8fafc;
+      border-radius: 12px;
+      padding: 16px 14px;
+      margin-bottom: 12px;
+    }
+
+    .calc-expr {
+      font-size: 1.52rem;
+      font-weight: 800;
+      min-height: 36px;
+      word-break: break-all;
+      color: #ffffff;
+    }
+
+    .calc-preview {
+      margin-top: 6px;
+      font-size: 1.02rem;
+      font-weight: 700;
+      color: #5eead4;
+      min-height: 22px;
+    }
+
+    .keypad {
+      display: grid;
+      grid-template-columns: repeat(4, minmax(0, 1fr));
+      gap: 10px;
+    }
+
+    .key-btn {
+      border: 1px solid var(--border);
+      background: var(--surface-alt);
+      color: var(--text);
+      border-radius: 12px;
+      font-size: 1.4rem;
+      font-weight: 800;
+      padding: 18px 10px;
+      min-height: 62px;
+      cursor: pointer;
+      transition: background 0.12s ease, transform 0.06s ease;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      user-select: none;
+    }
+
+    .key-btn:hover:not(:disabled) {
+      background: #e2e8f0;
+    }
+
+    .key-btn:active:not(:disabled) {
+      transform: scale(0.97);
+    }
+
+    .key-btn:disabled {
+      opacity: 0.35;
+      cursor: not-allowed;
+      background: #f1f5f9;
+    }
+
+    .key-clear {
+      background: var(--danger-soft);
+      color: var(--danger);
+      border-color: #fecaca;
+    }
+
+    .key-correct {
+      background: var(--warning-soft);
+      color: var(--warning);
+      border-color: #fde68a;
+    }
+
+    .key-multiply {
+      grid-row: 3 / span 2;
+      grid-column: 4;
+      background: #dbeafe;
+      color: var(--primary);
+      border-color: #93c5fd;
+      font-size: 1.9rem;
+      height: 100%;
+    }
+
+    .key-add {
+      grid-column: 1 / span 4;
+      background: var(--primary);
+      color: #ffffff;
+      border-color: var(--primary);
+      padding: 18px 12px;
+      min-height: 64px;
+      font-size: 1.15rem;
+      letter-spacing: 0.4px;
+    }
+
+    .key-add:hover:not(:disabled) {
+      background: var(--primary-hover);
+    }
+
+    /* Held Bill Banner inside Current Bill Card */
+    .held-banner {
+      background: var(--warning-soft);
+      border: 1.5px solid var(--warning-border);
+      border-radius: 11px;
+      padding: 10px 12px;
+      margin-bottom: 12px;
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+    }
+
+    .held-banner-top {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      flex-wrap: wrap;
+    }
+
+    .held-banner-title {
+      font-size: 0.88rem;
+      font-weight: 800;
+      color: var(--warning);
+    }
+
+    .held-banner-sub {
+      font-size: 0.84rem;
+      font-weight: 800;
+      color: #78350f;
+    }
+
+    .held-banner-actions {
+      display: flex;
+      gap: 8px;
+      flex-wrap: wrap;
+      align-items: center;
+    }
+
+    .btn-resume {
+      background: var(--primary);
+      color: #ffffff;
+      border: none;
+      border-radius: 8px;
+      padding: 7px 13px;
+      font-size: 0.84rem;
+      font-weight: 800;
+      cursor: pointer;
+    }
+
+    .btn-resume:hover {
+      background: var(--primary-hover);
+    }
+
+    .btn-discard-hold {
+      background: #ffffff;
+      color: var(--danger);
+      border: 1px solid #fecaca;
+      border-radius: 8px;
+      padding: 7px 11px;
+      font-size: 0.82rem;
+      font-weight: 800;
+      cursor: pointer;
+    }
+
+    .btn-discard-hold.confirming {
+      background: var(--danger);
+      color: #ffffff;
+      border-color: var(--danger);
+    }
+
+    /* Current Bill Items & Totals */
+    .items-list {
+      max-height: 230px;
+      overflow-y: auto;
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      margin-bottom: 12px;
+    }
+
+    .empty-bill {
+      padding: 26px 14px;
+      text-align: center;
+      color: var(--muted);
+      font-size: 0.9rem;
+    }
+
+    .bill-item-row {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      padding: 9px 12px;
+      border-bottom: 1px solid var(--border);
+      font-size: 0.92rem;
+    }
+
+    .bill-item-row:last-child {
+      border-bottom: none;
+    }
+
+    .bill-item-eq {
+      font-weight: 700;
+      color: var(--text);
+    }
+
+    .bill-item-actions {
+      display: flex;
+      align-items: center;
+      gap: 6px;
+    }
+
+    .mini-btn {
+      border: 1px solid var(--border);
+      background: var(--surface);
+      color: var(--text);
+      border-radius: 7px;
+      padding: 5px 9px;
+      font-size: 0.8rem;
+      font-weight: 800;
+      cursor: pointer;
+    }
+
+    .mini-btn:hover {
+      background: #e2e8f0;
+    }
+
+    .mini-btn.del {
+      color: var(--danger);
+      border-color: #fecaca;
+      background: #fff5f5;
+    }
+
+    .totals-box {
+      background: var(--surface-alt);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 12px;
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+    }
+
+    .total-line {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      font-size: 0.95rem;
+      font-weight: 700;
+    }
+
+    .final-total-line {
+      padding-top: 8px;
+      border-top: 1px dashed #cbd5e1;
+      font-size: 1.2rem;
+      font-weight: 800;
+      color: var(--primary);
+    }
+
+    .discount-btn {
+      background: var(--warning-soft);
+      color: var(--warning);
+      border: 1px solid var(--warning-border);
+      border-radius: 8px;
+      padding: 5px 10px;
+      font-size: 0.82rem;
+      font-weight: 800;
+      cursor: pointer;
+    }
+
+    .bill-actions {
+      margin-top: 12px;
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 8px;
+    }
+
+    .btn-secondary {
+      background: var(--surface-alt);
+      color: var(--text);
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      padding: 11px 10px;
+      font-size: 0.9rem;
+      font-weight: 800;
+      cursor: pointer;
+    }
+
+    .btn-secondary:hover {
+      background: #e2e8f0;
+    }
+
+    .btn-hold {
+      background: var(--warning-soft);
+      color: var(--warning);
+      border: 1px solid var(--warning-border);
+      border-radius: 10px;
+      padding: 11px 10px;
+      font-size: 0.9rem;
+      font-weight: 800;
+      cursor: pointer;
+    }
+
+    .btn-hold:hover {
+      background: #fde68a;
+    }
+
+    .btn-primary {
+      grid-column: 1 / span 2;
+      background: var(--accent);
+      color: #ffffff;
+      border: none;
+      border-radius: 10px;
+      padding: 13px;
+      font-size: 0.98rem;
+      font-weight: 800;
+      cursor: pointer;
+    }
+
+    .btn-primary:hover {
+      background: var(--accent-hover);
+    }
+
+    /* Staff Summary & Today's Saved Bills Section */
+    .staff-summary-card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 16px;
+      box-shadow: var(--shadow);
+    }
+
+    .summary-grid {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 12px;
+    }
+
+    @media (min-width: 640px) {
+      .summary-grid {
+        grid-template-columns: repeat(4, minmax(0, 1fr));
+      }
+    }
+
+    .stat-box {
+      background: var(--surface-alt);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 12px;
+    }
+
+    .stat-label {
+      font-size: 0.76rem;
+      font-weight: 700;
+      color: var(--muted);
+      text-transform: uppercase;
+      letter-spacing: 0.3px;
+    }
+
+    .stat-value {
+      margin-top: 4px;
+      font-size: 1.15rem;
+      font-weight: 800;
+      color: var(--text);
+    }
+
+    .stat-sub {
+      margin-top: 4px;
+      font-size: 0.8rem;
+      color: var(--muted);
+      font-weight: 600;
+    }
+
+    .rate-inline-edit {
+      display: inline-flex;
+      align-items: center;
+      gap: 4px;
+      margin-top: 6px;
+      font-size: 0.8rem;
+      font-weight: 700;
+      color: var(--text);
+    }
+
+    .rate-inline-edit input {
+      width: 62px;
+      padding: 3px 6px;
+      border: 1px solid #cbd5e1;
+      border-radius: 6px;
+      font-weight: 800;
+      font-size: 0.82rem;
+      background: #ffffff;
+    }
+
+    .attendance-btn {
+      margin-top: 8px;
+      width: 100%;
+      padding: 7px 10px;
+      border-radius: 8px;
+      border: 1px solid #86efac;
+      background: var(--success-soft);
+      color: var(--success);
+      font-weight: 800;
+      font-size: 0.82rem;
+      cursor: pointer;
+    }
+
+    .attendance-btn.marked {
+      background: var(--success);
+      color: #ffffff;
+      border-color: var(--success);
+    }
+
+    /* Recent Saved Bills for Active Staff */
+    .recent-bills-wrap {
+      margin-top: 16px;
+      padding-top: 14px;
+      border-top: 1px solid var(--border);
+    }
+
+    .recent-bills-list {
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+      max-height: 210px;
+      overflow-y: auto;
+    }
+
+    .recent-bill-row {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      background: var(--surface-alt);
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      padding: 9px 12px;
+      font-size: 0.88rem;
+    }
+
+    .bill-link-area {
+      cursor: pointer;
+      flex: 1;
+    }
+
+    .bill-link-area:hover strong {
+      text-decoration: underline;
+    }
+
+    .backup-actions-3 {
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 8px;
+    }
+
+    @media (min-width: 540px) {
+      .backup-actions-3 {
+        grid-template-columns: 1fr 1fr 1fr;
+      }
+    }
+
+    /* Toast Banner */
+    .toast {
+      position: fixed;
+      bottom: 20px;
+      left: 50%;
+      transform: translateX(-50%);
+      background: #0f172a;
+      color: #ffffff;
+      padding: 10px 18px;
+      border-radius: 999px;
+      font-size: 0.88rem;
+      font-weight: 700;
+      box-shadow: 0 10px 25px rgba(15, 23, 42, 0.25);
+      z-index: 90;
+      pointer-events: none;
+      max-width: 92vw;
+      text-align: center;
+    }
+
+    /* Modals */
+    .modal-backdrop {
+      position: fixed;
+      inset: 0;
+      background: rgba(15, 23, 42, 0.58);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 16px;
+      z-index: 50;
+    }
+
+    .modal-box {
+      background: var(--surface);
+      border-radius: 16px;
+      width: 100%;
+      max-width: 540px;
+      max-height: 90vh;
+      overflow-y: auto;
+      padding: 20px;
+      box-shadow: 0 20px 50px rgba(15, 23, 42, 0.25);
+    }
+
+    .modal-header {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      margin-bottom: 14px;
+    }
+
+    .modal-title {
+      font-size: 1.1rem;
+      font-weight: 800;
+    }
+
+    .close-btn {
+      background: var(--surface-alt);
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      padding: 6px 11px;
+      font-weight: 800;
+      cursor: pointer;
+    }
+
+    .close-btn:hover {
+      background: #e2e8f0;
+    }
+
+    .form-group {
+      margin-bottom: 12px;
+    }
+
+    .form-group label {
+      display: block;
+      font-size: 0.84rem;
+      font-weight: 700;
+      margin-bottom: 5px;
+      color: #334155;
+    }
+
+    .form-control {
+      width: 100%;
+      padding: 9px 11px;
+      border: 1px solid #cbd5e1;
+      border-radius: 9px;
+      font-size: 0.95rem;
+      font-weight: 600;
+    }
+
+    .disc-type-row {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 8px;
+      margin-bottom: 12px;
+    }
+
+    .type-pill {
+      padding: 9px;
+      border-radius: 9px;
+      border: 1px solid #cbd5e1;
+      background: var(--surface-alt);
+      font-weight: 800;
+      font-size: 0.9rem;
+      cursor: pointer;
+    }
+
+    .type-pill.active {
+      background: var(--primary);
+      color: #ffffff;
+      border-color: var(--primary);
+    }
+
+    .staff-settings-table {
+      width: 100%;
+      border-collapse: collapse;
+      font-size: 0.86rem;
+      margin-top: 8px;
+    }
+
+    .staff-settings-table th,
+    .staff-settings-table td {
+      border-bottom: 1px solid var(--border);
+      padding: 7px 5px;
+      text-align: left;
+    }
+
+    .staff-settings-table input {
+      width: 100%;
+      padding: 6px 7px;
+      border: 1px solid #cbd5e1;
+      border-radius: 6px;
+      font-weight: 700;
+      font-size: 0.85rem;
+    }
+
+    .backup-box {
+      margin-top: 14px;
+      padding: 12px;
+      border-radius: 11px;
+      background: var(--surface-alt);
+      border: 1px solid var(--border);
+    }
+
+    .backup-title {
+      font-size: 0.86rem;
+      font-weight: 800;
+      color: var(--primary);
+      margin-bottom: 4px;
+    }
+
+    .backup-status {
+      font-size: 0.78rem;
+      font-weight: 700;
+      color: var(--muted);
+      margin-bottom: 10px;
+    }
+
+    .backup-actions {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 8px;
+    }
+
+    /* Colorful Manager Dashboard Styles */
+    .manager-workspace {
+      display: flex;
+      flex-direction: column;
+      gap: 16px;
+    }
+
+    .mgr-hero-banner {
+      background: linear-gradient(135deg, #1e3a8a 0%, #6d28d9 52%, #0f766e 100%);
+      color: #ffffff;
+      border: 2px solid #1e3a8a;
+      border-radius: 16px;
+      padding: 16px 18px;
+      box-shadow: 0 10px 24px rgba(30, 58, 138, 0.22);
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      flex-wrap: wrap;
+    }
+
+    .mgr-hero-shop {
+      font-size: 1.35rem;
+      font-weight: 900;
+      line-height: 1.15;
+      letter-spacing: 0.3px;
+      color: #ffffff;
+    }
+
+    .mgr-hero-badge {
+      background: rgba(255, 255, 255, 0.18);
+      border: 1.5px solid rgba(255, 255, 255, 0.45);
+      color: #ffffff;
+      font-size: 0.82rem;
+      font-weight: 900;
+      text-transform: uppercase;
+      letter-spacing: 0.6px;
+      padding: 6px 12px;
+      border-radius: 999px;
+    }
+
+    .mgr-tabs {
+      display: flex;
+      gap: 8px;
+      flex-wrap: wrap;
+      background: linear-gradient(90deg, #eff6ff 0%, #f5f3ff 50%, #f0fdfa 100%);
+      border: 1.5px solid #cbd5e1;
+      border-radius: 14px;
+      padding: 10px;
+      box-shadow: var(--shadow);
+    }
+
+    .mgr-tab-btn {
+      background: #ffffff;
+      border: 1.5px solid #cbd5e1;
+      color: #1e293b;
+      border-radius: 10px;
+      padding: 9px 14px;
+      font-size: 0.86rem;
+      font-weight: 800;
+      cursor: pointer;
+      transition: transform 0.08s ease, background 0.15s ease, color 0.15s ease;
+    }
+
+    .mgr-tab-btn:hover {
+      background: #e2e8f0;
+    }
+
+    .mgr-tab-btn[data-mgr-tab="overview"].active {
+      background: #1d4ed8;
+      color: #ffffff;
+      border-color: #1e40af;
+    }
+
+    .mgr-tab-btn[data-mgr-tab="bills"].active {
+      background: #0f766e;
+      color: #ffffff;
+      border-color: #115e59;
+    }
+
+    .mgr-tab-btn[data-mgr-tab="settings"].active {
+      background: #7c3aed;
+      color: #ffffff;
+      border-color: #6d28d9;
+    }
+
+    .mgr-filter-bar {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px;
+      align-items: center;
+      background: linear-gradient(90deg, #f8fafc 0%, #eff6ff 100%);
+      border: 1.5px solid #bfdbfe;
+      border-radius: 12px;
+      padding: 10px 12px;
+      margin-bottom: 14px;
+    }
+
+    .mgr-filter-group {
+      display: flex;
+      align-items: center;
+      gap: 6px;
+      font-size: 0.82rem;
+      font-weight: 800;
+      color: #1e3a8a;
+    }
+
+    .mgr-filter-group input,
+    .mgr-filter-group select {
+      padding: 6px 9px;
+      border: 1px solid #93c5fd;
+      border-radius: 8px;
+      font-size: 0.84rem;
+      font-weight: 700;
+      background: #ffffff;
+      color: var(--text);
+    }
+
+    .mgr-kpi-grid {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 10px;
+      margin-bottom: 14px;
+    }
+
+    @media (min-width: 640px) {
+      .mgr-kpi-grid {
+        grid-template-columns: repeat(4, minmax(0, 1fr));
+      }
+    }
+
+    .mgr-kpi-card {
+      border-radius: 13px;
+      padding: 12px;
+      color: #ffffff;
+      box-shadow: 0 6px 14px rgba(15, 23, 42, 0.12);
+    }
+
+    .mgr-kpi-card.kpi-blue {
+      background: linear-gradient(135deg, #2563eb 0%, #1d4ed8 100%);
+      border: 1.5px solid #1e40af;
+    }
+
+    .mgr-kpi-card.kpi-teal {
+      background: linear-gradient(135deg, #0d9488 0%, #0f766e 100%);
+      border: 1.5px solid #115e59;
+    }
+
+    .mgr-kpi-card.kpi-violet {
+      background: linear-gradient(135deg, #7c3aed 0%, #6d28d9 100%);
+      border: 1.5px solid #5b21b6;
+    }
+
+    .mgr-kpi-card.kpi-amber {
+      background: linear-gradient(135deg, #d97706 0%, #b45309 100%);
+      border: 1.5px solid #92400e;
+    }
+
+    .mgr-kpi-label {
+      font-size: 0.72rem;
+      font-weight: 800;
+      text-transform: uppercase;
+      letter-spacing: 0.3px;
+      color: rgba(255, 255, 255, 0.9);
+    }
+
+    .mgr-kpi-val {
+      margin-top: 4px;
+      font-size: 1.18rem;
+      font-weight: 900;
+      color: #ffffff;
+    }
+
+    .mgr-table-wrap {
+      overflow-x: auto;
+      border: 1.5px solid #cbd5e1;
+      border-radius: 12px;
+    }
+
+    .mgr-table {
+      width: 100%;
+      border-collapse: collapse;
+      font-size: 0.83rem;
+      min-width: 640px;
+    }
+
+    .mgr-table th,
+    .mgr-table td {
+      padding: 9px 8px;
+      border-bottom: 1px solid var(--border);
+      text-align: left;
+    }
+
+    .mgr-table th {
+      background: linear-gradient(90deg, #1e3a8a 0%, #0f766e 100%);
+      font-weight: 800;
+      color: #ffffff;
+    }
+
+    .mgr-table tbody tr:nth-child(even) {
+      background: #f8fafc;
+    }
+
+    .mgr-table tr:last-child td {
+      border-bottom: none;
+    }
+
+    .mgr-staff-chip {
+      display: inline-block;
+      color: #ffffff;
+      font-weight: 900;
+      font-size: 0.8rem;
+      padding: 3px 9px;
+      border-radius: 8px;
+      text-transform: uppercase;
+      letter-spacing: 0.3px;
+    }
+
+    .mgr-rate-input {
+      width: 58px;
+      padding: 4px 6px;
+      border: 1px solid #93c5fd;
+      border-radius: 6px;
+      font-weight: 800;
+      font-size: 0.82rem;
+      background: #ffffff;
+    }
+
+    .mgr-bills-list {
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+      max-height: 360px;
+      overflow-y: auto;
+    }
+
+    .mgr-bill-card {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      flex-wrap: wrap;
+      background: #f8fafc;
+      border: 1.5px solid #cbd5e1;
+      border-left: 5px solid var(--primary);
+      border-radius: 11px;
+      padding: 10px 12px;
+      font-size: 0.85rem;
+    }
+
+    .pin-error-text {
+      color: var(--danger);
+      font-size: 0.82rem;
+      font-weight: 800;
+      margin-top: 6px;
+    }
+
+    /* Estimation Print Slip Layout */
+    .estimation-sheet {
+      background: #ffffff;
+      color: #000000;
+      border: 1px dashed #94a3b8;
+      border-radius: 10px;
+      padding: 16px;
+      font-family: "Courier New", Courier, monospace;
+      max-width: 340px;
+      margin: 0 auto 14px;
+    }
+
+    .est-shop {
+      font-size: 1.05rem;
+      font-weight: 800;
+      text-align: center;
+    }
+
+    .est-address {
+      font-size: 0.84rem;
+      font-weight: 700;
+      text-align: center;
+      margin-top: 2px;
+    }
+
+    .est-badge {
+      font-size: 0.95rem;
+      font-weight: 800;
+      text-align: center;
+      margin: 4px 0 8px;
+      letter-spacing: 1px;
+    }
+
+    .est-meta {
+      font-size: 0.82rem;
+      display: flex;
+      justify-content: space-between;
+      margin-bottom: 8px;
+      border-top: 1px dashed #000;
+      border-bottom: 1px dashed #000;
+      padding: 6px 0;
+    }
+
+    .est-table {
+      width: 100%;
+      border-collapse: collapse;
+      font-size: 0.84rem;
+    }
+
+    .est-table th,
+    .est-table td {
+      text-align: center;
+      padding: 5px 2px;
+    }
+
+    .est-table th {
+      border-bottom: 1px solid #000;
+      font-weight: 800;
+    }
+
+    .est-summary {
+      border-top: 1px dashed #000;
+      margin-top: 8px;
+      padding-top: 8px;
+      font-size: 0.88rem;
+    }
+
+    .est-row {
+      display: flex;
+      justify-content: space-between;
+      margin-bottom: 4px;
+    }
+
+    .est-grand {
+      font-size: 1rem;
+      font-weight: 800;
+      border-top: 1px solid #000;
+      padding-top: 5px;
+      margin-top: 4px;
+    }
+
+    .est-foot {
+      text-align: center;
+      font-size: 0.78rem;
+      margin-top: 10px;
+    }
+
+    @media print {
+      @page {
+        margin: 4mm;
+      }
+      html, body {
+        height: auto !important;
+        min-height: 0 !important;
+        overflow: visible !important;
+        background: #ffffff !important;
+        margin: 0 !important;
+        padding: 0 !important;
+      }
+      body > *:not(#printModal) {
+        display: none !important;
+      }
+      #printModal {
+        position: static !important;
+        inset: auto !important;
+        background: transparent !important;
+        padding: 0 !important;
+        display: block !important;
+        width: 100% !important;
+      }
+      #printModal .modal-box {
+        box-shadow: none !important;
+        border: none !important;
+        border-radius: 0 !important;
+        max-height: none !important;
+        max-width: 100% !important;
+        overflow: visible !important;
+        padding: 0 !important;
+        margin: 0 !important;
+      }
+      #printModal .modal-header,
+      #printModal .print-modal-actions {
+        display: none !important;
+      }
+      #printArea {
+        position: static !important;
+        width: 100% !important;
+        max-width: 80mm !important;
+        margin: 0 auto !important;
+        padding: 4px !important;
+        border: none !important;
+        box-shadow: none !important;
+        page-break-inside: avoid !important;
+        break-inside: avoid !important;
+        page-break-after: avoid !important;
+        break-after: avoid !important;
+      }
+    }
+  </style>
+</head>
+<body>
+  <header class="topbar front-topbar" id="mainTopbar">
+    <div class="brand-block">
+      <div class="brand-title" id="headerBusinessName">Shanti<br />Kangan Hall</div>
+      <div class="brand-date">
+        <span id="headerDateText"></span>
+        <span id="networkStatusPill" class="net-pill">● Online</span>
+        <span id="cloudSyncPill" class="net-pill hidden" style="cursor:pointer;" title="Tap to sync with Google Drive">☁ Drive Synced</span>
+      </div>
+    </div>
+    <div class="topbar-actions">
+      <button type="button" class="staff-back-btn hidden" id="backToStaffBtn"><span class="staff-back-arrow">←</span><span>STAFF</span></button>
+    </div>
+  </header>
+
+  <main class="container">
+    <!-- Front Screen: 10 Solid Full-Color Staff Cards + Password-Locked Manager Button -->
+    <section id="frontScreenSection">
+      <div id="frontScreen" class="staff-grid" aria-label="Staff Selection"></div>
+      <div class="manager-front-wrap">
+        <button type="button" class="manager-front-btn" id="openManagerLockBtn">
+          <span>🔒 MANAGER</span>
+        </button>
+      </div>
+    </section>
+
+    <!-- Staff POS & Calculator Workspace -->
+    <section id="posWorkspace" class="workspace hidden">
+      <div class="top-pos-grid">
+        <!-- Clean Calculator Panel -->
+        <div class="card">
+          <div class="calc-screen">
+            <div class="calc-expr" id="calcExprDisplay">0</div>
+            <div class="calc-preview" id="calcPreviewDisplay">1 x 0.00 = ₹0.00</div>
+          </div>
+          <div class="keypad" id="calcKeypad">
+            <button type="button" class="key-btn" data-key="7">7</button>
+            <button type="button" class="key-btn" data-key="8">8</button>
+            <button type="button" class="key-btn" data-key="9">9</button>
+            <button type="button" class="key-btn key-clear" data-action="clear">C</button>
+
+            <button type="button" class="key-btn" data-key="4">4</button>
+            <button type="button" class="key-btn" data-key="5">5</button>
+            <button type="button" class="key-btn" data-key="6">6</button>
+            <button type="button" class="key-btn key-correct" data-action="backspace">⌫</button>
+
+            <button type="button" class="key-btn" data-key="1">1</button>
+            <button type="button" class="key-btn" data-key="2">2</button>
+            <button type="button" class="key-btn" data-key="3">3</button>
+            <button type="button" class="key-btn key-multiply" id="multiplyKeyBtn" data-action="multiply">x</button>
+
+            <button type="button" class="key-btn" data-key="0">0</button>
+            <button type="button" class="key-btn" data-key="00">00</button>
+            <button type="button" class="key-btn" data-key=".">.</button>
+
+            <button type="button" class="key-btn key-add" data-action="add">+ ADD TO BILL</button>
+          </div>
+        </div>
+
+        <!-- Current Bill, Hold/Continue & Discount Panel -->
+        <div class="card">
+          <div class="card-title">
+            <span>Current Bill</span>
+            <span id="currentEstBadge" style="color:var(--primary); font-weight:800;">Est No: SG-001</span>
+          </div>
+
+          <!-- Per-Staff Held Bill Banner -->
+          <div id="heldBillBanner" class="held-banner hidden">
+            <div class="held-banner-top">
+              <span class="held-banner-title">⏸ Bill on Hold</span>
+              <span class="held-banner-sub" id="heldBillSummaryText">0 items • ₹0.00</span>
+            </div>
+            <div class="held-banner-actions">
+              <button type="button" class="btn-resume" id="resumeHeldBillBtn">▶ Continue Held Bill</button>
+              <button type="button" class="btn-discard-hold" id="discardHeldBillBtn">Discard</button>
+            </div>
+          </div>
+
+          <!-- Hold Replace Confirmation Bar -->
+          <div id="holdReplaceBar" class="held-banner hidden" style="background:var(--danger-soft); border-color:#fecaca;">
+            <div class="held-banner-top">
+              <span class="held-banner-title" style="color:var(--danger);">A bill is already on hold!</span>
+            </div>
+            <div class="held-banner-actions">
+              <button type="button" class="btn-resume" id="confirmSwapHoldBtn" style="background:var(--warning);">Swap with Held Bill</button>
+              <button type="button" class="btn-discard-hold" id="confirmReplaceHoldBtn">Replace Held Bill</button>
+              <button type="button" class="mini-btn" id="cancelHoldReplaceBtn">Cancel</button>
+            </div>
+          </div>
+
+          <div class="items-list" id="billItemsList">
+            <div class="empty-bill">No items added yet. Use calculator and press + ADD TO BILL.</div>
+          </div>
+
+          <div class="totals-box">
+            <div class="total-line">
+              <span>Subtotal</span>
+              <span id="subtotalDisplay">₹0.00</span>
+            </div>
+            <div class="total-line">
+              <span>
+                Discount <span id="discountTag" style="color:var(--warning);"></span>
+              </span>
+              <div style="display:flex; align-items:center; gap:8px;">
+                <span id="discountAmountDisplay" style="color:var(--warning);">-₹0.00</span>
+                <button type="button" class="discount-btn" id="openDiscountBtn">Discount</button>
+              </div>
+            </div>
+            <div class="total-line final-total-line">
+              <span>Final Bill Amount</span>
+              <span id="finalBillDisplay">₹0.00</span>
+            </div>
+          </div>
+
+          <div class="bill-actions">
+            <button type="button" class="btn-secondary" id="clearBillBtn">Clear Bill</button>
+            <button type="button" class="btn-hold" id="holdBillBtn">⏸ Hold Bill</button>
+            <button type="button" class="btn-primary" id="savePrintBtn">Save &amp; Print Estimation</button>
+          </div>
+        </div>
+      </div>
+
+      <!-- Staff Details, Commission, Attendance & Today's Saved Bills -->
+      <div class="staff-summary-card">
+        <div class="card-title">
+          <span style="line-height: 1.25;">Staff Details &amp;<br />Commission Summary</span>
+          <span id="summaryStaffCodeBadge" style="font-size:0.85rem; color:var(--muted);"></span>
+        </div>
+        <div class="summary-grid">
+          <div class="stat-box">
+            <div class="stat-label">Staff &amp; Date</div>
+            <div class="stat-value" id="summaryStaffName">—</div>
+            <div class="stat-sub" id="summaryDate">—</div>
+            <div class="stat-sub" id="summaryNextEst">Next Est No: —</div>
+          </div>
+
+          <div class="stat-box">
+            <div class="stat-label">Today's Bills</div>
+            <div class="stat-value" id="summaryTodaySales">₹0.00</div>
+            <div class="stat-sub" id="summaryTodayCount">0 Bills Today</div>
+          </div>
+
+          <div class="stat-box">
+            <div class="stat-label">Commission (Today &amp; Month)</div>
+            <div class="stat-value" id="summaryTodayCom" style="color:var(--success);">₹0.00</div>
+            <div class="stat-sub" id="summaryMonthCom">Month Com: ₹0.00</div>
+            <div class="stat-sub" style="margin-top:6px; font-weight:700; color:var(--text);">
+              Rate: <span id="inlineComRateDisplay">0%</span>
+            </div>
+          </div>
+
+          <div class="stat-box">
+            <div class="stat-label">Attendance</div>
+            <div class="stat-value" id="summaryDaysPresent">0 Days Present</div>
+            <button type="button" class="attendance-btn" id="toggleAttendanceBtn">Mark Present Today</button>
+          </div>
+        </div>
+
+        <!-- Today's Saved Estimations for Active Staff -->
+        <div class="recent-bills-wrap">
+          <div class="card-title" style="margin-bottom:8px; font-size:0.92rem;">
+            <span>Today's Saved Estimations</span>
+            <span id="recentBillsCountLabel" style="font-size:0.8rem; color:var(--muted);">0 bills</span>
+          </div>
+          <div class="recent-bills-list" id="recentBillsList">
+            <div class="empty-bill" style="padding:14px;">No saved estimations yet today for this staff member.</div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Colorful Manager Dashboard Workspace (Unlocked via 🔒 MANAGER on Front Screen) -->
+    <section id="managerDashboardSection" class="manager-workspace hidden">
+      <div class="mgr-hero-banner">
+        <div>
+          <div class="mgr-hero-shop" id="mgrDashboardShopTitle">Shanti<br />Kangan Hall</div>
+        </div>
+        <div class="mgr-hero-badge">Manager Dashboard</div>
+      </div>
+
+      <div class="mgr-tabs">
+        <button type="button" class="mgr-tab-btn active" data-mgr-tab="overview">📊 Sales &amp; Staff Overview</button>
+        <button type="button" class="mgr-tab-btn" data-mgr-tab="bills">🧾 Saved Bills</button>
+        <button type="button" class="mgr-tab-btn" data-mgr-tab="settings">⚙ POS Settings &amp; 3-Year Backup</button>
+      </div>
+
+      <!-- Tab 1: Shop Overview & Staff-Wise Performance (No Total Quantity KPI) -->
+      <div id="mgrTabOverview" class="card" style="border-top:4px solid #1d4ed8;">
+        <div class="mgr-filter-bar">
+          <div class="mgr-filter-group">
+            <label for="mgrPeriodModeSelect">View:</label>
+            <select id="mgrPeriodModeSelect">
+              <option value="today">Today</option>
+              <option value="date">Specific Date</option>
+              <option value="month">Specific Month</option>
+              <option value="all">All 3 Years</option>
+            </select>
+          </div>
+          <div class="mgr-filter-group" id="mgrDatePickerWrap">
+            <label for="mgrDateInput">Date:</label>
+            <input type="date" id="mgrDateInput" />
+          </div>
+          <div class="mgr-filter-group" id="mgrMonthPickerWrap">
+            <label for="mgrMonthInput">Month:</label>
+            <input type="month" id="mgrMonthInput" />
+          </div>
+          <button type="button" class="mini-btn" id="mgrResetTodayBtn">Today</button>
+          <button type="button" class="mini-btn" id="mgrExportOverviewCsvBtn" style="background:#dcfce7; color:#15803d; border-color:#86efac;">⬇ Export Staff Report (CSV)</button>
+        </div>
+
+        <div class="mgr-kpi-grid">
+          <div class="mgr-kpi-card kpi-blue">
+            <div class="mgr-kpi-label">Total Sales</div>
+            <div class="mgr-kpi-val" id="mgrKpiSales">₹0.00</div>
+          </div>
+          <div class="mgr-kpi-card kpi-teal">
+            <div class="mgr-kpi-label">Total Bills</div>
+            <div class="mgr-kpi-val" id="mgrKpiBills">0</div>
+          </div>
+          <div class="mgr-kpi-card kpi-violet">
+            <div class="mgr-kpi-label">Total Commission</div>
+            <div class="mgr-kpi-val" id="mgrKpiCom">₹0.00</div>
+          </div>
+          <div class="mgr-kpi-card kpi-amber">
+            <div class="mgr-kpi-label">Active Staff Present</div>
+            <div class="mgr-kpi-val" id="mgrKpiPresent">0 / 10</div>
+          </div>
+        </div>
+
+        <div class="mgr-table-wrap">
+          <table class="mgr-table">
+            <thead>
+              <tr>
+                <th>Staff</th>
+                <th>Bills</th>
+                <th>Sales</th>
+                <th>Com %</th>
+                <th>Commission Earned</th>
+                <th>Month Com</th>
+                <th>Attendance</th>
+              </tr>
+            </thead>
+            <tbody id="mgrStaffTableBody"></tbody>
+          </table>
+        </div>
+      </div>
+
+      <!-- Tab 2: All Saved Bills Log, Reprint & Void/Delete -->
+      <div id="mgrTabBills" class="card hidden" style="border-top:4px solid #0f766e;">
+        <div class="mgr-filter-bar" style="background:linear-gradient(90deg, #f0fdfa 0%, #ecfdf5 100%); border-color:#99f6e4;">
+          <div class="mgr-filter-group">
+            <label for="mgrBillStaffFilter">Staff:</label>
+            <select id="mgrBillStaffFilter">
+              <option value="ALL">All Staff</option>
+            </select>
+          </div>
+          <div class="mgr-filter-group">
+            <label for="mgrBillDateFilter">Date:</label>
+            <input type="date" id="mgrBillDateFilter" />
+          </div>
+          <div class="mgr-filter-group" style="flex:1; min-width:140px;">
+            <input type="text" id="mgrBillSearchInput" placeholder="Search Est No..." style="width:100%;" />
+          </div>
+          <button type="button" class="mini-btn" id="mgrClearBillFiltersBtn">All 3 Years</button>
+          <button type="button" class="mini-btn" id="mgrExportBillsCsvBtn" style="background:#dcfce7; color:#15803d; border-color:#86efac;">⬇ Export Bills Report (CSV)</button>
+        </div>
+        <div class="mgr-bills-list" id="mgrBillsList"></div>
+      </div>
+
+      <!-- Tab 3: Complete POS Settings, Manager Password/PIN & 3-Year Backup -->
+      <div id="mgrTabSecurity" class="card hidden" style="border-top:4px solid #7c3aed;">
+        <div class="card-title" style="margin-bottom:10px; color:#5b21b6;">
+          <span>Shop &amp; Staff POS Settings</span>
+        </div>
+
+        <div class="form-group">
+          <label for="mgrBusinessNameInput">Business Name</label>
+          <input type="text" id="mgrBusinessNameInput" class="form-control" />
+        </div>
+
+        <div style="font-size:0.86rem; font-weight:800; margin-bottom:6px;">
+          Staff Names, Bill Codes &amp; Commission %
+        </div>
+        <table class="staff-settings-table">
+          <thead>
+            <tr>
+              <th>Name</th>
+              <th style="width:74px;">Code</th>
+              <th style="width:84px;">Com %</th>
+            </tr>
+          </thead>
+          <tbody id="mgrStaffEditRows"></tbody>
+        </table>
+
+        <div style="display:flex; gap:10px; margin-top:14px; margin-bottom:18px;">
+          <button type="button" class="btn-primary" id="mgrSavePosSettingsBtn" style="width:100%;">Save Settings</button>
+        </div>
+
+        <div style="border-top:1px solid var(--border); padding-top:14px; margin-bottom:14px;">
+          <div class="card-title" style="margin-bottom:8px; font-size:0.95rem;">
+            <span>Manager Password / PIN</span>
+          </div>
+          <div class="form-group">
+            <label for="mgrNewPasswordInput">New Manager Password / PIN</label>
+            <input type="password" id="mgrNewPasswordInput" class="form-control" placeholder="Enter new PIN (min 4 chars)" />
+          </div>
+          <div class="form-group">
+            <label for="mgrConfirmPasswordInput">Confirm New Manager Password / PIN</label>
+            <input type="password" id="mgrConfirmPasswordInput" class="form-control" placeholder="Re-enter new PIN" />
+          </div>
+          <div id="mgrSecurityMsg" class="pin-error-text hidden" style="margin-bottom:10px;"></div>
+          <button type="button" class="btn-primary" id="mgrUpdatePasswordBtn" style="width:100%;">Update Password</button>
+        </div>
+
+        <div class="backup-box" style="border-color:#93c5fd; background:#eff6ff; margin-bottom:14px;">
+          <div class="backup-title" style="color:#1e3a8a;">☁ Google Drive Live Sync &amp; Auto-Backup</div>
+          <div class="backup-status" id="mgrCloudSyncStatusText" style="color:#1e40af;">
+            Not connected yet. Connect your Google Apps Script URL to auto-sync across Windows &amp; Android and save daily backups in Google Drive.
+          </div>
+          <div class="form-group" style="margin-bottom:8px;">
+            <label for="mgrCloudScriptUrlInput">Google Apps Script Web App URL</label>
+            <input type="url" id="mgrCloudScriptUrlInput" class="form-control" placeholder="https://script.google.com/macros/s/.../exec" style="background:#ffffff;" />
+          </div>
+          <div class="form-group" style="margin-bottom:10px;">
+            <label for="mgrCloudSyncKeyInput">Sync Secret Key</label>
+            <input type="text" id="mgrCloudSyncKeyInput" class="form-control" placeholder="Default: SKH2026" style="background:#ffffff;" />
+          </div>
+          <div class="backup-actions-3">
+            <button type="button" class="btn-primary" id="mgrSaveCloudConfigBtn" style="padding:9px 8px; font-size:0.82rem; grid-column:auto;">🔗 Connect &amp; Sync</button>
+            <button type="button" class="btn-secondary" id="mgrPushCloudNowBtn" style="padding:9px 8px; font-size:0.82rem; background:#ffffff;">⬆ Push to Drive</button>
+            <button type="button" class="btn-secondary" id="mgrPullCloudNowBtn" style="padding:9px 8px; font-size:0.82rem; background:#ffffff;">⬇ Pull from Drive</button>
+          </div>
+        </div>
+
+        <div class="backup-box">
+          <div class="backup-title">Transfer to Mobile &amp; 3-Year Backup (1,095 Days)</div>
+          <div class="backup-status" id="mgrBackupStatusText">3-Year Retention Active</div>
+          <div class="backup-actions-3">
+            <button type="button" class="btn-primary" id="mgrExportPortableHtmlBtn" style="padding:9px 8px; font-size:0.82rem; grid-column:auto;">📱 Save App + Data (.html)</button>
+            <button type="button" class="btn-secondary" id="mgrExportBackupBtn" style="padding:9px 8px; font-size:0.82rem;">⬇ Export Data (.json)</button>
+            <button type="button" class="btn-secondary" id="mgrImportBackupBtn" style="padding:9px 8px; font-size:0.82rem;">⬆ Restore Data (.json)</button>
+            <input type="file" id="importBackupFileInput" accept=".json,application/json" class="hidden" />
+          </div>
+          <div style="font-size:0.75rem; color:var(--muted); margin-top:8px; font-weight:600;">
+            Tip: To move your data to mobile or another device, click <strong>Save App + Data (.html)</strong> and send that newly downloaded HTML file.
+          </div>
+        </div>
+
+        <div class="backup-box" style="border-color:#fecaca; background:#fff5f5; margin-top:14px;">
+          <div class="backup-title" style="color:var(--danger);">⚠ Full App &amp; Database Reset (Manager Only)</div>
+          <div class="backup-status" style="color:#7f1d1d;">
+            Erase all saved bills, sales, commissions, attendance, and counters to make the database completely empty, or download a fresh blank copy for a new employee.
+          </div>
+
+          <div id="mgrResetConfirmBar" class="hidden" style="margin-bottom:10px; padding:10px; border-radius:10px; background:#fee2e2; border:1.5px solid #f87171;">
+            <div style="font-size:0.84rem; font-weight:900; color:#991b1b; margin-bottom:8px;">
+              Are you sure? This will permanently wipe the entire database (all bills, sales, commissions, attendance &amp; counters) on this device!
+            </div>
+            <div style="display:flex; gap:8px;">
+              <button type="button" class="btn-secondary" id="mgrCancelResetBtn" style="flex:1; padding:8px;">Cancel</button>
+              <button type="button" class="btn-primary" id="mgrConfirmResetBtn" style="flex:1; padding:8px; background:var(--danger); grid-column:auto;">Yes, Wipe Everything</button>
+            </div>
+          </div>
+
+          <div class="backup-actions">
+            <button type="button" class="mini-btn del" id="mgrResetDefaultBtn" style="padding:10px 8px; font-size:0.82rem; border-width:1.5px;">🗑 Reset Full Database (Empty)</button>
+            <button type="button" class="btn-secondary" id="mgrExportBlankHtmlBtn" style="padding:10px 8px; font-size:0.82rem;">📄 Download Blank App (.html)</button>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <!-- Toast Notification -->
+  <div id="toastBanner" class="toast hidden"></div>
+
+  <!-- Discount Modal -->
+  <div class="modal-backdrop hidden" id="discountModal">
+    <div class="modal-box" style="max-width:380px;">
+      <div class="modal-header">
+        <div class="modal-title">Bill Discount</div>
+        <button type="button" class="close-btn" id="closeDiscountBtn">✕</button>
+      </div>
+      <div class="disc-type-row">
+        <button type="button" class="type-pill active" id="discTypeFlatBtn">Flat (₹)</button>
+        <button type="button" class="type-pill" id="discTypePercentBtn">Percent (%)</button>
+      </div>
+      <div class="form-group">
+        <label id="discountInputLabel" for="discountValueInput">Discount Amount (₹)</label>
+        <input type="number" id="discountValueInput" class="form-control" min="0" step="0.01" placeholder="0.00" />
+      </div>
+      <div style="display:flex; gap:8px; justify-content:space-between; margin-top:14px;">
+        <button type="button" class="btn-secondary" id="removeDiscountBtn" style="flex:1;">Remove</button>
+        <button type="button" class="btn-primary" id="applyDiscountBtn" style="flex:1.4; grid-column:auto;">Apply Discount</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Estimation Print Modal -->
+  <div class="modal-backdrop hidden" id="printModal">
+    <div class="modal-box" style="max-width:410px;">
+      <div class="modal-header">
+        <div class="modal-title">Estimation Preview</div>
+        <button type="button" class="close-btn" id="closePrintBtn" title="Close preview and return to bill">✕</button>
+      </div>
+
+      <div id="printArea" class="estimation-sheet">
+        <div class="est-shop" id="estShopName">Shanti Kangan Hall</div>
+        <div class="est-address">Main Road, Peddapalli</div>
+        <div class="est-badge">ESTIMATION</div>
+        <div class="est-meta">
+          <span id="estDateText">DATE: </span>
+          <span id="estNumberText">Est No: SG-001</span>
+        </div>
+        <table class="est-table">
+          <thead>
+            <tr>
+              <th>Qty</th>
+              <th>Price</th>
+              <th>Total</th>
+            </tr>
+          </thead>
+          <tbody id="estItemsBody"></tbody>
+        </table>
+        <div class="est-summary">
+          <div class="est-row">
+            <span>Total Qty</span>
+            <span id="estTotalQtyText">0</span>
+          </div>
+          <div class="est-row">
+            <span>Subtotal</span>
+            <span id="estSubtotalText">₹0.00</span>
+          </div>
+          <div class="est-row" id="estDiscountRow">
+            <span id="estDiscountLabel">Discount</span>
+            <span id="estDiscountVal">-₹0.00</span>
+          </div>
+          <div class="est-row est-grand">
+            <span>GRAND TOTAL</span>
+            <span id="estGrandTotalText">₹0.00</span>
+          </div>
+        </div>
+        <div class="est-foot">Thank You! Visit Again</div>
+      </div>
+
+      <div class="print-modal-actions" style="display:flex; gap:10px;">
+        <button type="button" class="btn-secondary" id="donePrintBtn" style="flex:1;">Done</button>
+        <button type="button" class="btn-primary" id="triggerPrintBtn" style="flex:1.4; grid-column:auto;">Print Estimation</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- View / Edit Saved Bill Calculations Modal -->
+  <div class="modal-backdrop hidden" id="editSavedBillModal">
+    <div class="modal-box" style="max-width:460px;">
+      <div class="modal-header">
+        <div>
+          <div class="modal-title" id="editBillModalTitle">Bill Details — Est No</div>
+          <div id="editBillModalMeta" style="font-size:0.78rem; color:var(--muted); font-weight:700; margin-top:2px;"></div>
+        </div>
+        <button type="button" class="close-btn" id="closeEditSavedBillBtn">✕</button>
+      </div>
+
+      <div style="font-size:0.82rem; font-weight:800; color:#334155; margin-bottom:6px;">
+        Calculations in this Bill (Tap ✕ to delete a wrong entry):
+      </div>
+      <div class="items-list" id="editSavedBillItemsList" style="max-height:220px;"></div>
+
+      <!-- Quick Add Missing Calculation to Saved Bill -->
+      <div style="display:flex; gap:6px; align-items:center; margin-bottom:12px; background:var(--surface-alt); padding:8px; border-radius:10px; border:1px solid var(--border);">
+        <input type="number" id="editBillAddQty" class="form-control" value="1" min="0.01" step="any" placeholder="Qty" style="width:68px; padding:7px;" />
+        <span style="font-weight:900;">x</span>
+        <input type="number" id="editBillAddPrice" class="form-control" min="0.01" step="any" placeholder="Price (₹)" style="flex:1; padding:7px;" />
+        <button type="button" class="btn-resume" id="editBillAddItemBtn" style="padding:8px 12px;">+ Add</button>
+      </div>
+
+      <div class="totals-box" style="margin-bottom:12px;">
+        <div class="total-line">
+          <span>Subtotal</span>
+          <span id="editBillSubtotalText">₹0.00</span>
+        </div>
+        <div class="total-line">
+          <span>Discount</span>
+          <span id="editBillDiscountText" style="color:var(--warning);">-₹0.00</span>
+        </div>
+        <div class="total-line final-total-line">
+          <span>Final Bill Amount</span>
+          <span id="editBillFinalText">₹0.00</span>
+        </div>
+      </div>
+
+      <div style="display:flex; gap:8px; flex-wrap:wrap;">
+        <button type="button" class="mini-btn del" id="editBillDeleteWholeBtn" style="padding:10px 12px; font-size:0.84rem;">🗑 Delete Entire Bill</button>
+        <button type="button" class="btn-secondary" id="editBillReprintBtn" style="flex:1; padding:10px;">🖨 Reprint</button>
+        <button type="button" class="btn-primary" id="closeEditSavedBillDoneBtn" style="flex:1; padding:10px; grid-column:auto;">Done</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Exit Confirmation Modal (Prevents Accidental Back Button Exit) -->
+  <div class="modal-backdrop hidden" id="exitConfirmModal">
+    <div class="modal-box" style="max-width:360px; text-align:center;">
+      <div class="modal-header" style="justify-content:center; margin-bottom:8px;">
+        <div class="modal-title" id="exitConfirmTitle" style="color:var(--danger);">Exit App?</div>
+      </div>
+      <p id="exitConfirmMessage" style="font-size:0.92rem; color:#334155; font-weight:700; margin-bottom:16px;">
+        Are you sure you want to exit? Any unsaved calculation on screen will be lost.
+      </p>
+      <div style="display:flex; gap:10px;">
+        <button type="button" class="btn-secondary" id="cancelExitBtn" style="flex:1; padding:11px;">Cancel (Stay Here)</button>
+        <button type="button" class="btn-primary" id="confirmExitBtn" style="flex:1; padding:11px; background:var(--danger); grid-column:auto;">Yes, Exit</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Manager Password Lock Modal -->
+  <div class="modal-backdrop hidden" id="managerLockModal">
+    <div class="modal-box" style="max-width:370px;">
+      <div class="modal-header">
+        <div class="modal-title">🔒 Manager Access</div>
+        <button type="button" class="close-btn" id="closeManagerLockBtn">✕</button>
+      </div>
+      <form id="managerUnlockForm">
+        <div class="form-group">
+          <label for="managerPasswordInput">Enter Manager Password / PIN</label>
+          <input type="password" id="managerPasswordInput" class="form-control" placeholder="Enter PIN (Default: 1234)" autocomplete="current-password" />
+          <div style="font-size:0.76rem; color:var(--muted); font-weight:700; margin-top:4px;">Default PIN: 1234 (Changeable inside Manager Dashboard)</div>
+          <div id="managerLockError" class="pin-error-text hidden">Incorrect password. Please try again.</div>
+        </div>
+        <div style="display:flex; gap:8px; margin-top:14px;">
+          <button type="button" class="btn-secondary" id="cancelManagerLockBtn" style="flex:1;">Cancel</button>
+          <button type="submit" class="btn-primary" style="flex:1.4; grid-column:auto;">Unlock Dashboard</button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <script>
+    (function () {
+      const STORAGE_KEY = "shanti_kangan_hall_pos_v3yr";
+      const LEGACY_KEYS = ["shanti_kangan_hall_pos_v3", "shanti_kangan_hall_pos_v1"];
+      const IDB_NAME = "ShantiKanganHallPOS_DB";
+      const IDB_VERSION = 1;
+      const IDB_STORE = "pos_archive";
+      const IDB_RECORD_KEY = "main_state";
+      const RETENTION_DAYS = 1095;
+      const RETENTION_MS = RETENTION_DAYS * 24 * 60 * 60 * 1000;
+
+      // 10 solid full-color themes matching the 10 staff members
+      const STAFF_THEMES = [
+        { bg: "#1d4ed8", accent: "#1d4ed8", badgeBg: "#dbeafe", border: "#93c5fd" },
+        { bg: "#0f766e", accent: "#0f766e", badgeBg: "#ccfbf1", border: "#5eead4" },
+        { bg: "#7c3aed", accent: "#7c3aed", badgeBg: "#ede9fe", border: "#c4b5fd" },
+        { bg: "#b45309", accent: "#b45309", badgeBg: "#fef3c7", border: "#fcd34d" },
+        { bg: "#be123c", accent: "#be123c", badgeBg: "#ffe4e6", border: "#fda4af" },
+        { bg: "#0369a1", accent: "#0369a1", badgeBg: "#e0f2fe", border: "#7dd3fc" },
+        { bg: "#15803d", accent: "#15803d", badgeBg: "#dcfce7", border: "#86efac" },
+        { bg: "#86198f", accent: "#86198f", badgeBg: "#fae8ff", border: "#f0abfc" },
+        { bg: "#c2410c", accent: "#c2410c", badgeBg: "#ffedd5", border: "#fdba74" },
+        { bg: "#1e293b", accent: "#1e293b", badgeBg: "#e2e8f0", border: "#94a3b8" }
+      ];
+
+      const DEFAULT_STAFF = [
+        { id: "s1", name: "Sagar", code: "SG", commissionRate: 1, billSeq: 1, daysPresent: 0, lastPresentDate: "" },
+        { id: "s2", name: "Rani", code: "RN", commissionRate: 1, billSeq: 1, daysPresent: 0, lastPresentDate: "" },
+        { id: "s3", name: "Ramya", code: "RM", commissionRate: 1, billSeq: 1, daysPresent: 0, lastPresentDate: "" },
+        { id: "s4", name: "Latha", code: "LT", commissionRate: 1, billSeq: 1, daysPresent: 0, lastPresentDate: "" },
+        { id: "s5", name: "Srinivas", code: "SR", commissionRate: 50, billSeq: 1, daysPresent: 0, lastPresentDate: "" },
+        { id: "s6", name: "Taj", code: "TJ", commissionRate: 1, billSeq: 1, daysPresent: 0, lastPresentDate: "" },
+        { id: "s7", name: "Parmeshwari", code: "PM", commissionRate: 1, billSeq: 1, daysPresent: 0, lastPresentDate: "" },
+        { id: "s8", name: "Shashvita", code: "SV", commissionRate: 1, billSeq: 1, daysPresent: 0, lastPresentDate: "" },
+        { id: "s9", name: "FKH", code: "FK", commissionRate: 1, billSeq: 1, daysPresent: 0, lastPresentDate: "" },
+        { id: "s10", name: "KKH", code: "KK", commissionRate: 1, billSeq: 1, daysPresent: 0, lastPresentDate: "" }
+      ];
+
+      let memoryStore = {};
+      let toastTimer = null;
+      let discardConfirmPending = false;
+      let discardConfirmTimer = null;
+      let persistentStorageGranted = false;
+      let pendingPreviewActive = false;
+      let managerDashboardOpen = false;
+      let pendingVoidBillId = null;
+      let pendingVoidTimer = null;
+
+      function escapeHtml(str) {
+        return String(str)
+          .replace(/&/g, "&amp;")
+          .replace(/</g, "&lt;")
+          .replace(/>/g, "&gt;")
+          .replace(/"/g, "&quot;");
+      }
+
+      function setTopbarMode(mode) {
+        const topbar = document.getElementById("mainTopbar");
+        if (!topbar) return;
+        topbar.classList.toggle("front-topbar", mode === "front");
+      }
+
+      function renderTwoLineBrand(el, rawName) {
+        if (!el) return;
+        const raw = (rawName || state.businessName || "Shanti Kangan Hall").trim();
+        if (raw.toLowerCase() === "shanti kangan hall") {
+          el.innerHTML = "Shanti<br />Kangan Hall";
+        } else {
+          el.textContent = raw;
+        }
+      }
+
+      function renderHeaderBusinessName() {
+        const bizEl = document.getElementById("headerBusinessName");
+        if (!bizEl) return;
+        setTopbarMode("front");
+        bizEl.classList.remove("staff-active-title");
+        bizEl.style.color = "";
+        renderTwoLineBrand(bizEl, state.businessName);
+      }
+
+      function renderHeaderStaffTitle(staff, theme) {
+        const bizEl = document.getElementById("headerBusinessName");
+        if (!bizEl || !staff) return;
+        setTopbarMode("staff");
+        const accent = theme ? theme.accent : "var(--primary)";
+        const badgeBg = theme ? theme.badgeBg : "#eff6ff";
+        const badgeBorder = theme ? theme.border : "#bfdbfe";
+        bizEl.classList.add("staff-active-title");
+        bizEl.style.color = accent;
+        bizEl.innerHTML = `<span>${escapeHtml(staff.name.toUpperCase())}</span><span class="header-staff-code" style="--staff-code-bg:${badgeBg}; --staff-code-fg:${accent}; --staff-code-border:${badgeBorder};">[${escapeHtml(staff.code)}]</span>`;
+      }
+
+      function renderHeaderManagerTitle() {
+        setTopbarMode("manager");
+        const bizEl = document.getElementById("headerBusinessName");
+        if (bizEl) {
+          bizEl.classList.add("staff-active-title");
+          bizEl.style.color = "#0f172a";
+          bizEl.innerHTML = `<span>MANAGER DASHBOARD</span><span class="header-staff-code" style="--staff-code-bg:#ede9fe; --staff-code-fg:#5b21b6; --staff-code-border:#c4b5fd;">${escapeHtml(state.businessName)}</span>`;
+        }
+        const mgrHeroTitle = document.getElementById("mgrDashboardShopTitle");
+        renderTwoLineBrand(mgrHeroTitle, state.businessName);
+      }
+
+      function showToast(msg) {
+        const el = document.getElementById("toastBanner");
+        if (!el) return;
+        el.textContent = msg;
+        el.classList.remove("hidden");
+        if (toastTimer) clearTimeout(toastTimer);
+        toastTimer = setTimeout(() => {
+          el.classList.add("hidden");
+        }, 2500);
+      }
+
+      function updateNetworkStatusUI() {
+        const pill = document.getElementById("networkStatusPill");
+        if (!pill) return;
+        const isOnline = typeof navigator !== "undefined" ? navigator.onLine !== false : true;
+        if (isOnline) {
+          pill.textContent = "● Online";
+          pill.classList.remove("offline");
+        } else {
+          pill.textContent = "● Offline Ready";
+          pill.classList.add("offline");
+        }
+      }
+
+      function registerOfflineSupport() {
+        try {
+          const manifestObj = {
+            name: "Shanti Kangan Hall POS",
+            short_name: "SKH POS",
+            start_url: ".",
+            display: "standalone",
+            background_color: "#f1f5f9",
+            theme_color: "#1e3a8a",
+            description: "Shanti Kangan Hall Retail POS & 3-Year Staff Calculation App",
+            icons: [
+              {
+                src: "data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 512 512'%3E%3Cdefs%3E%3ClinearGradient id='g' x1='0' y1='0' x2='1' y2='1'%3E%3Cstop offset='0%25' stop-color='%231d4ed8'/%3E%3Cstop offset='100%25' stop-color='%230f766e'/%3E%3C/linearGradient%3E%3C/defs%3E%3Crect width='512' height='512' rx='104' fill='url(%23g)'/%3E%3Ctext x='256' y='230' text-anchor='middle' font-family='Arial,sans-serif' font-weight='900' font-size='136' fill='%23ffffff'%3ESKH%3C/text%3E%3Ctext x='256' y='365' text-anchor='middle' font-family='Arial,sans-serif' font-weight='800' font-size='88' fill='%2399f6e4'%3EPOS%3C/text%3E%3C/svg%3E",
+                sizes: "512x512",
+                type: "image/svg+xml",
+                purpose: "any maskable"
+              }
+            ]
+          };
+          const manifestBlob = new Blob([JSON.stringify(manifestObj)], { type: "application/manifest+json" });
+          const manifestUrl = URL.createObjectURL(manifestBlob);
+          const link = document.createElement("link");
+          link.rel = "manifest";
+          link.href = manifestUrl;
+          document.head.appendChild(link);
+        } catch (err) {
+          // Safe ignore on restricted WebViews
+        }
+
+        try {
+          if (
+            "serviceWorker" in navigator &&
+            (window.location.protocol === "http:" || window.location.protocol === "https:")
+          ) {
+            const swCode = `
+              const CACHE_NAME = 'skh-pos-3yr-cache-v4';
+              self.addEventListener('install', (event) => {
+                self.skipWaiting();
+                event.waitUntil(
+                  caches.open(CACHE_NAME).then((cache) => cache.addAll(['./']).catch(() => {}))
+                );
+              });
+              self.addEventListener('activate', (event) => {
+                event.waitUntil(self.clients.claim());
+              });
+              self.addEventListener('fetch', (event) => {
+                if (event.request.method !== 'GET') return;
+                event.respondWith(
+                  caches.match(event.request).then((cached) => {
+                    const networkFetch = fetch(event.request)
+                      .then((response) => {
+                        if (response && response.status === 200) {
+                          const copy = response.clone();
+                          caches.open(CACHE_NAME).then((c) => c.put(event.request, copy)).catch(() => {});
+                        }
+                        return response;
+                      })
+                      .catch(() => cached);
+                    return cached || networkFetch;
+                  })
+                );
+              });
+            `;
+            const swBlob = new Blob([swCode], { type: "application/javascript" });
+            const swUrl = URL.createObjectURL(swBlob);
+            navigator.serviceWorker.register(swUrl).catch(() => {});
+          }
+        } catch (err) {
+          // Safe ignore on file:// or restricted iframe
+        }
+
+        try {
+          if (navigator.storage && typeof navigator.storage.persist === "function") {
+            navigator.storage.persist().then((granted) => {
+              persistentStorageGranted = Boolean(granted);
+              updateStorageStatusLabel();
+            }).catch(() => {});
+          }
+        } catch (err) {
+          // Ignore if unsupported
+        }
+      }
+
+      function openPosDatabase() {
+        return new Promise((resolve, reject) => {
+          if (typeof window.indexedDB === "undefined") {
+            reject(new Error("IndexedDB unavailable"));
+            return;
+          }
+          const req = window.indexedDB.open(IDB_NAME, IDB_VERSION);
+          req.onupgradeneeded = (e) => {
+            const db = e.target.result;
+            if (!db.objectStoreNames.contains(IDB_STORE)) {
+              db.createObjectStore(IDB_STORE);
+            }
+          };
+          req.onsuccess = (e) => resolve(e.target.result);
+          req.onerror = () => reject(req.error || new Error("IDB open failed"));
+        });
+      }
+
+      function readFromIndexedDB() {
+        return openPosDatabase()
+          .then(
+            (db) =>
+              new Promise((resolve) => {
+                try {
+                  const tx = db.transaction(IDB_STORE, "readonly");
+                  const store = tx.objectStore(IDB_STORE);
+                  const getReq = store.get(IDB_RECORD_KEY);
+                  getReq.onsuccess = () => resolve(getReq.result || null);
+                  getReq.onerror = () => resolve(null);
+                } catch (err) {
+                  resolve(null);
+                }
+              })
+          )
+          .catch(() => null);
+      }
+
+      function writeToIndexedDB(payload) {
+        return openPosDatabase()
+          .then(
+            (db) =>
+              new Promise((resolve) => {
+                try {
+                  const tx = db.transaction(IDB_STORE, "readwrite");
+                  const store = tx.objectStore(IDB_STORE);
+                  store.put(payload, IDB_RECORD_KEY);
+                  tx.oncomplete = () => resolve(true);
+                  tx.onerror = () => resolve(false);
+                } catch (err) {
+                  resolve(false);
+                }
+              })
+          )
+          .catch(() => false);
+      }
+
+      function readLocalStorageSync() {
+        try {
+          const raw = window.localStorage.getItem(STORAGE_KEY);
+          if (raw) return JSON.parse(raw);
+          for (let i = 0; i < LEGACY_KEYS.length; i++) {
+            const legacyRaw = window.localStorage.getItem(LEGACY_KEYS[i]);
+            if (legacyRaw) return JSON.parse(legacyRaw);
+          }
+        } catch (err) {
+          // Fallback to in-memory store
+        }
+        return memoryStore.data || null;
+      }
+
+      function writeStorage(payload) {
+        payload.updatedAt = Date.now();
+        payload.retentionDays = RETENTION_DAYS;
+        memoryStore.data = payload;
+        try {
+          window.localStorage.setItem(STORAGE_KEY, JSON.stringify(payload));
+        } catch (err) {
+          // Ignore localStorage quota overflow; IndexedDB stores full 3-year archive
+        }
+        writeToIndexedDB(payload);
+      }
+
+      function getTodayKey(dateObj) {
+        const dObj = dateObj || new Date();
+        const y = dObj.getFullYear();
+        const m = String(dObj.getMonth() + 1).padStart(2, "0");
+        const d = String(dObj.getDate()).padStart(2, "0");
+        return `${y}-${m}-${d}`;
+      }
+
+      function getMonthKey(dateObj) {
+        const dObj = dateObj || new Date();
+        const y = dObj.getFullYear();
+        const m = String(dObj.getMonth() + 1).padStart(2, "0");
+        return `${y}-${m}`;
+      }
+
+      function formatDisplayDate(dateObj) {
+        const dObj = dateObj || new Date();
+        const day = String(dObj.getDate()).padStart(2, "0");
+        const mon = String(dObj.getMonth() + 1).padStart(2, "0");
+        const year = dObj.getFullYear();
+        return `${day}-${mon}-${year}`;
+      }
+
+      function formatBackupDateTag(dateObj) {
+        const dObj = dateObj || new Date();
+        const day = String(dObj.getDate()).padStart(2, "0");
+        const mon = String(dObj.getMonth() + 1).padStart(2, "0");
+        const year = dObj.getFullYear();
+        return `${day}${mon}${year}`;
+      }
+
+      function formatDateKeyToDDMMYYYY(dateKey, fallbackDisplay) {
+        if (typeof dateKey === "string" && /^\d{4}-\d{2}-\d{2}$/.test(dateKey)) {
+          const parts = dateKey.split("-");
+          return `${parts[2]}-${parts[1]}-${parts[0]}`;
+        }
+        return fallbackDisplay || formatDisplayDate(new Date());
+      }
+
+      function formatMoney(num) {
+        const val = Number.isFinite(num) ? num : 0;
+        return "₹" + val.toFixed(2);
+      }
+
+      function formatQtyValue(qty) {
+        const num = Number(qty) || 0;
+        if (Number.isInteger(num)) return String(num);
+        return parseFloat(num.toFixed(2)).toString();
+      }
+
+      function calculateTotalQty(items) {
+        if (!Array.isArray(items)) return 0;
+        return items.reduce((sum, it) => sum + (Number(it.qty) || 0), 0);
+      }
+
+      function createInitialState() {
+        return {
+          businessName: "Shanti Kangan Hall",
+          managerPassword: "1234",
+          cloudSyncUrl: "",
+          cloudSyncKey: "SKH2026",
+          lastCloudSyncAt: 0,
+          updatedAt: Date.now(),
+          retentionDays: RETENTION_DAYS,
+          staff: DEFAULT_STAFF.map((s) => ({ ...s })),
+          dailySales: {},
+          monthlyCom: {},
+          heldBills: {},
+          savedBills: []
+        };
+      }
+
+      let state = createInitialState();
+
+      function isWithinThreeYearsDateKey(dateKey, nowMs) {
+        if (typeof dateKey !== "string" || !/^\d{4}-\d{2}-\d{2}$/.test(dateKey)) return true;
+        const parsed = Date.parse(dateKey + "T00:00:00");
+        if (!Number.isFinite(parsed)) return true;
+        return nowMs - parsed <= RETENTION_MS;
+      }
+
+      function isWithinThreeYearsMonthKey(monthKey, nowMs) {
+        if (typeof monthKey !== "string" || !/^\d{4}-\d{2}$/.test(monthKey)) return true;
+        const parsed = Date.parse(monthKey + "-28T23:59:59");
+        if (!Number.isFinite(parsed)) return true;
+        return nowMs - parsed <= RETENTION_MS;
+      }
+
+      function pruneExpiredThreeYearData(targetState) {
+        const nowMs = Date.now();
+
+        if (targetState.dailySales && typeof targetState.dailySales === "object") {
+          Object.keys(targetState.dailySales).forEach((dKey) => {
+            if (!isWithinThreeYearsDateKey(dKey, nowMs)) {
+              delete targetState.dailySales[dKey];
+            }
+          });
+        }
+
+        if (targetState.monthlyCom && typeof targetState.monthlyCom === "object") {
+          Object.keys(targetState.monthlyCom).forEach((mKey) => {
+            if (!isWithinThreeYearsMonthKey(mKey, nowMs)) {
+              delete targetState.monthlyCom[mKey];
+            }
+          });
+        }
+
+        if (Array.isArray(targetState.savedBills)) {
+          targetState.savedBills = targetState.savedBills.filter((bill) => {
+            if (!bill || typeof bill !== "object") return false;
+            if (Number.isFinite(Number(bill.createdAt))) {
+              return nowMs - Number(bill.createdAt) <= RETENTION_MS;
+            }
+            if (bill.dateKey) {
+              return isWithinThreeYearsDateKey(bill.dateKey, nowMs);
+            }
+            return true;
+          });
+        }
+      }
+
+      function normalizeStateObject(rawObj) {
+        const fresh = createInitialState();
+        if (!rawObj || typeof rawObj !== "object") return fresh;
+
+        fresh.businessName = (rawObj.businessName || fresh.businessName).trim() || fresh.businessName;
+        fresh.managerPassword =
+          typeof rawObj.managerPassword === "string" && rawObj.managerPassword.trim() !== ""
+            ? rawObj.managerPassword.trim()
+            : "1234";
+        fresh.cloudSyncUrl = typeof rawObj.cloudSyncUrl === "string" ? rawObj.cloudSyncUrl.trim() : "";
+        fresh.cloudSyncKey =
+          typeof rawObj.cloudSyncKey === "string" && rawObj.cloudSyncKey.trim() !== ""
+            ? rawObj.cloudSyncKey.trim()
+            : "SKH2026";
+        fresh.lastCloudSyncAt = Number.isFinite(Number(rawObj.lastCloudSyncAt)) ? Number(rawObj.lastCloudSyncAt) : 0;
+        fresh.updatedAt = Number.isFinite(Number(rawObj.updatedAt)) ? Number(rawObj.updatedAt) : Date.now();
+        fresh.retentionDays = RETENTION_DAYS;
+
+        if (Array.isArray(rawObj.staff) && rawObj.staff.length > 0) {
+          fresh.staff = rawObj.staff.map((item, idx) => {
+            const fallback = fresh.staff[idx] || fresh.staff[0];
+            return {
+              id: item.id || fallback.id,
+              name: (item.name || fallback.name).trim() || fallback.name,
+              code: ((item.code || fallback.code).trim().toUpperCase().slice(0, 4)) || fallback.code,
+              commissionRate: Number.isFinite(Number(item.commissionRate)) ? Number(item.commissionRate) : fallback.commissionRate,
+              billSeq: Number.isInteger(Number(item.billSeq)) && Number(item.billSeq) > 0 ? Number(item.billSeq) : 1,
+              daysPresent: Number.isInteger(Number(item.daysPresent)) && Number(item.daysPresent) >= 0 ? Number(item.daysPresent) : 0,
+              lastPresentDate: item.lastPresentDate || ""
+            };
+          });
+        }
+        if (rawObj.dailySales && typeof rawObj.dailySales === "object") {
+          fresh.dailySales = rawObj.dailySales;
+        }
+        if (rawObj.monthlyCom && typeof rawObj.monthlyCom === "object") {
+          fresh.monthlyCom = rawObj.monthlyCom;
+        }
+        if (rawObj.heldBills && typeof rawObj.heldBills === "object") {
+          fresh.heldBills = rawObj.heldBills;
+        }
+        if (Array.isArray(rawObj.savedBills)) {
+          fresh.savedBills = rawObj.savedBills;
+        }
+
+        pruneExpiredThreeYearData(fresh);
+        return fresh;
+      }
+
+      function readEmbeddedHtmlState() {
+        try {
+          const el = document.getElementById("embeddedPosState");
+          if (el && el.textContent && el.textContent.trim()) {
+            return JSON.parse(el.textContent.trim());
+          }
+        } catch (err) {
+          // Ignore malformed embedded state
+        }
+        return null;
+      }
+
+      function loadState() {
+        const savedLocal = readLocalStorageSync();
+        const embeddedData = readEmbeddedHtmlState();
+
+        let chosen = savedLocal;
+        if (embeddedData && typeof embeddedData === "object") {
+          const localUpdated = savedLocal && Number.isFinite(Number(savedLocal.updatedAt)) ? Number(savedLocal.updatedAt) : 0;
+          const embedUpdated = Number.isFinite(Number(embeddedData.updatedAt)) ? Number(embeddedData.updatedAt) : 0;
+          const localBills = savedLocal && Array.isArray(savedLocal.savedBills) ? savedLocal.savedBills.length : 0;
+          const embedBills = Array.isArray(embeddedData.savedBills) ? embeddedData.savedBills.length : 0;
+          if (!savedLocal || embedUpdated > localUpdated || embedBills > localBills) {
+            chosen = embeddedData;
+          }
+        }
+
+        state = normalizeStateObject(chosen);
+        saveState();
+
+        readFromIndexedDB().then((idbSaved) => {
+          if (!idbSaved || typeof idbSaved !== "object") {
+            writeToIndexedDB(state);
+            return;
+          }
+          const normalizedIdb = normalizeStateObject(idbSaved);
+          const localTime = Number(state.updatedAt || 0);
+          const idbTime = Number(normalizedIdb.updatedAt || 0);
+          const idbHasMoreBills = normalizedIdb.savedBills.length > state.savedBills.length;
+
+          if (idbTime > localTime || idbHasMoreBills) {
+            state = normalizedIdb;
+            saveState();
+            if (activeStaffId) {
+              const idx = state.staff.findIndex((x) => x.id === activeStaffId);
+              const staff = idx >= 0 ? state.staff[idx] : null;
+              if (staff) renderHeaderStaffTitle(staff, STAFF_THEMES[idx % STAFF_THEMES.length]);
+              renderHeldBanner();
+              renderStaffSummary();
+            } else if (managerDashboardOpen) {
+              renderHeaderManagerTitle();
+              renderManagerOverview();
+            } else {
+              renderHeaderBusinessName();
+              renderFrontScreen();
+            }
+          }
+          updateStorageStatusLabel();
+        });
+      }
+
+      let cloudPushDebounceTimer = null;
+      let cloudSyncInProgress = false;
+
+      function updateCloudSyncBadge(statusType, customMsg) {
+        const pill = document.getElementById("cloudSyncPill");
+        const mgrStatus = document.getElementById("mgrCloudSyncStatusText");
+        const hasUrl = Boolean(state.cloudSyncUrl && state.cloudSyncUrl.trim() !== "");
+
+        if (!hasUrl) {
+          if (pill) pill.classList.add("hidden");
+          if (mgrStatus) {
+            mgrStatus.textContent = "Not connected yet. Paste your Google Apps Script Web App URL below to sync across Windows & Android and save daily backups in Google Drive.";
+          }
+          return;
+        }
+
+        if (pill) {
+          pill.classList.remove("hidden");
+          if (statusType === "syncing") {
+            pill.textContent = "☁ Syncing...";
+            pill.classList.add("offline");
+          } else if (statusType === "error") {
+            pill.textContent = "☁ Sync Pending";
+            pill.classList.add("offline");
+          } else {
+            pill.textContent = "☁ Drive Synced";
+            pill.classList.remove("offline");
+          }
+        }
+
+        if (mgrStatus) {
+          if (customMsg) {
+            mgrStatus.textContent = customMsg;
+          } else if (state.lastCloudSyncAt > 0) {
+            const dt = new Date(state.lastCloudSyncAt);
+            mgrStatus.textContent = `Connected to Google Drive • Last synced: ${formatDisplayDate(dt)} ${dt.toLocaleTimeString([], { hour: "2-digit", minute: "2-digit" })}`;
+          } else {
+            mgrStatus.textContent = "Connected to Google Drive • Ready to sync";
+          }
+        }
+      }
+
+      function pushStateToGoogleDrive(manualFeedback) {
+        const url = (state.cloudSyncUrl || "").trim();
+        const key = (state.cloudSyncKey || "SKH2026").trim();
+        if (!url) return Promise.resolve(false);
+        if (typeof navigator !== "undefined" && navigator.onLine === false) {
+          updateCloudSyncBadge("error", "Offline — changes saved locally and will sync to Google Drive when online.");
+          return Promise.resolve(false);
+        }
+
+        cloudSyncInProgress = true;
+        updateCloudSyncBadge("syncing");
+
+        return fetch(url, {
+          method: "POST",
+          redirect: "follow",
+          headers: {
+            "Content-Type": "text/plain;charset=utf-8"
+          },
+          body: JSON.stringify({ key, data: state })
+        })
+          .then((res) => res.json())
+          .then((resp) => {
+            cloudSyncInProgress = false;
+            if (resp && resp.ok) {
+              state.lastCloudSyncAt = Date.now();
+              writeStorage(state);
+              updateCloudSyncBadge("ok");
+              if (manualFeedback) showToast("Synced & backed up to Google Drive ✓");
+              return true;
+            } else {
+              const errMsg = resp && resp.error ? resp.error : "Sync failed";
+              updateCloudSyncBadge("error", `Google Drive Sync Error: ${errMsg}`);
+              if (manualFeedback) showToast(`Drive Sync Error: ${errMsg}`);
+              return false;
+            }
+          })
+          .catch(() => {
+            cloudSyncInProgress = false;
+            updateCloudSyncBadge("error", "Could not reach Google Drive — check Web App URL or internet.");
+            if (manualFeedback) showToast("Could not reach Google Drive");
+            return false;
+          });
+      }
+
+      function pullStateFromGoogleDrive(manualFeedback) {
+        const url = (state.cloudSyncUrl || "").trim();
+        const key = (state.cloudSyncKey || "SKH2026").trim();
+        if (!url) return Promise.resolve(false);
+        if (typeof navigator !== "undefined" && navigator.onLine === false) {
+          updateCloudSyncBadge("error");
+          return Promise.resolve(false);
+        }
+
+        cloudSyncInProgress = true;
+        updateCloudSyncBadge("syncing");
+
+        const sep = url.includes("?") ? "&" : "?";
+        const fetchUrl = `${url}${sep}key=${encodeURIComponent(key)}&t=${Date.now()}`;
+
+        return fetch(fetchUrl, {
+          method: "GET",
+          redirect: "follow"
+        })
+          .then((res) => res.json())
+          .then((resp) => {
+            cloudSyncInProgress = false;
+            if (!resp || !resp.ok) {
+              const errMsg = resp && resp.error ? resp.error : "Pull failed";
+              updateCloudSyncBadge("error", `Google Drive Sync Error: ${errMsg}`);
+              if (manualFeedback) showToast(`Drive Error: ${errMsg}`);
+              return false;
+            }
+
+            if (resp.hasData && resp.data && typeof resp.data === "object") {
+              const cloudNormalized = normalizeStateObject(resp.data);
+              // Keep local cloud connection credentials intact
+              cloudNormalized.cloudSyncUrl = url;
+              cloudNormalized.cloudSyncKey = key;
+
+              const cloudTime = Number(cloudNormalized.updatedAt || 0);
+              const localTime = Number(state.updatedAt || 0);
+
+              if (manualFeedback || cloudTime > localTime) {
+                state = cloudNormalized;
+                state.lastCloudSyncAt = Date.now();
+                writeStorage(state);
+                updateStorageStatusLabel();
+                if (activeStaffId) {
+                  const idx = state.staff.findIndex((x) => x.id === activeStaffId);
+                  const staff = idx >= 0 ? state.staff[idx] : null;
+                  if (staff) renderHeaderStaffTitle(staff, STAFF_THEMES[idx % STAFF_THEMES.length]);
+                  renderHeldBanner();
+                  renderStaffSummary();
+                } else if (managerDashboardOpen) {
+                  renderHeaderManagerTitle();
+                  renderManagerOverview();
+                  renderManagerBillsList();
+                } else {
+                  renderHeaderBusinessName();
+                  renderFrontScreen();
+                }
+                if (manualFeedback) showToast("Loaded latest data from Google Drive ✓");
+              } else if (localTime > cloudTime) {
+                // Local has newer changes -> push to cloud
+                pushStateToGoogleDrive(false);
+              }
+            } else if (state.savedBills.length > 0) {
+              // Cloud is empty but local has data -> push local up to cloud
+              pushStateToGoogleDrive(false);
+            }
+
+            state.lastCloudSyncAt = Date.now();
+            writeStorage(state);
+            updateCloudSyncBadge("ok");
+            return true;
+          })
+          .catch(() => {
+            cloudSyncInProgress = false;
+            updateCloudSyncBadge("error");
+            if (manualFeedback) showToast("Could not connect to Google Drive");
+            return false;
+          });
+      }
+
+      function saveState(skipCloudPush) {
+        pruneExpiredThreeYearData(state);
+        writeStorage(state);
+        if (!skipCloudPush && state.cloudSyncUrl && state.cloudSyncUrl.trim() !== "") {
+          if (cloudPushDebounceTimer) clearTimeout(cloudPushDebounceTimer);
+          cloudPushDebounceTimer = setTimeout(() => {
+            pushStateToGoogleDrive(false);
+          }, 1500);
+        }
+      }
+
+      function updateStorageStatusLabel() {
+        const totalBills = Array.isArray(state.savedBills) ? state.savedBills.length : 0;
+        const persistText = persistentStorageGranted ? "Persistent Storage Granted" : "IndexedDB + Local Mirror";
+        const msg = `3-Year Retention Active (1,095 Days) • ${totalBills} Saved Bills • ${persistText}`;
+        const mgrEl = document.getElementById("mgrBackupStatusText");
+        if (mgrEl) mgrEl.textContent = msg;
+      }
+
+      function downloadCsvFile(filename, rows) {
+        const csvContent = rows
+          .map((row) =>
+            row
+              .map((cell) => {
+                const str = String(cell == null ? "" : cell);
+                if (str.includes(",") || str.includes('"') || str.includes("\n")) {
+                  return '"' + str.replace(/"/g, '""') + '"';
+                }
+                return str;
+              })
+              .join(",")
+          )
+          .join("\r\n");
+        const blob = new Blob(["\uFEFF" + csvContent], { type: "text/csv;charset=utf-8;" });
+        const url = URL.createObjectURL(blob);
+        const a = document.createElement("a");
+        a.href = url;
+        a.download = filename;
+        document.body.appendChild(a);
+        a.click();
+        document.body.removeChild(a);
+        setTimeout(() => URL.revokeObjectURL(url), 1000);
+      }
+
+      function exportStaffOverviewCsv() {
+        const mode = document.getElementById("mgrPeriodModeSelect").value || "today";
+        const todayKey = getTodayKey();
+        const selectedDate = mode === "today" ? todayKey : (document.getElementById("mgrDateInput").value || todayKey);
+        const selectedMonth = document.getElementById("mgrMonthInput").value || getMonthKey();
+        const periodLabel = mode === "today" || mode === "date" ? formatBackupDateTag(new Date(selectedDate + "T00:00:00")) : mode === "month" ? selectedMonth.split("-").reverse().join("") : "All-3-Years";
+
+        const rows = [
+          ["Business", state.businessName, "Period", periodLabel],
+          [],
+          ["Staff Name", "Code", "Bills Count", "Total Sales (INR)", "Commission Rate (%)", "Period Commission (INR)", "Selected Month Commission (INR)", "Total Days Present", "Present Today"]
+        ];
+
+        state.staff.forEach((s) => {
+          let periodSales = 0;
+          let periodBills = 0;
+          let periodCom = 0;
+
+          if (mode === "today" || mode === "date") {
+            const st = (state.dailySales[selectedDate] || {})[s.id] || { billsCount: 0, totalAmount: 0, commission: 0 };
+            periodBills = Number(st.billsCount || 0);
+            periodSales = Number(st.totalAmount || 0);
+            periodCom = Number(st.commission || 0);
+          } else if (mode === "month") {
+            Object.keys(state.dailySales).forEach((dKey) => {
+              if (dKey.startsWith(selectedMonth)) {
+                const st = (state.dailySales[dKey] || {})[s.id];
+                if (st) {
+                  periodBills += Number(st.billsCount || 0);
+                  periodSales += Number(st.totalAmount || 0);
+                  periodCom += Number(st.commission || 0);
+                }
+              }
+            });
+          } else {
+            Object.keys(state.dailySales).forEach((dKey) => {
+              const st = (state.dailySales[dKey] || {})[s.id];
+              if (st) {
+                periodBills += Number(st.billsCount || 0);
+                periodSales += Number(st.totalAmount || 0);
+                periodCom += Number(st.commission || 0);
+              }
+            });
+          }
+
+          const mCom = Number((state.monthlyCom[selectedMonth] || {})[s.id] || 0);
+          const isPresentToday = s.lastPresentDate === todayKey ? "Yes" : "No";
+          rows.push([
+            s.name,
+            s.code,
+            periodBills,
+            periodSales.toFixed(2),
+            s.commissionRate,
+            periodCom.toFixed(2),
+            mCom.toFixed(2),
+            s.daysPresent,
+            isPresentToday
+          ]);
+        });
+
+        downloadCsvFile(`SKH-Staff-Report-${periodLabel}.csv`, rows);
+        showToast("Staff performance CSV report downloaded");
+      }
+
+      function exportFilteredBillsCsv() {
+        const staffFilter = document.getElementById("mgrBillStaffFilter").value;
+        const dateFilter = document.getElementById("mgrBillDateFilter").value;
+        const query = (document.getElementById("mgrBillSearchInput").value || "").trim().toLowerCase();
+
+        const filtered = state.savedBills.filter((b) => {
+          if (staffFilter !== "ALL" && b.staffId !== staffFilter) return false;
+          if (dateFilter && b.dateKey !== dateFilter) return false;
+          if (query && !(b.estNo || "").toLowerCase().includes(query)) return false;
+          return true;
+        });
+
+        if (filtered.length === 0) {
+          showToast("No bills match current filters to export");
+          return;
+        }
+
+        const rows = [
+          ["Est No", "Date", "Staff Name", "Total Qty", "Items Breakdown", "Subtotal (INR)", "Discount Type", "Discount Value", "Discount Amount (INR)", "Final Amount (INR)", "Commission Earned (INR)"]
+        ];
+
+        filtered.forEach((b) => {
+          const staff = getStaffById(b.staffId);
+          const staffName = staff ? staff.name : b.staffId;
+          const qtySum = Number.isFinite(Number(b.totalQty)) ? Number(b.totalQty) : calculateTotalQty(b.items);
+          const itemsStr = (b.items || []).map((it) => `${it.qty}x${Number(it.price).toFixed(2)}`).join(" | ");
+          rows.push([
+            b.estNo,
+            formatDateKeyToDDMMYYYY(b.dateKey, b.displayDate),
+            staffName,
+            qtySum,
+            itemsStr,
+            Number(b.subtotal || 0).toFixed(2),
+            b.discountType || "flat",
+            Number(b.discountValue || 0),
+            Number(b.discountAmount || 0).toFixed(2),
+            Number(b.finalAmount || 0).toFixed(2),
+            Number(b.commissionEarned || 0).toFixed(2)
+          ]);
+        });
+
+        const tag = dateFilter || getTodayKey();
+        const cleanTag = dateFilter ? formatBackupDateTag(new Date(dateFilter + "T00:00:00")) : formatBackupDateTag(new Date());
+        downloadCsvFile(`SKH-Bills-Report-${cleanTag}.csv`, rows);
+        showToast(`Exported ${filtered.length} bills to CSV`);
+      }
+
+      function exportPortableHtml() {
+        try {
+          saveState();
+          const docClone = document.documentElement.cloneNode(true);
+          // Remove transient UI state / modals from clone
+          const toast = docClone.querySelector("#toastBanner");
+          if (toast) toast.classList.add("hidden");
+          docClone.querySelectorAll(".modal-backdrop").forEach((m) => m.classList.add("hidden"));
+
+          let embedScript = docClone.querySelector("#embeddedPosState");
+          if (!embedScript) {
+            embedScript = document.createElement("script");
+            embedScript.id = "embeddedPosState";
+            embedScript.type = "application/json";
+            const bodyEl = docClone.querySelector("body");
+            const firstScript = bodyEl ? bodyEl.querySelector("script") : null;
+            if (bodyEl && firstScript) {
+              bodyEl.insertBefore(embedScript, firstScript);
+            } else if (bodyEl) {
+              bodyEl.appendChild(embedScript);
+            }
+          }
+          // Safely escape closing script tags
+          embedScript.textContent = JSON.stringify(state).replace(/<\/script/gi, "<\\/script");
+
+          const fullHtml = "<!DOCTYPE html>\n" + docClone.outerHTML;
+          const blob = new Blob([fullHtml], { type: "text/html;charset=utf-8" });
+          const url = URL.createObjectURL(blob);
+          const a = document.createElement("a");
+          a.href = url;
+          a.download = `Shanti-Kangan-Hall-POS-With-Data-${formatBackupDateTag(new Date())}.html`;
+          document.body.appendChild(a);
+          a.click();
+          document.body.removeChild(a);
+          setTimeout(() => URL.revokeObjectURL(url), 1500);
+          showToast("App + Data (.html) downloaded — ready to share to mobile!");
+        } catch (err) {
+          showToast("Could not export portable HTML file");
+        }
+      }
+
+      function exportThreeYearBackup() {
+        try {
+          const payload = {
+            app: "Shanti Kangan Hall Retail POS",
+            retentionPolicy: "3-Years (1095 Days)",
+            exportedAt: new Date().toISOString(),
+            data: state
+          };
+          const jsonStr = JSON.stringify(payload, null, 2);
+          const blob = new Blob([jsonStr], { type: "application/json" });
+          const url = URL.createObjectURL(blob);
+          const a = document.createElement("a");
+          a.href = url;
+          a.download = `Shanti-Kangan-Hall-POS-Backup-${formatBackupDateTag(new Date())}.json`;
+          document.body.appendChild(a);
+          a.click();
+          document.body.removeChild(a);
+          setTimeout(() => URL.revokeObjectURL(url), 1000);
+          showToast("3-Year backup downloaded");
+        } catch (err) {
+          showToast("Could not export backup");
+        }
+      }
+
+      function handleImportBackupFile(file) {
+        if (!file) return;
+        const reader = new FileReader();
+        reader.onload = (ev) => {
+          try {
+            const parsed = JSON.parse(String(ev.target.result || ""));
+            const candidate = parsed && parsed.data && typeof parsed.data === "object" ? parsed.data : parsed;
+            if (!candidate || !Array.isArray(candidate.staff)) {
+              showToast("Invalid POS backup file");
+              return;
+            }
+            state = normalizeStateObject(candidate);
+            saveState();
+            updateStorageStatusLabel();
+            showToast("3-Year backup restored successfully");
+            if (managerDashboardOpen) {
+              openManagerDashboard();
+            } else if (activeStaffId) {
+              openStaffWorkspace(activeStaffId);
+            } else {
+              showFrontScreen();
+            }
+          } catch (err) {
+            showToast("Failed to read backup JSON file");
+          }
+        };
+        reader.readAsText(file);
+      }
+
+      // Active POS Session State
+      let activeStaffId = null;
+      let calcExpr = "";
+      let currentItems = [];
+      let discountType = "flat";
+      let discountValue = 0;
+      let modalDiscType = "flat";
+
+      function getStaffById(id) {
+        return state.staff.find((s) => s.id === id) || null;
+      }
+
+      function getTodayStaffStat(staffId) {
+        const tKey = getTodayKey();
+        if (!state.dailySales[tKey]) state.dailySales[tKey] = {};
+        if (!state.dailySales[tKey][staffId]) {
+          state.dailySales[tKey][staffId] = { billsCount: 0, totalAmount: 0, commission: 0 };
+        }
+        return state.dailySales[tKey][staffId];
+      }
+
+      function getMonthStaffCom(staffId) {
+        const mKey = getMonthKey();
+        if (!state.monthlyCom[mKey]) state.monthlyCom[mKey] = {};
+        if (!Number.isFinite(Number(state.monthlyCom[mKey][staffId]))) {
+          state.monthlyCom[mKey][staffId] = 0;
+        }
+        return Number(state.monthlyCom[mKey][staffId]);
+      }
+
+      function addMonthStaffCom(staffId, delta) {
+        const mKey = getMonthKey();
+        const current = getMonthStaffCom(staffId);
+        state.monthlyCom[mKey][staffId] = Math.max(0, current + delta);
+      }
+
+      function getHeldBillForStaff(staffId) {
+        if (!state.heldBills || typeof state.heldBills !== "object") {
+          state.heldBills = {};
+        }
+        const hb = state.heldBills[staffId];
+        if (hb && ((Array.isArray(hb.items) && hb.items.length > 0) || (hb.calcExpr && hb.calcExpr.trim() !== ""))) {
+          return hb;
+        }
+        return null;
+      }
+
+      function formatEstNumber(staff) {
+        const seqStr = String(staff.billSeq).padStart(3, "0");
+        return `${staff.code}-${seqStr}`;
+      }
+
+      function hasMultiplyInExpr(expr) {
+        return expr.includes("x");
+      }
+
+      function parseCalcExpression(expr) {
+        const clean = expr.trim();
+        if (!clean || clean === ".") {
+          return { qty: 1, price: 0, total: 0, valid: false };
+        }
+        if (clean.includes("x")) {
+          const parts = clean.split("x");
+          const rawQty = parseFloat(parts[0]);
+          const rawPrice = parseFloat(parts[1]);
+          const qty = Number.isFinite(rawQty) && rawQty > 0 ? rawQty : 1;
+          const price = Number.isFinite(rawPrice) && rawPrice >= 0 ? rawPrice : 0;
+          return {
+            qty,
+            price,
+            total: qty * price,
+            valid: price > 0
+          };
+        } else {
+          const rawPrice = parseFloat(clean);
+          const price = Number.isFinite(rawPrice) && rawPrice >= 0 ? rawPrice : 0;
+          return {
+            qty: 1,
+            price,
+            total: price,
+            valid: price > 0
+          };
+        }
+      }
+
+      function updateCalcUI() {
+        const exprEl = document.getElementById("calcExprDisplay");
+        const prevEl = document.getElementById("calcPreviewDisplay");
+        const mulBtn = document.getElementById("multiplyKeyBtn");
+
+        const shownExpr = calcExpr === "" ? "0" : calcExpr;
+        exprEl.textContent = shownExpr;
+
+        const usedMul = hasMultiplyInExpr(calcExpr);
+        mulBtn.disabled = usedMul;
+
+        const parsed = parseCalcExpression(calcExpr);
+        prevEl.textContent = `${parsed.qty} x ${parsed.price.toFixed(2)} = ${formatMoney(parsed.total)}`;
+      }
+
+      function handleCalcKey(key) {
+        if (key === ".") {
+          const activeSeg = calcExpr.includes("x") ? calcExpr.split("x")[1] : calcExpr;
+          if (activeSeg.includes(".")) return;
+          if (activeSeg === "") {
+            calcExpr += "0.";
+          } else {
+            calcExpr += ".";
+          }
+          updateCalcUI();
+          return;
+        }
+
+        if (key === "00") {
+          const activeSeg = calcExpr.includes("x") ? calcExpr.split("x")[1] : calcExpr;
+          if (activeSeg === "" || activeSeg === "0") {
+            if (activeSeg === "") calcExpr += "0";
+            updateCalcUI();
+            return;
+          }
+          calcExpr += "00";
+          updateCalcUI();
+          return;
+        }
+
+        const activeSeg = calcExpr.includes("x") ? calcExpr.split("x")[1] : calcExpr;
+        if (activeSeg === "0") {
+          calcExpr = calcExpr.slice(0, -1) + key;
+        } else {
+          calcExpr += key;
+        }
+        updateCalcUI();
+      }
+
+      function handleCalcAction(action) {
+        if (action === "clear") {
+          calcExpr = "";
+          updateCalcUI();
+          return;
+        }
+
+        if (action === "backspace") {
+          calcExpr = calcExpr.slice(0, -1);
+          updateCalcUI();
+          return;
+        }
+
+        if (action === "multiply") {
+          if (hasMultiplyInExpr(calcExpr)) return;
+          if (calcExpr === "" || calcExpr === ".") {
+            calcExpr = "1x";
+          } else if (calcExpr.endsWith(".")) {
+            calcExpr = calcExpr + "0x";
+          } else {
+            calcExpr = calcExpr + "x";
+          }
+          updateCalcUI();
+          return;
+        }
+
+        if (action === "add") {
+          const parsed = parseCalcExpression(calcExpr);
+          if (!parsed.valid) {
+            showToast("Enter a valid price first");
+            return;
+          }
+          currentItems.push({
+            qty: parsed.qty,
+            price: parsed.price,
+            total: parsed.total
+          });
+          calcExpr = "";
+          updateCalcUI();
+          renderCurrentBill();
+        }
+      }
+
+      function calculateTotalsForItems(items, dType, dVal) {
+        const sub = items.reduce((sum, it) => sum + Number(it.total || 0), 0);
+        let disc = 0;
+        if (sub > 0 && dVal > 0) {
+          if (dType === "percent") {
+            disc = (sub * Math.min(100, dVal)) / 100;
+          } else {
+            disc = dVal;
+          }
+          disc = Math.min(sub, Math.max(0, disc));
+        }
+        return {
+          subtotal: sub,
+          discount: disc,
+          finalAmount: Math.max(0, sub - disc)
+        };
+      }
+
+      function getSubtotal() {
+        return currentItems.reduce((sum, it) => sum + it.total, 0);
+      }
+
+      function getDiscountAmount(subtotal) {
+        if (subtotal <= 0 || discountValue <= 0) return 0;
+        let disc = 0;
+        if (discountType === "percent") {
+          disc = (subtotal * Math.min(100, discountValue)) / 100;
+        } else {
+          disc = discountValue;
+        }
+        return Math.min(subtotal, Math.max(0, disc));
+      }
+
+      function resetDiscardButtonState() {
+        discardConfirmPending = false;
+        if (discardConfirmTimer) {
+          clearTimeout(discardConfirmTimer);
+          discardConfirmTimer = null;
+        }
+        const discardBtn = document.getElementById("discardHeldBillBtn");
+        if (discardBtn) {
+          discardBtn.textContent = "Discard";
+          discardBtn.classList.remove("confirming");
+        }
+      }
+
+      function hideHoldReplaceBar() {
+        const bar = document.getElementById("holdReplaceBar");
+        if (bar) bar.classList.add("hidden");
+      }
+
+      function renderHeldBanner() {
+        const banner = document.getElementById("heldBillBanner");
+        const summaryEl = document.getElementById("heldBillSummaryText");
+        if (!banner || !activeStaffId) return;
+
+        resetDiscardButtonState();
+        hideHoldReplaceBar();
+
+        const held = getHeldBillForStaff(activeStaffId);
+        if (!held) {
+          banner.classList.add("hidden");
+          return;
+        }
+
+        const totals = calculateTotalsForItems(
+          held.items || [],
+          held.discountType || "flat",
+          Number(held.discountValue || 0)
+        );
+        const count = (held.items || []).length;
+        summaryEl.textContent = `${count} ${count === 1 ? "item" : "items"} • ${formatMoney(totals.finalAmount)}`;
+        banner.classList.remove("hidden");
+      }
+
+      function executeHoldSave(mode) {
+        const staff = getStaffById(activeStaffId);
+        if (!staff) return;
+
+        const existingHold = getHeldBillForStaff(staff.id);
+        const newHold = {
+          items: currentItems.map((it) => ({ ...it })),
+          discountType,
+          discountValue,
+          calcExpr
+        };
+
+        hideHoldReplaceBar();
+
+        if (mode === "swap" && existingHold) {
+          state.heldBills[staff.id] = newHold;
+          currentItems = Array.isArray(existingHold.items) ? existingHold.items.map((it) => ({ ...it })) : [];
+          discountType = existingHold.discountType || "flat";
+          discountValue = Number(existingHold.discountValue || 0);
+          calcExpr = existingHold.calcExpr || "";
+          saveState();
+          updateCalcUI();
+          renderCurrentBill();
+          renderHeldBanner();
+          showToast(`Swapped active bill with held bill for ${staff.name}`);
+        } else {
+          state.heldBills[staff.id] = newHold;
+          saveState();
+          resetCurrentBillOnly();
+          renderHeldBanner();
+          showToast(`Bill on hold for ${staff.name} — enter next bill`);
+        }
+      }
+
+      function holdCurrentBill() {
+        const staff = getStaffById(activeStaffId);
+        if (!staff) return;
+
+        const hasItems = currentItems.length > 0;
+        const hasDraftExpr = calcExpr.trim() !== "";
+        if (!hasItems && !hasDraftExpr) {
+          showToast("Add items before putting a bill on hold");
+          return;
+        }
+
+        const existingHold = getHeldBillForStaff(staff.id);
+        if (existingHold) {
+          const bar = document.getElementById("holdReplaceBar");
+          if (bar) bar.classList.remove("hidden");
+          return;
+        }
+
+        executeHoldSave("replace");
+      }
+
+      function continueHeldBill() {
+        const staff = getStaffById(activeStaffId);
+        if (!staff) return;
+        const held = getHeldBillForStaff(staff.id);
+        if (!held) return;
+
+        if (currentItems.length > 0 || calcExpr.trim() !== "") {
+          state.heldBills[staff.id] = {
+            items: currentItems.map((it) => ({ ...it })),
+            discountType,
+            discountValue,
+            calcExpr
+          };
+          showToast("Continued held bill (current bill moved to Hold)");
+        } else {
+          delete state.heldBills[staff.id];
+          showToast(`Continued held bill for ${staff.name}`);
+        }
+
+        currentItems = Array.isArray(held.items) ? held.items.map((it) => ({ ...it })) : [];
+        discountType = held.discountType || "flat";
+        discountValue = Number(held.discountValue || 0);
+        calcExpr = held.calcExpr || "";
+
+        saveState();
+        updateCalcUI();
+        renderCurrentBill();
+        renderHeldBanner();
+      }
+
+      function handleDiscardHeldBillClick() {
+        const staff = getStaffById(activeStaffId);
+        if (!staff) return;
+        const discardBtn = document.getElementById("discardHeldBillBtn");
+
+        if (!discardConfirmPending) {
+          discardConfirmPending = true;
+          if (discardBtn) {
+            discardBtn.textContent = "Confirm Discard?";
+            discardBtn.classList.add("confirming");
+          }
+          discardConfirmTimer = setTimeout(() => {
+            resetDiscardButtonState();
+          }, 3500);
+          return;
+        }
+
+        delete state.heldBills[staff.id];
+        saveState();
+        renderHeldBanner();
+        showToast("Held bill discarded");
+      }
+
+      function renderCurrentBill() {
+        const listEl = document.getElementById("billItemsList");
+        if (currentItems.length === 0) {
+          listEl.innerHTML = `<div class="empty-bill">No items added yet. Use calculator and press + ADD TO BILL.</div>`;
+        } else {
+          listEl.innerHTML = currentItems
+            .map(
+              (item, idx) => `
+              <div class="bill-item-row">
+                <div class="bill-item-eq">${item.qty} x ${item.price.toFixed(2)} = ${formatMoney(item.total)}</div>
+                <div class="bill-item-actions">
+                  <button type="button" class="mini-btn" title="Edit item in calculator" data-edit-idx="${idx}">✎</button>
+                  <button type="button" class="mini-btn del" title="Remove item" data-remove-idx="${idx}">✕</button>
+                </div>
+              </div>`
+            )
+            .join("");
+
+          listEl.querySelectorAll("[data-edit-idx]").forEach((btn) => {
+            btn.addEventListener("click", () => {
+              const i = Number(btn.getAttribute("data-edit-idx"));
+              const item = currentItems[i];
+              if (!item) return;
+              currentItems.splice(i, 1);
+              calcExpr = item.qty === 1 ? String(item.price) : `${item.qty}x${item.price}`;
+              updateCalcUI();
+              renderCurrentBill();
+            });
+          });
+
+          listEl.querySelectorAll("[data-remove-idx]").forEach((btn) => {
+            btn.addEventListener("click", () => {
+              const i = Number(btn.getAttribute("data-remove-idx"));
+              currentItems.splice(i, 1);
+              renderCurrentBill();
+            });
+          });
+        }
+
+        const sub = getSubtotal();
+        const disc = getDiscountAmount(sub);
+        const finalAmt = Math.max(0, sub - disc);
+
+        document.getElementById("subtotalDisplay").textContent = formatMoney(sub);
+        const tagEl = document.getElementById("discountTag");
+        if (disc > 0) {
+          tagEl.textContent = discountType === "percent" ? `(${discountValue}%)` : "(Flat)";
+        } else {
+          tagEl.textContent = "";
+        }
+        document.getElementById("discountAmountDisplay").textContent = `-${formatMoney(disc)}`;
+        document.getElementById("finalBillDisplay").textContent = formatMoney(finalAmt);
+      }
+
+      function renderRecentStaffBills() {
+        const listEl = document.getElementById("recentBillsList");
+        const countEl = document.getElementById("recentBillsCountLabel");
+        if (!listEl || !activeStaffId) return;
+
+        const tKey = getTodayKey();
+        const bills = state.savedBills.filter(
+          (b) => b.staffId === activeStaffId && b.dateKey === tKey
+        );
+
+        countEl.textContent = `${bills.length} ${bills.length === 1 ? "bill" : "bills"}`;
+
+        if (bills.length === 0) {
+          listEl.innerHTML = `<div class="empty-bill" style="padding:14px;">No saved estimations yet today for this staff member.</div>`;
+          return;
+        }
+
+        listEl.innerHTML = bills
+          .map(
+            (b) => `
+            <div class="recent-bill-row">
+              <div>
+                <strong>${escapeHtml(b.estNo)}</strong> • ${b.items.length} item(s) • <strong>${formatMoney(b.finalAmount)}</strong>
+              </div>
+              <button type="button" class="mini-btn" data-reprint-id="${escapeHtml(b.id)}">Reprint</button>
+            </div>`
+          )
+          .join("");
+
+        listEl.querySelectorAll("[data-reprint-id]").forEach((btn) => {
+          btn.addEventListener("click", () => {
+            const bid = btn.getAttribute("data-reprint-id");
+            const found = state.savedBills.find((x) => x.id === bid);
+            if (!found) return;
+            pendingPreviewActive = false;
+            populateEstimationModal(found);
+            document.getElementById("printModal").classList.remove("hidden");
+          });
+        });
+      }
+
+      function renderStaffSummary() {
+        const staff = getStaffById(activeStaffId);
+        if (!staff) return;
+
+        const todayStat = getTodayStaffStat(staff.id);
+        const monthCom = getMonthStaffCom(staff.id);
+        const todayStr = formatDisplayDate(new Date());
+        const tKey = getTodayKey();
+        const estNo = formatEstNumber(staff);
+
+        document.getElementById("currentEstBadge").textContent = `Est No: ${estNo}`;
+
+        document.getElementById("summaryStaffCodeBadge").textContent = `Code: ${staff.code}`;
+        document.getElementById("summaryStaffName").textContent = staff.name;
+        document.getElementById("summaryDate").textContent = todayStr;
+        document.getElementById("summaryNextEst").textContent = `Next Est No: ${estNo}`;
+
+        document.getElementById("summaryTodaySales").textContent = formatMoney(todayStat.totalAmount);
+        document.getElementById("summaryTodayCount").textContent = `${todayStat.billsCount} Bills Today`;
+
+        document.getElementById("summaryTodayCom").textContent = formatMoney(todayStat.commission);
+        document.getElementById("summaryMonthCom").textContent = `Month Com: ${formatMoney(monthCom)}`;
+
+        const rateDisplay = document.getElementById("inlineComRateDisplay");
+        if (rateDisplay) rateDisplay.textContent = `${staff.commissionRate}%`;
+
+        document.getElementById("summaryDaysPresent").textContent = `${staff.daysPresent} Days Present`;
+        const attBtn = document.getElementById("toggleAttendanceBtn");
+        if (staff.lastPresentDate === tKey) {
+          attBtn.textContent = "Present Marked Today ✓";
+          attBtn.classList.add("marked");
+        } else {
+          attBtn.textContent = "Mark Present Today";
+          attBtn.classList.remove("marked");
+        }
+
+        renderRecentStaffBills();
+      }
+
+      function renderFrontScreen() {
+        const grid = document.getElementById("frontScreen");
+        if (!grid) return;
+
+        grid.innerHTML = state.staff
+          .map((staff, idx) => {
+            const todayStat = getTodayStaffStat(staff.id);
+            const held = getHeldBillForStaff(staff.id);
+            const theme = STAFF_THEMES[idx % STAFF_THEMES.length];
+            let heldTag = "";
+            if (held) {
+              const heldTotals = calculateTotalsForItems(
+                held.items || [],
+                held.discountType || "flat",
+                Number(held.discountValue || 0)
+              );
+              heldTag = `<div class="staff-btn-held">Bill on Hold (${formatMoney(heldTotals.finalAmount)})</div>`;
+            }
+            return `
+              <button type="button" class="staff-btn" style="--card-color:${theme.accent}; --card-bg:${theme.bg}; --card-border:${theme.border};" data-staff-id="${staff.id}">
+                <div class="staff-btn-name">${escapeHtml(staff.name)}</div>
+                <div class="staff-btn-bills">Bills: ${todayStat.billsCount}</div>
+                <div class="staff-btn-com">Com: ${formatMoney(todayStat.commission)}</div>
+                ${heldTag}
+              </button>`;
+          })
+          .join("");
+
+        grid.querySelectorAll("[data-staff-id]").forEach((btn) => {
+          btn.addEventListener("click", () => {
+            openStaffWorkspace(btn.getAttribute("data-staff-id"));
+          });
+        });
+      }
+
+      function showFrontScreen() {
+        activeStaffId = null;
+        managerDashboardOpen = false;
+        calcExpr = "";
+        currentItems = [];
+        discountType = "flat";
+        discountValue = 0;
+        pendingPreviewActive = false;
+        resetDiscardButtonState();
+        hideHoldReplaceBar();
+
+        renderHeaderBusinessName();
+        document.getElementById("posWorkspace").classList.add("hidden");
+        document.getElementById("managerDashboardSection").classList.add("hidden");
+        document.getElementById("backToStaffBtn").classList.add("hidden");
+        document.getElementById("frontScreenSection").classList.remove("hidden");
+        renderFrontScreen();
+      }
+
+      function openStaffWorkspace(staffId) {
+        const staffIndex = state.staff.findIndex((s) => s.id === staffId);
+        const staff = staffIndex >= 0 ? state.staff[staffIndex] : null;
+        if (!staff) return;
+
+        activeStaffId = staff.id;
+        managerDashboardOpen = false;
+        calcExpr = "";
+        currentItems = [];
+        discountType = "flat";
+        discountValue = 0;
+        pendingPreviewActive = false;
+
+        const theme = STAFF_THEMES[staffIndex % STAFF_THEMES.length];
+        renderHeaderStaffTitle(staff, theme);
+
+        const backBtn = document.getElementById("backToStaffBtn");
+        if (backBtn) {
+          backBtn.style.setProperty("--staff-btn-bg", theme.accent);
+          backBtn.style.setProperty("--staff-btn-border", theme.accent);
+          backBtn.classList.remove("hidden");
+        }
+
+        document.getElementById("frontScreenSection").classList.add("hidden");
+        document.getElementById("managerDashboardSection").classList.add("hidden");
+        document.getElementById("posWorkspace").classList.remove("hidden");
+
+        updateCalcUI();
+        renderHeldBanner();
+        renderCurrentBill();
+        renderStaffSummary();
+      }
+
+      function resetCurrentBillOnly() {
+        calcExpr = "";
+        currentItems = [];
+        discountType = "flat";
+        discountValue = 0;
+        updateCalcUI();
+        renderCurrentBill();
+      }
+
+      function populateEstimationModal(bill) {
+        document.getElementById("estShopName").textContent = state.businessName;
+        document.getElementById("estDateText").textContent = `DATE: ${formatDateKeyToDDMMYYYY(bill.dateKey, bill.displayDate)}`;
+        document.getElementById("estNumberText").textContent = `Est No: ${bill.estNo}`;
+
+        const tbody = document.getElementById("estItemsBody");
+        tbody.innerHTML = bill.items
+          .map(
+            (it) => `
+            <tr>
+              <td>${it.qty}</td>
+              <td>${Number(it.price).toFixed(2)}</td>
+              <td>${Number(it.total).toFixed(2)}</td>
+            </tr>`
+          )
+          .join("");
+
+        const totalQty = Number.isFinite(Number(bill.totalQty))
+          ? Number(bill.totalQty)
+          : calculateTotalQty(bill.items);
+        const totalQtyEl = document.getElementById("estTotalQtyText");
+        if (totalQtyEl) {
+          totalQtyEl.textContent = formatQtyValue(totalQty);
+        }
+
+        document.getElementById("estSubtotalText").textContent = formatMoney(bill.subtotal);
+
+        const discRow = document.getElementById("estDiscountRow");
+        if (bill.discountAmount > 0) {
+          discRow.classList.remove("hidden");
+          document.getElementById("estDiscountLabel").textContent =
+            bill.discountType === "percent" ? `Discount (${bill.discountValue}%)` : "Discount";
+          document.getElementById("estDiscountVal").textContent = `-${formatMoney(bill.discountAmount)}`;
+        } else {
+          discRow.classList.add("hidden");
+        }
+
+        document.getElementById("estGrandTotalText").textContent = formatMoney(bill.finalAmount);
+      }
+
+      function openEstimationPreviewForCurrentBill() {
+        const staff = getStaffById(activeStaffId);
+        if (!staff) return;
+        if (currentItems.length === 0) {
+          showToast("Add items to the bill first");
+          return;
+        }
+
+        const sub = getSubtotal();
+        const disc = getDiscountAmount(sub);
+        const finalAmt = Math.max(0, sub - disc);
+        const totalQty = calculateTotalQty(currentItems);
+        const estNo = formatEstNumber(staff);
+        const displayDate = formatDisplayDate(new Date());
+
+        const previewDraft = {
+          estNo,
+          displayDate,
+          items: currentItems.map((it) => ({ ...it })),
+          totalQty,
+          subtotal: sub,
+          discountType,
+          discountValue,
+          discountAmount: disc,
+          finalAmount: finalAmt
+        };
+
+        pendingPreviewActive = true;
+        populateEstimationModal(previewDraft);
+        document.getElementById("printModal").classList.remove("hidden");
+      }
+
+      function finalizeAndCommitCurrentBill() {
+        const staff = getStaffById(activeStaffId);
+        if (!staff || currentItems.length === 0) {
+          pendingPreviewActive = false;
+          return;
+        }
+
+        const sub = getSubtotal();
+        const disc = getDiscountAmount(sub);
+        const finalAmt = Math.max(0, sub - disc);
+        const totalQty = calculateTotalQty(currentItems);
+        const comEarned = (finalAmt * staff.commissionRate) / 100;
+        const estNo = formatEstNumber(staff);
+        const now = new Date();
+        const displayDate = formatDisplayDate(now);
+        const dateKey = getTodayKey(now);
+
+        const todayStat = getTodayStaffStat(staff.id);
+        todayStat.billsCount += 1;
+        todayStat.totalAmount += finalAmt;
+        todayStat.commission += comEarned;
+        addMonthStaffCom(staff.id, comEarned);
+
+        const savedRecord = {
+          id: `${estNo}-${Date.now()}`,
+          estNo,
+          staffId: staff.id,
+          dateKey,
+          displayDate,
+          createdAt: now.getTime(),
+          items: currentItems.map((it) => ({ ...it })),
+          totalQty,
+          subtotal: sub,
+          discountType,
+          discountValue,
+          discountAmount: disc,
+          finalAmount: finalAmt,
+          commissionEarned: comEarned
+        };
+
+        state.savedBills.unshift(savedRecord);
+        staff.billSeq += 1;
+        saveState();
+        updateStorageStatusLabel();
+
+        pendingPreviewActive = false;
+        resetCurrentBillOnly();
+        renderStaffSummary();
+      }
+
+      function closeEstimationPreviewWithoutClearing() {
+        document.getElementById("printModal").classList.add("hidden");
+        if (pendingPreviewActive) {
+          pendingPreviewActive = false;
+          showToast("Returned to bill — items kept");
+        }
+      }
+
+      // Discount Modal Handlers
+      function openDiscountModal() {
+        modalDiscType = discountType;
+        syncDiscountModalUI();
+        const input = document.getElementById("discountValueInput");
+        input.value = discountValue > 0 ? discountValue : "";
+        document.getElementById("discountModal").classList.remove("hidden");
+        setTimeout(() => input.focus(), 30);
+      }
+
+      function syncDiscountModalUI() {
+        const flatBtn = document.getElementById("discTypeFlatBtn");
+        const pctBtn = document.getElementById("discTypePercentBtn");
+        const lbl = document.getElementById("discountInputLabel");
+        if (modalDiscType === "percent") {
+          pctBtn.classList.add("active");
+          flatBtn.classList.remove("active");
+          lbl.textContent = "Discount Percentage (%)";
+        } else {
+          flatBtn.classList.add("active");
+          pctBtn.classList.remove("active");
+          lbl.textContent = "Discount Amount (₹)";
+        }
+      }
+
+      // Manager Lock & Dashboard Handlers
+      function openManagerLockModal() {
+        const input = document.getElementById("managerPasswordInput");
+        const errEl = document.getElementById("managerLockError");
+        if (input) input.value = "";
+        if (errEl) errEl.classList.add("hidden");
+        document.getElementById("managerLockModal").classList.remove("hidden");
+        setTimeout(() => {
+          if (input) input.focus();
+        }, 40);
+      }
+
+      function closeManagerLockModal() {
+        document.getElementById("managerLockModal").classList.add("hidden");
+      }
+
+      function renderManagerStaffEditRows() {
+        const tbody = document.getElementById("mgrStaffEditRows");
+        if (!tbody) return;
+        tbody.innerHTML = state.staff
+          .map(
+            (s, i) => `
+            <tr>
+              <td><input type="text" data-mgr-edit-name="${i}" value="${escapeHtml(s.name)}" /></td>
+              <td><input type="text" data-mgr-edit-code="${i}" maxlength="4" value="${escapeHtml(s.code)}" style="text-transform:uppercase;" /></td>
+              <td><input type="number" data-mgr-edit-rate="${i}" min="0" max="100" step="0.5" value="${s.commissionRate}" /></td>
+            </tr>`
+          )
+          .join("");
+      }
+
+      function syncManagerPeriodFilterVisibility() {
+        const mode = document.getElementById("mgrPeriodModeSelect").value;
+        const dateWrap = document.getElementById("mgrDatePickerWrap");
+        const monthWrap = document.getElementById("mgrMonthPickerWrap");
+        if (mode === "today" || mode === "date") {
+          dateWrap.classList.remove("hidden");
+          monthWrap.classList.remove("hidden");
+        } else if (mode === "month") {
+          dateWrap.classList.add("hidden");
+          monthWrap.classList.remove("hidden");
+        } else {
+          dateWrap.classList.add("hidden");
+          monthWrap.classList.add("hidden");
+        }
+      }
+
+      function switchManagerTab(tabName) {
+        document.querySelectorAll("[data-mgr-tab]").forEach((btn) => {
+          btn.classList.toggle("active", btn.getAttribute("data-mgr-tab") === tabName);
+        });
+        document.getElementById("mgrTabOverview").classList.toggle("hidden", tabName !== "overview");
+        document.getElementById("mgrTabBills").classList.toggle("hidden", tabName !== "bills");
+        document.getElementById("mgrTabSecurity").classList.toggle("hidden", tabName !== "settings");
+
+        if (tabName === "overview") {
+          syncManagerPeriodFilterVisibility();
+          renderManagerOverview();
+        } else if (tabName === "bills") {
+          renderManagerBillsList();
+        } else if (tabName === "settings") {
+          document.getElementById("mgrResetConfirmBar").classList.add("hidden");
+          document.getElementById("mgrBusinessNameInput").value = state.businessName;
+          document.getElementById("mgrCloudScriptUrlInput").value = state.cloudSyncUrl || "";
+          document.getElementById("mgrCloudSyncKeyInput").value = state.cloudSyncKey || "SKH2026";
+          updateCloudSyncBadge();
+          document.getElementById("mgrNewPasswordInput").value = "";
+          document.getElementById("mgrConfirmPasswordInput").value = "";
+          document.getElementById("mgrSecurityMsg").classList.add("hidden");
+          renderManagerStaffEditRows();
+          updateStorageStatusLabel();
+        }
+      }
+
+      function openManagerDashboard() {
+        activeStaffId = null;
+        managerDashboardOpen = true;
+
+        const todayKey = getTodayKey(new Date());
+        const monthKey = getMonthKey(new Date());
+        document.getElementById("mgrPeriodModeSelect").value = "today";
+        document.getElementById("mgrDateInput").value = todayKey;
+        document.getElementById("mgrMonthInput").value = monthKey;
+
+        const staffFilter = document.getElementById("mgrBillStaffFilter");
+        staffFilter.innerHTML =
+          `<option value="ALL">All Staff</option>` +
+          state.staff
+            .map((s) => `<option value="${escapeHtml(s.id)}">${escapeHtml(s.name)} (${escapeHtml(s.code)})</option>`)
+            .join("");
+        document.getElementById("mgrBillDateFilter").value = "";
+        document.getElementById("mgrBillSearchInput").value = "";
+
+        renderHeaderManagerTitle();
+        const backBtn = document.getElementById("backToStaffBtn");
+        if (backBtn) {
+          backBtn.style.setProperty("--staff-btn-bg", "#0f172a");
+          backBtn.style.setProperty("--staff-btn-border", "#334155");
+          backBtn.classList.remove("hidden");
+        }
+
+        document.getElementById("frontScreenSection").classList.add("hidden");
+        document.getElementById("posWorkspace").classList.add("hidden");
+        document.getElementById("managerDashboardSection").classList.remove("hidden");
+
+        switchManagerTab("overview");
+      }
+
+      function renderManagerOverview() {
+        const mode = document.getElementById("mgrPeriodModeSelect").value || "today";
+        const todayKey = getTodayKey();
+        const selectedDate = mode === "today" ? todayKey : (document.getElementById("mgrDateInput").value || todayKey);
+        const selectedMonth = document.getElementById("mgrMonthInput").value || getMonthKey();
+
+        let totalShopSales = 0;
+        let totalShopBills = 0;
+        let totalShopCom = 0;
+        let presentTodayCount = 0;
+
+        state.staff.forEach((s) => {
+          if (s.lastPresentDate === todayKey) {
+            presentTodayCount += 1;
+          }
+        });
+
+        const tbody = document.getElementById("mgrStaffTableBody");
+        tbody.innerHTML = state.staff
+          .map((s, sIdx) => {
+            let periodSales = 0;
+            let periodBills = 0;
+            let periodCom = 0;
+            const theme = STAFF_THEMES[sIdx % STAFF_THEMES.length];
+
+            if (mode === "today" || mode === "date") {
+              const dayMap = state.dailySales[selectedDate] || {};
+              const st = dayMap[s.id] || { billsCount: 0, totalAmount: 0, commission: 0 };
+              periodBills = Number(st.billsCount || 0);
+              periodSales = Number(st.totalAmount || 0);
+              periodCom = Number(st.commission || 0);
+            } else if (mode === "month") {
+              Object.keys(state.dailySales).forEach((dKey) => {
+                if (dKey.startsWith(selectedMonth)) {
+                  const st = (state.dailySales[dKey] || {})[s.id];
+                  if (st) {
+                    periodBills += Number(st.billsCount || 0);
+                    periodSales += Number(st.totalAmount || 0);
+                    periodCom += Number(st.commission || 0);
+                  }
+                }
+              });
+            } else {
+              // All 3 Years
+              Object.keys(state.dailySales).forEach((dKey) => {
+                const st = (state.dailySales[dKey] || {})[s.id];
+                if (st) {
+                  periodBills += Number(st.billsCount || 0);
+                  periodSales += Number(st.totalAmount || 0);
+                  periodCom += Number(st.commission || 0);
+                }
+              });
+            }
+
+            const monthMap = state.monthlyCom[selectedMonth] || {};
+            const mCom = Number(monthMap[s.id] || 0);
+            const isPresentToday = s.lastPresentDate === todayKey;
+
+            totalShopSales += periodSales;
+            totalShopBills += periodBills;
+            totalShopCom += periodCom;
+
+            return `
+              <tr>
+                <td>
+                  <span class="mgr-staff-chip" style="background:${theme.bg};">${escapeHtml(s.name)}</span>
+                  <span style="color:var(--muted); font-size:0.78rem; font-weight:700; margin-left:4px;">(${escapeHtml(s.code)})</span>
+                </td>
+                <td><strong>${periodBills}</strong></td>
+                <td><strong style="color:#1e3a8a;">${formatMoney(periodSales)}</strong></td>
+                <td>
+                  <input type="number" class="mgr-rate-input" data-mgr-rate-id="${escapeHtml(s.id)}" min="0" max="100" step="0.5" value="${s.commissionRate}" />
+                </td>
+                <td style="color:var(--success); font-weight:900;">${formatMoney(periodCom)}</td>
+                <td style="font-weight:800; color:#5b21b6;">${formatMoney(mCom)}</td>
+                <td>
+                  <button type="button" class="mini-btn" data-mgr-att-id="${escapeHtml(s.id)}" style="${isPresentToday ? "background:var(--success); color:#ffffff; border-color:var(--success);" : "background:#fef3c7; color:#92400e; border-color:#fcd34d;"}">
+                    ${isPresentToday ? "Present ✓" : "Absent"} (${s.daysPresent}d)
+                  </button>
+                </td>
+              </tr>`;
+          })
+          .join("");
+
+        document.getElementById("mgrKpiSales").textContent = formatMoney(totalShopSales);
+        document.getElementById("mgrKpiBills").textContent = String(totalShopBills);
+        document.getElementById("mgrKpiCom").textContent = formatMoney(totalShopCom);
+        document.getElementById("mgrKpiPresent").textContent = `${presentTodayCount} / ${state.staff.length}`;
+
+        tbody.querySelectorAll("[data-mgr-rate-id]").forEach((inp) => {
+          inp.addEventListener("change", () => {
+            const sid = inp.getAttribute("data-mgr-rate-id");
+            const staff = getStaffById(sid);
+            const val = parseFloat(inp.value);
+            if (staff && Number.isFinite(val) && val >= 0) {
+              staff.commissionRate = val;
+              saveState();
+              showToast(`Updated ${staff.name}'s rate to ${val}%`);
+            }
+          });
+        });
+
+        tbody.querySelectorAll("[data-mgr-att-id]").forEach((btn) => {
+          btn.addEventListener("click", () => {
+            const sid = btn.getAttribute("data-mgr-att-id");
+            const staff = getStaffById(sid);
+            if (!staff) return;
+            if (staff.lastPresentDate === todayKey) {
+              staff.lastPresentDate = "";
+              staff.daysPresent = Math.max(0, staff.daysPresent - 1);
+            } else {
+              staff.lastPresentDate = todayKey;
+              staff.daysPresent += 1;
+            }
+            saveState();
+            renderManagerOverview();
+          });
+        });
+      }
+
+      function renderManagerBillsList() {
+        const listEl = document.getElementById("mgrBillsList");
+        const staffFilter = document.getElementById("mgrBillStaffFilter").value;
+        const dateFilter = document.getElementById("mgrBillDateFilter").value;
+        const query = (document.getElementById("mgrBillSearchInput").value || "").trim().toLowerCase();
+
+        const filtered = state.savedBills.filter((b) => {
+          if (staffFilter !== "ALL" && b.staffId !== staffFilter) return false;
+          if (dateFilter && b.dateKey !== dateFilter) return false;
+          if (query && !(b.estNo || "").toLowerCase().includes(query)) return false;
+          return true;
+        });
+
+        if (filtered.length === 0) {
+          listEl.innerHTML = `<div class="empty-bill" style="padding:18px;">No saved estimations match the selected filters.</div>`;
+          return;
+        }
+
+        listEl.innerHTML = filtered
+          .map((b) => {
+            const staffIdx = state.staff.findIndex((x) => x.id === b.staffId);
+            const staff = staffIdx >= 0 ? state.staff[staffIdx] : null;
+            const staffName = staff ? staff.name : b.staffId;
+            const accent = staffIdx >= 0 ? STAFF_THEMES[staffIdx % STAFF_THEMES.length].bg : "var(--primary)";
+            const qtySum = Number.isFinite(Number(b.totalQty)) ? Number(b.totalQty) : calculateTotalQty(b.items);
+            const isVoidConfirm = pendingVoidBillId === b.id;
+            return `
+              <div class="mgr-bill-card" style="border-left-color:${accent};">
+                <div class="bill-link-area" data-mgr-open-bill="${escapeHtml(b.id)}" title="Tap to open and view or delete calculations">
+                  <div><strong style="color:${accent};">${escapeHtml(b.estNo)}</strong> • <strong>${escapeHtml(staffName)}</strong> • <span style="color:var(--muted);">${escapeHtml(formatDateKeyToDDMMYYYY(b.dateKey, b.displayDate))}</span></div>
+                  <div style="font-size:0.8rem; color:#334155; margin-top:2px;">
+                    Qty: <strong>${formatQtyValue(qtySum)}</strong> • Items: ${b.items.length} • Amount: <strong>${formatMoney(b.finalAmount)}</strong>
+                  </div>
+                </div>
+                <div style="display:flex; gap:6px; align-items:center;">
+                  <button type="button" class="mini-btn" style="background:#f0fdf4; color:#15803d; border-color:#86efac;" data-mgr-open-bill="${escapeHtml(b.id)}">View / Edit</button>
+                  <button type="button" class="mini-btn" style="background:#dbeafe; color:#1e3a8a; border-color:#93c5fd;" data-mgr-reprint="${escapeHtml(b.id)}">Reprint</button>
+                  <button type="button" class="mini-btn del" data-mgr-void="${escapeHtml(b.id)}" style="${isVoidConfirm ? "background:var(--danger); color:#ffffff;" : ""}">
+                    ${isVoidConfirm ? "Confirm Delete?" : "Delete"}
+                  </button>
+                </div>
+              </div>`;
+          })
+          .join("");
+
+        listEl.querySelectorAll("[data-mgr-open-bill]").forEach((el) => {
+          el.addEventListener("click", () => {
+            openSavedBillEditor(el.getAttribute("data-mgr-open-bill"));
+          });
+        });
+
+        listEl.querySelectorAll("[data-mgr-reprint]").forEach((btn) => {
+          btn.addEventListener("click", () => {
+            const bid = btn.getAttribute("data-mgr-reprint");
+            const found = state.savedBills.find((x) => x.id === bid);
+            if (!found) return;
+            pendingPreviewActive = false;
+            populateEstimationModal(found);
+            document.getElementById("printModal").classList.remove("hidden");
+          });
+        });
+
+        listEl.querySelectorAll("[data-mgr-void]").forEach((btn) => {
+          btn.addEventListener("click", () => {
+            const bid = btn.getAttribute("data-mgr-void");
+            if (pendingVoidBillId !== bid) {
+              pendingVoidBillId = bid;
+              if (pendingVoidTimer) clearTimeout(pendingVoidTimer);
+              pendingVoidTimer = setTimeout(() => {
+                pendingVoidBillId = null;
+                renderManagerBillsList();
+              }, 3500);
+              renderManagerBillsList();
+              return;
+            }
+            voidSavedBill(bid);
+          });
+        });
+      }
+
+      function voidSavedBill(billId) {
+        const idx = state.savedBills.findIndex((x) => x.id === billId);
+        if (idx === -1) return;
+        const bill = state.savedBills[idx];
+        state.savedBills.splice(idx, 1);
+
+        if (bill.dateKey && state.dailySales[bill.dateKey] && state.dailySales[bill.dateKey][bill.staffId]) {
+          const st = state.dailySales[bill.dateKey][bill.staffId];
+          st.billsCount = Math.max(0, Number(st.billsCount || 0) - 1);
+          st.totalAmount = Math.max(0, Number(st.totalAmount || 0) - Number(bill.finalAmount || 0));
+          const comToSubtract = Number.isFinite(Number(bill.commissionEarned))
+            ? Number(bill.commissionEarned)
+            : 0;
+          st.commission = Math.max(0, Number(st.commission || 0) - comToSubtract);
+
+          const mKey = bill.dateKey.slice(0, 7);
+          if (state.monthlyCom[mKey] && Number.isFinite(Number(state.monthlyCom[mKey][bill.staffId]))) {
+            state.monthlyCom[mKey][bill.staffId] = Math.max(
+              0,
+              Number(state.monthlyCom[mKey][bill.staffId]) - comToSubtract
+            );
+          }
+        }
+
+        pendingVoidBillId = null;
+        saveState();
+        updateStorageStatusLabel();
+        if (managerDashboardOpen) {
+          renderManagerBillsList();
+          renderManagerOverview();
+        }
+        if (activeStaffId) {
+          renderStaffSummary();
+        }
+        showToast(`Deleted ${bill.estNo}`);
+      }
+
+      let editingSavedBillId = null;
+      let confirmDeleteWholeBillPending = false;
+      let confirmDeleteWholeBillTimer = null;
+
+      function recalculateAndSyncSavedBill(bill) {
+        const oldFinal = Number(bill.finalAmount || 0);
+        const oldCom = Number(bill.commissionEarned || 0);
+
+        const totals = calculateTotalsForItems(
+          bill.items || [],
+          bill.discountType || "flat",
+          Number(bill.discountValue || 0)
+        );
+        bill.totalQty = calculateTotalQty(bill.items || []);
+        bill.subtotal = totals.subtotal;
+        bill.discountAmount = totals.discount;
+        bill.finalAmount = totals.finalAmount;
+
+        const staff = getStaffById(bill.staffId);
+        const rate = staff ? Number(staff.commissionRate || 0) : 0;
+        const newCom = (bill.finalAmount * rate) / 100;
+        bill.commissionEarned = newCom;
+
+        const diffFinal = bill.finalAmount - oldFinal;
+        const diffCom = newCom - oldCom;
+
+        if (bill.dateKey && state.dailySales[bill.dateKey] && state.dailySales[bill.dateKey][bill.staffId]) {
+          const st = state.dailySales[bill.dateKey][bill.staffId];
+          st.totalAmount = Math.max(0, Number(st.totalAmount || 0) + diffFinal);
+          st.commission = Math.max(0, Number(st.commission || 0) + diffCom);
+        }
+
+        const mKey = bill.dateKey ? bill.dateKey.slice(0, 7) : "";
+        if (mKey && state.monthlyCom[mKey] && Number.isFinite(Number(state.monthlyCom[mKey][bill.staffId]))) {
+          state.monthlyCom[mKey][bill.staffId] = Math.max(
+            0,
+            Number(state.monthlyCom[mKey][bill.staffId]) + diffCom
+          );
+        }
+
+        saveState();
+        updateStorageStatusLabel();
+        if (activeStaffId) renderStaffSummary();
+        if (managerDashboardOpen) {
+          renderManagerBillsList();
+          renderManagerOverview();
+        }
+      }
+
+      function renderSavedBillEditorContent() {
+        const bill = state.savedBills.find((x) => x.id === editingSavedBillId);
+        if (!bill) {
+          closeSavedBillEditor();
+          return;
+        }
+        const staff = getStaffById(bill.staffId);
+        const staffName = staff ? staff.name : bill.staffId;
+        document.getElementById("editBillModalTitle").textContent = `Bill ${bill.estNo}`;
+        document.getElementById("editBillModalMeta").textContent = `Staff: ${staffName} • Date: ${formatDateKeyToDDMMYYYY(bill.dateKey, bill.displayDate)}`;
+
+        const listEl = document.getElementById("editSavedBillItemsList");
+        if (!bill.items || bill.items.length === 0) {
+          listEl.innerHTML = `<div class="empty-bill" style="padding:14px;">No items left in this bill. Add an item below or delete the entire bill.</div>`;
+        } else {
+          listEl.innerHTML = bill.items
+            .map(
+              (item, idx) => `
+              <div class="bill-item-row">
+                <div class="bill-item-eq">${item.qty} x ${Number(item.price).toFixed(2)} = ${formatMoney(item.total)}</div>
+                <div class="bill-item-actions">
+                  <button type="button" class="mini-btn del" title="Delete this calculation" data-del-saved-item="${idx}">✕ Delete</button>
+                </div>
+              </div>`
+            )
+            .join("");
+
+          listEl.querySelectorAll("[data-del-saved-item]").forEach((btn) => {
+            btn.addEventListener("click", () => {
+              const i = Number(btn.getAttribute("data-del-saved-item"));
+              if (bill.items.length <= 1) {
+                showToast("Use 'Delete Entire Bill' below to remove the last item");
+                return;
+              }
+              bill.items.splice(i, 1);
+              recalculateAndSyncSavedBill(bill);
+              renderSavedBillEditorContent();
+              showToast("Calculation deleted & bill totals updated");
+            });
+          });
+        }
+
+        document.getElementById("editBillSubtotalText").textContent = formatMoney(bill.subtotal);
+        document.getElementById("editBillDiscountText").textContent = `-${formatMoney(bill.discountAmount)}`;
+        document.getElementById("editBillFinalText").textContent = formatMoney(bill.finalAmount);
+      }
+
+      function openSavedBillEditor(billId) {
+        if (!managerDashboardOpen) {
+          showToast("Manager login required to edit or delete saved bills");
+          return;
+        }
+        const bill = state.savedBills.find((x) => x.id === billId);
+        if (!bill) return;
+        editingSavedBillId = bill.id;
+        confirmDeleteWholeBillPending = false;
+        const delWholeBtn = document.getElementById("editBillDeleteWholeBtn");
+        if (delWholeBtn) {
+          delWholeBtn.textContent = "🗑 Delete Entire Bill";
+          delWholeBtn.style.background = "#fff5f5";
+          delWholeBtn.style.color = "var(--danger)";
+        }
+        document.getElementById("editBillAddQty").value = "1";
+        document.getElementById("editBillAddPrice").value = "";
+        renderSavedBillEditorContent();
+        document.getElementById("editSavedBillModal").classList.remove("hidden");
+      }
+
+      function closeSavedBillEditor() {
+        editingSavedBillId = null;
+        confirmDeleteWholeBillPending = false;
+        if (confirmDeleteWholeBillTimer) {
+          clearTimeout(confirmDeleteWholeBillTimer);
+          confirmDeleteWholeBillTimer = null;
+        }
+        document.getElementById("editSavedBillModal").classList.add("hidden");
+      }
+
+      function saveManagerPosSettings() {
+        const biz = (document.getElementById("mgrBusinessNameInput").value || "").trim();
+        state.businessName = biz || "Shanti Kangan Hall";
+
+        state.staff.forEach((s, i) => {
+          const nameInput = document.querySelector(`[data-mgr-edit-name="${i}"]`);
+          const codeInput = document.querySelector(`[data-mgr-edit-code="${i}"]`);
+          const rateInput = document.querySelector(`[data-mgr-edit-rate="${i}"]`);
+
+          if (nameInput && nameInput.value.trim()) {
+            s.name = nameInput.value.trim();
+          }
+          if (codeInput && codeInput.value.trim()) {
+            s.code = codeInput.value.trim().toUpperCase().slice(0, 4);
+          }
+          if (rateInput) {
+            const r = parseFloat(rateInput.value);
+            if (Number.isFinite(r) && r >= 0) {
+              s.commissionRate = r;
+            }
+          }
+        });
+
+        saveState();
+        renderHeaderManagerTitle();
+        showToast("POS settings saved");
+      }
+
+      function updateManagerPasswordOnly() {
+        const newPass = (document.getElementById("mgrNewPasswordInput").value || "").trim();
+        const confirmPass = (document.getElementById("mgrConfirmPasswordInput").value || "").trim();
+        const msgEl = document.getElementById("mgrSecurityMsg");
+
+        if (!newPass) {
+          msgEl.textContent = "Enter a new password / PIN first.";
+          msgEl.classList.remove("hidden");
+          return;
+        }
+        if (newPass.length < 4) {
+          msgEl.textContent = "Password must be at least 4 characters.";
+          msgEl.classList.remove("hidden");
+          return;
+        }
+        if (newPass !== confirmPass) {
+          msgEl.textContent = "Passwords do not match.";
+          msgEl.classList.remove("hidden");
+          return;
+        }
+
+        msgEl.classList.add("hidden");
+        state.managerPassword = newPass;
+        saveState();
+        document.getElementById("mgrNewPasswordInput").value = "";
+        document.getElementById("mgrConfirmPasswordInput").value = "";
+        showToast("Manager password updated");
+      }
+
+      function bindEvents() {
+        let exitConfirmAction = null;
+
+        function openExitConfirmation(title, message, onConfirm) {
+          exitConfirmAction = onConfirm;
+          document.getElementById("exitConfirmTitle").textContent = title || "Exit App?";
+          document.getElementById("exitConfirmMessage").textContent =
+            message || "Are you sure you want to exit? Any unsaved entries will be lost.";
+          document.getElementById("exitConfirmModal").classList.remove("hidden");
+        }
+
+        function closeExitConfirmation() {
+          exitConfirmAction = null;
+          document.getElementById("exitConfirmModal").classList.add("hidden");
+        }
+
+        document.getElementById("cancelExitBtn").addEventListener("click", closeExitConfirmation);
+        document.getElementById("confirmExitBtn").addEventListener("click", () => {
+          const fn = exitConfirmAction;
+          closeExitConfirmation();
+          if (typeof fn === "function") fn();
+        });
+        document.getElementById("exitConfirmModal").addEventListener("click", (e) => {
+          if (e.target && e.target.id === "exitConfirmModal") closeExitConfirmation();
+        });
+
+        document.getElementById("backToStaffBtn").addEventListener("click", () => {
+          if (activeStaffId && (currentItems.length > 0 || calcExpr.trim() !== "")) {
+            openExitConfirmation(
+              "Leave Current Bill?",
+              "You have unsaved items in this bill. Are you sure you want to go back to the Staff screen?",
+              showFrontScreen
+            );
+          } else {
+            showFrontScreen();
+          }
+        });
+
+        // Trap device/browser Back button so accidental back taps show confirmation instead of closing the app
+        function pushHistoryGuardState() {
+          try {
+            window.history.pushState({ skhPosGuard: true }, "", window.location.href);
+          } catch (err) {}
+        }
+
+        pushHistoryGuardState();
+
+        window.addEventListener("popstate", () => {
+          // Immediately re-arm history state so the browser never exits directly
+          pushHistoryGuardState();
+
+          const discOpen = !document.getElementById("discountModal").classList.contains("hidden");
+          const printOpen = !document.getElementById("printModal").classList.contains("hidden");
+          const mgrLockOpen = !document.getElementById("managerLockModal").classList.contains("hidden");
+          const editBillOpen = !document.getElementById("editSavedBillModal").classList.contains("hidden");
+          const exitModalOpen = !document.getElementById("exitConfirmModal").classList.contains("hidden");
+
+          if (exitModalOpen) {
+            closeExitConfirmation();
+            return;
+          }
+          if (printOpen) {
+            closeEstimationPreviewWithoutClearing();
+            return;
+          }
+          if (discOpen || mgrLockOpen || editBillOpen) {
+            document.getElementById("discountModal").classList.add("hidden");
+            document.getElementById("managerLockModal").classList.add("hidden");
+            closeSavedBillEditor();
+            return;
+          }
+
+          if (activeStaffId) {
+            openExitConfirmation(
+              "Go Back to Staff Screen?",
+              currentItems.length > 0 || calcExpr.trim() !== ""
+                ? "You have unsaved items in the current bill. Are you sure you want to leave?"
+                : "Are you sure you want to leave this staff screen?",
+              showFrontScreen
+            );
+          } else if (managerDashboardOpen) {
+            openExitConfirmation(
+              "Exit Manager Dashboard?",
+              "Are you sure you want to exit the Manager Dashboard?",
+              showFrontScreen
+            );
+          } else {
+            openExitConfirmation(
+              "Exit Shanti Kangan Hall POS?",
+              "Are you sure you want to close or leave the POS app?",
+              () => {
+                window.removeEventListener("beforeunload", handleBeforeUnload);
+                window.history.go(-2);
+              }
+            );
+          }
+        });
+
+        function handleBeforeUnload(e) {
+          e.preventDefault();
+          e.returnValue = "";
+        }
+        window.addEventListener("beforeunload", handleBeforeUnload);
+
+        // Manager Lock & Dashboard events
+        document.getElementById("openManagerLockBtn").addEventListener("click", openManagerLockModal);
+        document.getElementById("closeManagerLockBtn").addEventListener("click", closeManagerLockModal);
+        document.getElementById("cancelManagerLockBtn").addEventListener("click", closeManagerLockModal);
+        document.getElementById("managerLockModal").addEventListener("click", (e) => {
+          if (e.target && e.target.id === "managerLockModal") closeManagerLockModal();
+        });
+        document.getElementById("managerUnlockForm").addEventListener("submit", (e) => {
+          e.preventDefault();
+          const entered = (document.getElementById("managerPasswordInput").value || "").trim();
+          const errEl = document.getElementById("managerLockError");
+          if (entered === state.managerPassword) {
+            errEl.classList.add("hidden");
+            closeManagerLockModal();
+            openManagerDashboard();
+          } else {
+            errEl.classList.remove("hidden");
+            document.getElementById("managerPasswordInput").select();
+          }
+        });
+
+        document.querySelectorAll("[data-mgr-tab]").forEach((btn) => {
+          btn.addEventListener("click", () => switchManagerTab(btn.getAttribute("data-mgr-tab")));
+        });
+        document.getElementById("mgrPeriodModeSelect").addEventListener("change", () => {
+          syncManagerPeriodFilterVisibility();
+          renderManagerOverview();
+        });
+        document.getElementById("mgrDateInput").addEventListener("change", () => {
+          document.getElementById("mgrPeriodModeSelect").value = "date";
+          renderManagerOverview();
+        });
+        document.getElementById("mgrMonthInput").addEventListener("change", renderManagerOverview);
+        document.getElementById("mgrResetTodayBtn").addEventListener("click", () => {
+          document.getElementById("mgrPeriodModeSelect").value = "today";
+          document.getElementById("mgrDateInput").value = getTodayKey();
+          document.getElementById("mgrMonthInput").value = getMonthKey();
+          syncManagerPeriodFilterVisibility();
+          renderManagerOverview();
+        });
+
+        document.getElementById("mgrBillStaffFilter").addEventListener("change", renderManagerBillsList);
+        document.getElementById("mgrBillDateFilter").addEventListener("change", renderManagerBillsList);
+        document.getElementById("mgrBillSearchInput").addEventListener("input", renderManagerBillsList);
+        document.getElementById("mgrClearBillFiltersBtn").addEventListener("click", () => {
+          document.getElementById("mgrBillStaffFilter").value = "ALL";
+          document.getElementById("mgrBillDateFilter").value = "";
+          document.getElementById("mgrBillSearchInput").value = "";
+          renderManagerBillsList();
+        });
+
+        document.getElementById("mgrSavePosSettingsBtn").addEventListener("click", saveManagerPosSettings);
+        document.getElementById("mgrUpdatePasswordBtn").addEventListener("click", updateManagerPasswordOnly);
+
+        document.getElementById("mgrResetDefaultBtn").addEventListener("click", () => {
+          document.getElementById("mgrResetConfirmBar").classList.remove("hidden");
+        });
+        document.getElementById("mgrCancelResetBtn").addEventListener("click", () => {
+          document.getElementById("mgrResetConfirmBar").classList.add("hidden");
+        });
+        document.getElementById("mgrConfirmResetBtn").addEventListener("click", () => {
+          memoryStore = {};
+          try {
+            window.localStorage.removeItem(STORAGE_KEY);
+            LEGACY_KEYS.forEach((k) => window.localStorage.removeItem(k));
+          } catch (err) {}
+          state = createInitialState();
+          saveState();
+          writeToIndexedDB(state);
+          updateStorageStatusLabel();
+          document.getElementById("mgrResetConfirmBar").classList.add("hidden");
+          showToast("Full database wiped — app is now completely empty");
+          openManagerDashboard();
+        });
+
+        document.getElementById("mgrExportBlankHtmlBtn").addEventListener("click", () => {
+          try {
+            const docClone = document.documentElement.cloneNode(true);
+            const toast = docClone.querySelector("#toastBanner");
+            if (toast) toast.classList.add("hidden");
+            docClone.querySelectorAll(".modal-backdrop").forEach((m) => m.classList.add("hidden"));
+            const embedScript = docClone.querySelector("#embeddedPosState");
+            if (embedScript) embedScript.remove();
+
+            const fullHtml = "<!DOCTYPE html>\n" + docClone.outerHTML;
+            const blob = new Blob([fullHtml], { type: "text/html;charset=utf-8" });
+            const url = URL.createObjectURL(blob);
+            const a = document.createElement("a");
+            a.href = url;
+            a.download = `Shanti-Kangan-Hall-POS-BLANK-${formatBackupDateTag(new Date())}.html`;
+            document.body.appendChild(a);
+            a.click();
+            document.body.removeChild(a);
+            setTimeout(() => URL.revokeObjectURL(url), 1500);
+            showToast("Blank clean app (.html) downloaded for new user/employee");
+          } catch (err) {
+            showToast("Could not export blank HTML file");
+          }
+        });
+
+        // 3-Year Backup Export / Restore events inside Manager Dashboard
+        document.getElementById("mgrExportOverviewCsvBtn").addEventListener("click", exportStaffOverviewCsv);
+        document.getElementById("mgrExportBillsCsvBtn").addEventListener("click", exportFilteredBillsCsv);
+        document.getElementById("cloudSyncPill").addEventListener("click", () => {
+          pullStateFromGoogleDrive(true);
+        });
+        document.getElementById("mgrSaveCloudConfigBtn").addEventListener("click", () => {
+          const urlVal = (document.getElementById("mgrCloudScriptUrlInput").value || "").trim();
+          const keyVal = (document.getElementById("mgrCloudSyncKeyInput").value || "").trim() || "SKH2026";
+          state.cloudSyncUrl = urlVal;
+          state.cloudSyncKey = keyVal;
+          saveState(true);
+          updateCloudSyncBadge();
+          if (urlVal) {
+            pullStateFromGoogleDrive(true);
+          } else {
+            showToast("Google Drive sync disconnected");
+          }
+        });
+        document.getElementById("mgrPushCloudNowBtn").addEventListener("click", () => {
+          if (!state.cloudSyncUrl) {
+            showToast("Enter your Google Apps Script URL first");
+            return;
+          }
+          pushStateToGoogleDrive(true);
+        });
+        document.getElementById("mgrPullCloudNowBtn").addEventListener("click", () => {
+          if (!state.cloudSyncUrl) {
+            showToast("Enter your Google Apps Script URL first");
+            return;
+          }
+          pullStateFromGoogleDrive(true);
+        });
+        document.getElementById("mgrExportPortableHtmlBtn").addEventListener("click", exportPortableHtml);
+        document.getElementById("mgrExportBackupBtn").addEventListener("click", exportThreeYearBackup);
+
+        // Saved Bill View / Edit / Delete Modal Events
+        document.getElementById("closeEditSavedBillBtn").addEventListener("click", closeSavedBillEditor);
+        document.getElementById("closeEditSavedBillDoneBtn").addEventListener("click", closeSavedBillEditor);
+        document.getElementById("editSavedBillModal").addEventListener("click", (e) => {
+          if (e.target && e.target.id === "editSavedBillModal") closeSavedBillEditor();
+        });
+        document.getElementById("editBillAddItemBtn").addEventListener("click", () => {
+          const bill = state.savedBills.find((x) => x.id === editingSavedBillId);
+          if (!bill) return;
+          const q = parseFloat(document.getElementById("editBillAddQty").value);
+          const p = parseFloat(document.getElementById("editBillAddPrice").value);
+          const qty = Number.isFinite(q) && q > 0 ? q : 1;
+          if (!Number.isFinite(p) || p <= 0) {
+            showToast("Enter a valid price to add");
+            return;
+          }
+          bill.items.push({ qty, price: p, total: qty * p });
+          document.getElementById("editBillAddQty").value = "1";
+          document.getElementById("editBillAddPrice").value = "";
+          recalculateAndSyncSavedBill(bill);
+          renderSavedBillEditorContent();
+          showToast("Added item to saved bill");
+        });
+        document.getElementById("editBillReprintBtn").addEventListener("click", () => {
+          const bill = state.savedBills.find((x) => x.id === editingSavedBillId);
+          if (!bill) return;
+          closeSavedBillEditor();
+          pendingPreviewActive = false;
+          populateEstimationModal(bill);
+          document.getElementById("printModal").classList.remove("hidden");
+        });
+        document.getElementById("editBillDeleteWholeBtn").addEventListener("click", () => {
+          if (!editingSavedBillId) return;
+          const btn = document.getElementById("editBillDeleteWholeBtn");
+          if (!confirmDeleteWholeBillPending) {
+            confirmDeleteWholeBillPending = true;
+            btn.textContent = "Confirm Delete Bill?";
+            btn.style.background = "var(--danger)";
+            btn.style.color = "#ffffff";
+            confirmDeleteWholeBillTimer = setTimeout(() => {
+              confirmDeleteWholeBillPending = false;
+              btn.textContent = "🗑 Delete Entire Bill";
+              btn.style.background = "#fff5f5";
+              btn.style.color = "var(--danger)";
+            }, 3500);
+            return;
+          }
+          const targetId = editingSavedBillId;
+          closeSavedBillEditor();
+          voidSavedBill(targetId);
+        });
+        document.getElementById("mgrImportBackupBtn").addEventListener("click", () => {
+          const fileInput = document.getElementById("importBackupFileInput");
+          if (fileInput) {
+            fileInput.value = "";
+            fileInput.click();
+          }
+        });
+        document.getElementById("importBackupFileInput").addEventListener("change", (e) => {
+          const file = e.target && e.target.files ? e.target.files[0] : null;
+          handleImportBackupFile(file);
+        });
+
+        // Online / Offline listeners
+        window.addEventListener("online", () => {
+          updateNetworkStatusUI();
+          if (state.cloudSyncUrl) {
+            pullStateFromGoogleDrive(false);
+          } else {
+            saveState(true);
+          }
+          showToast("Back online — syncing data");
+        });
+        window.addEventListener("offline", () => {
+          updateNetworkStatusUI();
+          saveState();
+          showToast("Offline mode active — all bills saved locally");
+        });
+
+        // Keypad events
+        document.querySelectorAll("#calcKeypad [data-key]").forEach((btn) => {
+          btn.addEventListener("click", () => handleCalcKey(btn.getAttribute("data-key")));
+        });
+        document.querySelectorAll("#calcKeypad [data-action]").forEach((btn) => {
+          btn.addEventListener("click", () => handleCalcAction(btn.getAttribute("data-action")));
+        });
+
+        // Hold & Continue Bill events
+        document.getElementById("holdBillBtn").addEventListener("click", holdCurrentBill);
+        document.getElementById("confirmSwapHoldBtn").addEventListener("click", () => executeHoldSave("swap"));
+        document.getElementById("confirmReplaceHoldBtn").addEventListener("click", () => executeHoldSave("replace"));
+        document.getElementById("cancelHoldReplaceBtn").addEventListener("click", hideHoldReplaceBar);
+        document.getElementById("resumeHeldBillBtn").addEventListener("click", continueHeldBill);
+        document.getElementById("discardHeldBillBtn").addEventListener("click", handleDiscardHeldBillClick);
+
+        // Discount modal events
+        document.getElementById("openDiscountBtn").addEventListener("click", openDiscountModal);
+        document.getElementById("closeDiscountBtn").addEventListener("click", () => {
+          document.getElementById("discountModal").classList.add("hidden");
+        });
+        document.getElementById("discTypeFlatBtn").addEventListener("click", () => {
+          modalDiscType = "flat";
+          syncDiscountModalUI();
+        });
+        document.getElementById("discTypePercentBtn").addEventListener("click", () => {
+          modalDiscType = "percent";
+          syncDiscountModalUI();
+        });
+        document.getElementById("applyDiscountBtn").addEventListener("click", () => {
+          const val = parseFloat(document.getElementById("discountValueInput").value);
+          discountType = modalDiscType;
+          discountValue = Number.isFinite(val) && val > 0 ? val : 0;
+          document.getElementById("discountModal").classList.add("hidden");
+          renderCurrentBill();
+        });
+        document.getElementById("removeDiscountBtn").addEventListener("click", () => {
+          discountValue = 0;
+          document.getElementById("discountModal").classList.add("hidden");
+          renderCurrentBill();
+        });
+
+        // Bill actions
+        document.getElementById("clearBillBtn").addEventListener("click", () => {
+          resetCurrentBillOnly();
+          showToast("Current bill cleared");
+        });
+        document.getElementById("savePrintBtn").addEventListener("click", openEstimationPreviewForCurrentBill);
+
+        // Estimation Preview Modal actions
+        document.getElementById("closePrintBtn").addEventListener("click", closeEstimationPreviewWithoutClearing);
+        document.getElementById("printModal").addEventListener("click", (e) => {
+          if (e.target && e.target.id === "printModal") {
+            closeEstimationPreviewWithoutClearing();
+          }
+        });
+
+        document.getElementById("donePrintBtn").addEventListener("click", () => {
+          if (pendingPreviewActive) {
+            finalizeAndCommitCurrentBill();
+            showToast("Estimation saved");
+          }
+          document.getElementById("printModal").classList.add("hidden");
+        });
+
+        let printInProgress = false;
+        document.getElementById("triggerPrintBtn").addEventListener("click", () => {
+          if (printInProgress) return;
+          printInProgress = true;
+          if (pendingPreviewActive) {
+            finalizeAndCommitCurrentBill();
+          }
+          setTimeout(() => {
+            window.print();
+            setTimeout(() => {
+              printInProgress = false;
+            }, 1200);
+          }, 80);
+        });
+
+
+
+        // Attendance toggle
+        document.getElementById("toggleAttendanceBtn").addEventListener("click", () => {
+          const staff = getStaffById(activeStaffId);
+          if (!staff) return;
+          const tKey = getTodayKey();
+          if (staff.lastPresentDate === tKey) {
+            staff.lastPresentDate = "";
+            staff.daysPresent = Math.max(0, staff.daysPresent - 1);
+          } else {
+            staff.lastPresentDate = tKey;
+            staff.daysPresent += 1;
+          }
+          saveState();
+          renderStaffSummary();
+        });
+
+        // Physical Keyboard Support
+        document.addEventListener("keydown", (e) => {
+          const discOpen = !document.getElementById("discountModal").classList.contains("hidden");
+          const printOpen = !document.getElementById("printModal").classList.contains("hidden");
+          const mgrLockOpen = !document.getElementById("managerLockModal").classList.contains("hidden");
+
+          if (e.key === "Escape") {
+            if (printOpen) {
+              closeEstimationPreviewWithoutClearing();
+            } else if (discOpen || mgrLockOpen) {
+              document.getElementById("discountModal").classList.add("hidden");
+              document.getElementById("managerLockModal").classList.add("hidden");
+            } else if (managerDashboardOpen) {
+              showFrontScreen();
+            } else if (activeStaffId && calcExpr !== "") {
+              handleCalcAction("clear");
+            } else if (activeStaffId) {
+              showFrontScreen();
+            }
+            return;
+          }
+
+          if (discOpen || printOpen || mgrLockOpen || managerDashboardOpen || !activeStaffId) return;
+
+          const activeEl = document.activeElement;
+          const tag = activeEl ? activeEl.tagName.toUpperCase() : "";
+          if (tag === "INPUT" || tag === "TEXTAREA" || tag === "SELECT") return;
+
+          if (/^[0-9]$/.test(e.key)) {
+            e.preventDefault();
+            handleCalcKey(e.key);
+          } else if (e.key === ".") {
+            e.preventDefault();
+            handleCalcKey(".");
+          } else if (e.key === "*" || e.key.toLowerCase() === "x") {
+            e.preventDefault();
+            handleCalcAction("multiply");
+          } else if (e.key === "Backspace") {
+            e.preventDefault();
+            handleCalcAction("backspace");
+          } else if (e.key === "Delete") {
+            e.preventDefault();
+            handleCalcAction("clear");
+          } else if (e.key === "Enter" || e.key === "+") {
+            e.preventDefault();
+            handleCalcAction("add");
+          }
+        });
+      }
+
+      let initialized = false;
+      function initApp() {
+        if (initialized) return;
+        initialized = true;
+        registerOfflineSupport();
+        updateNetworkStatusUI();
+        loadState();
+        updateCloudSyncBadge();
+        if (state.cloudSyncUrl) {
+          pullStateFromGoogleDrive(false);
+        }
+        renderHeaderBusinessName();
+        const dateEl = document.getElementById("headerDateText");
+        if (dateEl) dateEl.textContent = formatDisplayDate(new Date());
+        bindEvents();
+        renderFrontScreen();
+      }
+
+      if (document.readyState === "loading") {
+        document.addEventListener("DOMContentLoaded", initApp);
+      } else {
+        initApp();
+      }
+    })();
+  </script>
+</body>
+</html>
