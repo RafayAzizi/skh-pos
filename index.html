@@ -2071,7 +2071,7 @@
         </div>
       </div>
 
-      <div class="mgr-table-wrap">
+      <div class="mgr-table-wrap" style="margin-bottom:14px;">
         <table class="mgr-table" id="repBreakdownTable" style="min-width:540px;">
           <thead>
             <tr>
@@ -2084,6 +2084,20 @@
           </thead>
           <tbody id="repStaffBreakdownBody"></tbody>
         </table>
+      </div>
+
+      <div class="backup-box" style="margin-top:0; background:#f8fafc; border-color:#cbd5e1;">
+        <div class="backup-title" style="color:#1e3a8a;">📅 Edit Past Date Attendance (e.g. 15 Days Back)</div>
+        <div class="backup-status" style="margin-bottom:8px;">
+          Pick a staff member and past date (dd-mm-yyyy) to mark Present or Absent for that day.
+        </div>
+        <div style="display:flex; flex-wrap:wrap; gap:8px; align-items:center;">
+          <select id="repPastAttStaffSelect" style="padding:6px 8px; border:1px solid #cbd5e1; border-radius:8px; font-weight:700; font-size:0.82rem; background:#ffffff;"></select>
+          <input type="text" id="repPastAttDateInput" placeholder="dd-mm-yyyy" maxlength="10" inputmode="numeric" style="width:106px; padding:6px 8px; border:1px solid #cbd5e1; border-radius:8px; font-weight:700; font-size:0.82rem; background:#ffffff; text-align:center;" />
+          <span id="repPastAttStatusBadge" style="font-size:0.78rem; font-weight:800; padding:4px 9px; border-radius:999px; background:#e2e8f0; color:#334155;">Status: —</span>
+          <button type="button" class="mini-btn" id="repPastAttMarkPresentBtn" style="background:#dcfce7; color:#15803d; border-color:#86efac; padding:6px 10px;">Mark Present</button>
+          <button type="button" class="mini-btn del" id="repPastAttMarkAbsentBtn" style="padding:6px 10px;">Mark Absent</button>
+        </div>
       </div>
     </div>
   </div>
@@ -5120,9 +5134,96 @@
         ];
       }
 
+      function syncPastAttendanceEditorUI() {
+        const staffSel = document.getElementById("repPastAttStaffSelect");
+        const dateInp = document.getElementById("repPastAttDateInput");
+        const badge = document.getElementById("repPastAttStatusBadge");
+        if (!staffSel || !dateInp || !badge) return;
+
+        const sid = staffSel.value;
+        const dKey = parseDDMMYYYYToDateKey(dateInp.value || "");
+        const logArr = (state.attendanceLog && sid && Array.isArray(state.attendanceLog[sid])) ? state.attendanceLog[sid] : [];
+        const isPresent = Boolean(dKey && logArr.includes(dKey));
+
+        if (!dKey) {
+          badge.textContent = "Enter date (dd-mm-yyyy)";
+          badge.style.background = "#e2e8f0";
+          badge.style.color = "#334155";
+        } else if (isPresent) {
+          badge.textContent = "Present ✓";
+          badge.style.background = "#dcfce7";
+          badge.style.color = "#15803d";
+        } else {
+          badge.textContent = "Absent";
+          badge.style.background = "#fee2e2";
+          badge.style.color = "#dc2626";
+        }
+      }
+
+      function applyPastDateAttendance(makePresent) {
+        const staffSel = document.getElementById("repPastAttStaffSelect");
+        const dateInp = document.getElementById("repPastAttDateInput");
+        const sid = staffSel ? staffSel.value : "";
+        const dKey = parseDDMMYYYYToDateKey(dateInp ? dateInp.value : "");
+        const staff = getStaffById(sid);
+
+        if (!staff) {
+          showToast("Select a staff member");
+          return;
+        }
+        if (!dKey) {
+          showToast("Enter a valid date in dd-mm-yyyy format");
+          return;
+        }
+
+        if (!state.attendanceLog) state.attendanceLog = {};
+        if (!Array.isArray(state.attendanceLog[staff.id])) state.attendanceLog[staff.id] = [];
+
+        const hadDate = state.attendanceLog[staff.id].includes(dKey);
+        if (makePresent && !hadDate) {
+          state.attendanceLog[staff.id].push(dKey);
+          state.attendanceLog[staff.id].sort();
+          staff.daysPresent = Number(staff.daysPresent || 0) + 1;
+          if (dKey === getTodayKey()) {
+            staff.lastPresentDate = dKey;
+            staff.manualAbsentDate = "";
+          }
+          staff.attendanceUpdatedAt = Date.now();
+          saveState();
+          showToast(`Marked ${staff.name} Present on ${formatDateKeyToDDMMYYYY(dKey)} ✓`);
+        } else if (!makePresent && hadDate) {
+          state.attendanceLog[staff.id] = state.attendanceLog[staff.id].filter((x) => x !== dKey);
+          staff.daysPresent = Math.max(0, Number(staff.daysPresent || 0) - 1);
+          if (dKey === getTodayKey()) {
+            staff.lastPresentDate = "";
+            staff.manualAbsentDate = dKey;
+          }
+          staff.attendanceUpdatedAt = Date.now();
+          saveState();
+          showToast(`Marked ${staff.name} Absent on ${formatDateKeyToDDMMYYYY(dKey)}`);
+        } else {
+          showToast(`${staff.name} is already ${makePresent ? "Present" : "Absent"} on ${formatDateKeyToDDMMYYYY(dKey)}`);
+        }
+
+        computeAndRenderPerformanceReport();
+        syncPastAttendanceEditorUI();
+      }
+
       function openPerformanceReportsModal() {
         document.getElementById("reportPeriodTypeSelect").value = "monthly";
+        const staffSel = document.getElementById("repPastAttStaffSelect");
+        if (staffSel) {
+          staffSel.innerHTML = state.staff
+            .map((s) => `<option value="${escapeHtml(s.id)}">${escapeHtml(s.name)} (${escapeHtml(s.code)})</option>`)
+            .join("");
+        }
+        const past15 = new Date();
+        past15.setDate(past15.getDate() - 15);
+        const pastInp = document.getElementById("repPastAttDateInput");
+        if (pastInp) pastInp.value = formatDisplayDate(past15);
+
         computeAndRenderPerformanceReport();
+        syncPastAttendanceEditorUI();
         document.getElementById("performanceReportsModal").classList.remove("hidden");
       }
 
@@ -5514,6 +5615,10 @@
           downloadCsvFile(`SKH-Reward-Report-${pType}-${formatBackupDateTag(new Date())}.csv`, lastReportRowsForCsv);
           showToast("Reward report CSV downloaded ✓");
         });
+        document.getElementById("repPastAttStaffSelect").addEventListener("change", syncPastAttendanceEditorUI);
+        attachDDMMYYYYMask(document.getElementById("repPastAttDateInput"), syncPastAttendanceEditorUI);
+        document.getElementById("repPastAttMarkPresentBtn").addEventListener("click", () => applyPastDateAttendance(true));
+        document.getElementById("repPastAttMarkAbsentBtn").addEventListener("click", () => applyPastDateAttendance(false));
         document.getElementById("closeStaffManagementBtn").addEventListener("click", closeStaffManagementModal);
         document.getElementById("cancelStaffManagementBtn").addEventListener("click", closeStaffManagementModal);
         document.getElementById("staffManagementModal").addEventListener("click", (e) => {
