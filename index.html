@@ -1263,16 +1263,16 @@
       margin-top: 6px;
     }
 
-    /* Estimation Print Slip Layout — Exact 3-Inch (42-Col) Monospace Alignment */
+    /* Estimation Print Slip Layout — Exact 75mm (38-Col) Monospace Alignment */
     .estimation-sheet {
       background: #ffffff;
       color: #000000;
       border: 1px dashed #94a3b8;
       border-radius: 10px;
-      padding: 12px 10px;
+      padding: 10px 8px;
       font-family: "Courier New", Courier, monospace;
       width: 100%;
-      max-width: 360px;
+      max-width: 340px;
       margin: 0 auto 14px;
       overflow-x: auto;
     }
@@ -1281,18 +1281,86 @@
       font-family: "Courier New", Courier, monospace;
       font-size: 12.5px;
       font-weight: 700;
-      line-height: 1.42;
+      line-height: 1.35;
       color: #000000;
       white-space: pre;
       margin: 0;
+      padding: 0;
       letter-spacing: 0;
+    }
+
+    /* Collapsible Dropdown Cards on Staff Workspace */
+    .staff-dropdown-card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      box-shadow: var(--shadow);
+      overflow: hidden;
+    }
+
+    .staff-dropdown-header {
+      width: 100%;
+      background: var(--surface);
+      border: none;
+      padding: 14px 16px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      cursor: pointer;
+      text-align: left;
+      font-size: 0.98rem;
+      font-weight: 800;
+      color: var(--text);
+      transition: background 0.15s ease;
+    }
+
+    .staff-dropdown-header:hover {
+      background: var(--surface-alt);
+    }
+
+    .staff-dropdown-header-right {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+    }
+
+    .staff-dropdown-pill {
+      font-size: 0.78rem;
+      font-weight: 800;
+      padding: 3px 9px;
+      border-radius: 999px;
+      background: #eff6ff;
+      color: var(--primary);
+      border: 1px solid #bfdbfe;
+    }
+
+    .staff-dropdown-arrow {
+      font-size: 0.9rem;
+      font-weight: 900;
+      color: var(--primary);
+      transition: transform 0.2s ease;
+      display: inline-block;
+    }
+
+    .staff-dropdown-card.open .staff-dropdown-arrow {
+      transform: rotate(180deg);
+    }
+
+    .staff-dropdown-body {
+      padding: 0 16px 16px;
+      border-top: 1px solid var(--border);
+      padding-top: 14px;
     }
 
     @media print {
       @page {
-        margin: 4mm;
+        size: 75mm auto;
+        margin: 0mm !important;
       }
       html, body {
+        width: 75mm !important;
+        max-width: 75mm !important;
         height: auto !important;
         min-height: 0 !important;
         overflow: visible !important;
@@ -1308,15 +1376,18 @@
         inset: auto !important;
         background: transparent !important;
         padding: 0 !important;
+        margin: 0 !important;
         display: block !important;
-        width: 100% !important;
+        width: 75mm !important;
+        max-width: 75mm !important;
       }
       #printModal .modal-box {
         box-shadow: none !important;
         border: none !important;
         border-radius: 0 !important;
         max-height: none !important;
-        max-width: 100% !important;
+        width: 75mm !important;
+        max-width: 75mm !important;
         overflow: visible !important;
         padding: 0 !important;
         margin: 0 !important;
@@ -1327,11 +1398,12 @@
       }
       #printArea {
         position: static !important;
-        width: 100% !important;
-        max-width: 76mm !important;
-        margin: 0 auto !important;
-        padding: 2px 0 !important;
+        width: 75mm !important;
+        max-width: 75mm !important;
+        margin: 0 !important;
+        padding: 0 !important;
         border: none !important;
+        border-radius: 0 !important;
         box-shadow: none !important;
         overflow: visible !important;
         page-break-inside: avoid !important;
@@ -1340,10 +1412,14 @@
         break-after: avoid !important;
       }
       .est-receipt-pre {
-        font-size: 12px !important;
-        line-height: 1.38 !important;
+        width: 75mm !important;
+        max-width: 75mm !important;
+        font-size: 11.5px !important;
+        line-height: 1.28 !important;
         font-weight: 700 !important;
         color: #000000 !important;
+        margin: 0 !important;
+        padding: 0 !important;
       }
     }
   </style>
@@ -1379,9 +1455,13 @@
       <div class="top-pos-grid">
         <!-- Clean Calculator Panel -->
         <div class="card">
+          <div style="display:flex; align-items:center; justify-content:space-between; gap:8px; margin-bottom:8px; flex-wrap:wrap;">
+            <span style="font-size:0.82rem; font-weight:900; color:var(--primary); background:#eff6ff; border:1px solid #bfdbfe; padding:3px 9px; border-radius:7px; letter-spacing:0.3px;">Format: Price × Qty (Units)</span>
+            <button type="button" class="mini-btn" id="toggleBeepSoundBtn" style="font-size:0.78rem; padding:4px 10px; background:#eff6ff; color:var(--primary); border-color:#bfdbfe;" title="Turn calculator click beep sound ON or OFF">🔊 Beep: ON</button>
+          </div>
           <div class="calc-screen">
             <div class="calc-expr" id="calcExprDisplay">0</div>
-            <div class="calc-preview" id="calcPreviewDisplay">1 x 0.00 = ₹0.00</div>
+            <div class="calc-preview" id="calcPreviewDisplay">₹0.00 × 1 unit = ₹0.00</div>
           </div>
           <div class="keypad" id="calcKeypad">
             <button type="button" class="key-btn" data-key="7">7</button>
@@ -1470,48 +1550,58 @@
         </div>
       </div>
 
-      <!-- Staff Details, Commission, Attendance & Today's Saved Bills -->
-      <div class="staff-summary-card">
-        <div class="card-title">
-          <span style="line-height: 1.25;">Staff Details &amp;<br />Commission Summary</span>
-          <span id="summaryStaffCodeBadge" style="font-size:0.85rem; color:var(--muted);"></span>
-        </div>
-        <div class="summary-grid">
-          <div class="stat-box">
-            <div class="stat-label">Staff &amp; Date</div>
-            <div class="stat-value" id="summaryStaffName">—</div>
-            <div class="stat-sub" id="summaryDate">—</div>
-            <div class="stat-sub" id="summaryNextEst">Next Est No: —</div>
-          </div>
+      <!-- Dropdown 1: Staff Details & Commission Summary (Collapsed by default) -->
+      <div class="staff-dropdown-card" id="staffDetailsDropdownCard">
+        <button type="button" class="staff-dropdown-header" id="toggleStaffDetailsDropdownBtn" aria-expanded="false">
+          <span>📋 Staff Details &amp; Commission Summary</span>
+          <span class="staff-dropdown-header-right">
+            <span class="staff-dropdown-pill" id="summaryStaffCodeBadge">Code: —</span>
+            <span class="staff-dropdown-arrow">▼</span>
+          </span>
+        </button>
+        <div class="staff-dropdown-body hidden" id="staffDetailsDropdownBody">
+          <div class="summary-grid">
+            <div class="stat-box">
+              <div class="stat-label">Staff &amp; Date</div>
+              <div class="stat-value" id="summaryStaffName">—</div>
+              <div class="stat-sub" id="summaryDate">—</div>
+              <div class="stat-sub" id="summaryNextEst">Next Est No: —</div>
+            </div>
 
-          <div class="stat-box">
-            <div class="stat-label">Today's Bills</div>
-            <div class="stat-value" id="summaryTodaySales">₹0.00</div>
-            <div class="stat-sub" id="summaryTodayCount">0 Bills Today</div>
-          </div>
+            <div class="stat-box">
+              <div class="stat-label">Today's Bills</div>
+              <div class="stat-value" id="summaryTodaySales">₹0.00</div>
+              <div class="stat-sub" id="summaryTodayCount">0 Bills Today</div>
+            </div>
 
-          <div class="stat-box">
-            <div class="stat-label">Commission (Today &amp; Month)</div>
-            <div class="stat-value" id="summaryTodayCom" style="color:var(--success);">₹0.00</div>
-            <div class="stat-sub" id="summaryMonthCom">Month Com: ₹0.00</div>
-            <div class="stat-sub" style="margin-top:6px; font-weight:700; color:var(--text);">
-              Rate: <span id="inlineComRateDisplay">0%</span>
+            <div class="stat-box">
+              <div class="stat-label">Commission (Today &amp; Month)</div>
+              <div class="stat-value" id="summaryTodayCom" style="color:var(--success);">₹0.00</div>
+              <div class="stat-sub" id="summaryMonthCom">Month Com: ₹0.00</div>
+              <div class="stat-sub" style="margin-top:6px; font-weight:700; color:var(--text);">
+                Rate: <span id="inlineComRateDisplay">0%</span>
+              </div>
+            </div>
+
+            <div class="stat-box">
+              <div class="stat-label">Attendance</div>
+              <div class="stat-value" id="summaryDaysPresent">0 Days Present</div>
+              <button type="button" class="attendance-btn" id="toggleAttendanceBtn">Mark Present Today</button>
             </div>
           </div>
-
-          <div class="stat-box">
-            <div class="stat-label">Attendance</div>
-            <div class="stat-value" id="summaryDaysPresent">0 Days Present</div>
-            <button type="button" class="attendance-btn" id="toggleAttendanceBtn">Mark Present Today</button>
-          </div>
         </div>
+      </div>
 
-        <!-- Today's Saved Estimations for Active Staff -->
-        <div class="recent-bills-wrap">
-          <div class="card-title" style="margin-bottom:8px; font-size:0.92rem;">
-            <span>Today's Saved Estimations</span>
-            <span id="recentBillsCountLabel" style="font-size:0.8rem; color:var(--muted);">0 bills</span>
-          </div>
+      <!-- Dropdown 2: Today's Saved Estimations (Collapsed by default) -->
+      <div class="staff-dropdown-card" id="savedEstimationsDropdownCard">
+        <button type="button" class="staff-dropdown-header" id="toggleSavedEstimationsDropdownBtn" aria-expanded="false">
+          <span>🧾 Today's Saved Estimations</span>
+          <span class="staff-dropdown-header-right">
+            <span class="staff-dropdown-pill" id="recentBillsCountLabel">0 bills</span>
+            <span class="staff-dropdown-arrow">▼</span>
+          </span>
+        </button>
+        <div class="staff-dropdown-body hidden" id="savedEstimationsDropdownBody">
           <div class="recent-bills-list" id="recentBillsList">
             <div class="empty-bill" style="padding:14px;">No saved estimations yet today for this staff member.</div>
           </div>
@@ -1628,19 +1718,26 @@
           <input type="text" id="mgrBusinessNameInput" class="form-control" />
         </div>
 
-        <div style="font-size:0.86rem; font-weight:800; margin-bottom:6px;">
-          Staff Names, Bill Codes &amp; Commission %
+        <div style="font-size:0.86rem; font-weight:800; margin-bottom:4px;">
+          Staff Names, Login IDs, Passwords &amp; Commission %
         </div>
-        <table class="staff-settings-table">
-          <thead>
-            <tr>
-              <th>Name</th>
-              <th style="width:74px;">Code</th>
-              <th style="width:84px;">Com %</th>
-            </tr>
-          </thead>
-          <tbody id="mgrStaffEditRows"></tbody>
-        </table>
+        <div style="font-size:0.75rem; color:var(--muted); font-weight:600; margin-bottom:8px;">
+          Assign a password to require login when a staff member taps their name. Leave blank for direct access.
+        </div>
+        <div style="overflow-x:auto;">
+          <table class="staff-settings-table" style="min-width:460px;">
+            <thead>
+              <tr>
+                <th>Name</th>
+                <th style="width:76px;">ID / Code</th>
+                <th style="width:110px;">Password</th>
+                <th style="width:68px;">Com %</th>
+                <th style="width:64px;">Reset</th>
+              </tr>
+            </thead>
+            <tbody id="mgrStaffEditRows"></tbody>
+          </table>
+        </div>
 
         <div style="display:flex; gap:10px; margin-top:14px; margin-bottom:18px;">
           <button type="button" class="btn-primary" id="mgrSavePosSettingsBtn" style="width:100%;">Save Settings</button>
@@ -1828,6 +1925,31 @@
     </div>
   </div>
 
+  <!-- Staff Login ID & Password Modal -->
+  <div class="modal-backdrop hidden" id="staffLoginModal">
+    <div class="modal-box" style="max-width:370px;">
+      <div class="modal-header">
+        <div class="modal-title" id="staffLoginModalTitle">🔐 Staff Login</div>
+        <button type="button" class="close-btn" id="closeStaffLoginBtn">✕</button>
+      </div>
+      <form id="staffLoginForm">
+        <div class="form-group">
+          <label for="staffLoginIdInput">Staff Login ID / Code</label>
+          <input type="text" id="staffLoginIdInput" class="form-control" placeholder="Enter Login ID" autocomplete="username" style="text-transform:uppercase;" />
+        </div>
+        <div class="form-group">
+          <label for="staffLoginPassInput">Staff Password</label>
+          <input type="password" id="staffLoginPassInput" class="form-control" placeholder="Enter Password" autocomplete="current-password" />
+          <div id="staffLoginError" class="pin-error-text hidden">Incorrect Login ID or Password.</div>
+        </div>
+        <div style="display:flex; gap:8px; margin-top:14px;">
+          <button type="button" class="btn-secondary" id="cancelStaffLoginBtn" style="flex:1;">Cancel</button>
+          <button type="submit" class="btn-primary" style="flex:1.4; grid-column:auto;">Login &amp; Start Billing</button>
+        </div>
+      </form>
+    </div>
+  </div>
+
   <!-- Manager Password Lock Modal -->
   <div class="modal-backdrop hidden" id="managerLockModal">
     <div class="modal-box" style="max-width:370px;">
@@ -1876,16 +1998,16 @@
       ];
 
       const DEFAULT_STAFF = [
-        { id: "s1", name: "Sagar", code: "SG", commissionRate: 1, billSeq: 1, daysPresent: 0, lastPresentDate: "" },
-        { id: "s2", name: "Rani", code: "RN", commissionRate: 1, billSeq: 1, daysPresent: 0, lastPresentDate: "" },
-        { id: "s3", name: "Ramya", code: "RM", commissionRate: 1, billSeq: 1, daysPresent: 0, lastPresentDate: "" },
-        { id: "s4", name: "Latha", code: "LT", commissionRate: 1, billSeq: 1, daysPresent: 0, lastPresentDate: "" },
-        { id: "s5", name: "Srinivas", code: "SR", commissionRate: 50, billSeq: 1, daysPresent: 0, lastPresentDate: "" },
-        { id: "s6", name: "Taj", code: "TJ", commissionRate: 1, billSeq: 1, daysPresent: 0, lastPresentDate: "" },
-        { id: "s7", name: "Parmeshwari", code: "PM", commissionRate: 1, billSeq: 1, daysPresent: 0, lastPresentDate: "" },
-        { id: "s8", name: "Shashvita", code: "SV", commissionRate: 1, billSeq: 1, daysPresent: 0, lastPresentDate: "" },
-        { id: "s9", name: "FKH", code: "FK", commissionRate: 1, billSeq: 1, daysPresent: 0, lastPresentDate: "" },
-        { id: "s10", name: "KKH", code: "KK", commissionRate: 1, billSeq: 1, daysPresent: 0, lastPresentDate: "" }
+        { id: "s1", name: "Sagar", code: "SG", loginId: "SG", password: "", commissionRate: 1, billSeq: 1, daysPresent: 0, lastPresentDate: "" },
+        { id: "s2", name: "Rani", code: "RN", loginId: "RN", password: "", commissionRate: 1, billSeq: 1, daysPresent: 0, lastPresentDate: "" },
+        { id: "s3", name: "Ramya", code: "RM", loginId: "RM", password: "", commissionRate: 1, billSeq: 1, daysPresent: 0, lastPresentDate: "" },
+        { id: "s4", name: "Latha", code: "LT", loginId: "LT", password: "", commissionRate: 1, billSeq: 1, daysPresent: 0, lastPresentDate: "" },
+        { id: "s5", name: "Srinivas", code: "SR", loginId: "SR", password: "", commissionRate: 50, billSeq: 1, daysPresent: 0, lastPresentDate: "" },
+        { id: "s6", name: "Taj", code: "TJ", loginId: "TJ", password: "", commissionRate: 1, billSeq: 1, daysPresent: 0, lastPresentDate: "" },
+        { id: "s7", name: "Parmeshwari", code: "PM", loginId: "PM", password: "", commissionRate: 1, billSeq: 1, daysPresent: 0, lastPresentDate: "" },
+        { id: "s8", name: "Shashvita", code: "SV", loginId: "SV", password: "", commissionRate: 1, billSeq: 1, daysPresent: 0, lastPresentDate: "" },
+        { id: "s9", name: "FKH", code: "FK", loginId: "FK", password: "", commissionRate: 1, billSeq: 1, daysPresent: 0, lastPresentDate: "" },
+        { id: "s10", name: "KKH", code: "KK", loginId: "KK", password: "", commissionRate: 1, billSeq: 1, daysPresent: 0, lastPresentDate: "" }
       ];
 
       let memoryStore = {};
@@ -1904,6 +2026,21 @@
           .replace(/</g, "&lt;")
           .replace(/>/g, "&gt;")
           .replace(/"/g, "&quot;");
+      }
+
+      function setStaffDropdownState(cardId, bodyId, btnId, isOpen) {
+        const card = document.getElementById(cardId);
+        const body = document.getElementById(bodyId);
+        const btn = document.getElementById(btnId);
+        if (card) card.classList.toggle("open", Boolean(isOpen));
+        if (body) body.classList.toggle("hidden", !isOpen);
+        if (btn) btn.setAttribute("aria-expanded", isOpen ? "true" : "false");
+      }
+
+      function pushStaffHistoryState() {
+        try {
+          window.history.pushState({ skhPosGuard: "subview" }, "", window.location.href);
+        } catch (err) {}
       }
 
       function setTopbarMode(mode) {
@@ -1925,6 +2062,9 @@
       function renderHeaderBusinessName() {
         const bizEl = document.getElementById("headerBusinessName");
         if (!bizEl) return;
+        bizEl.classList.remove("hidden");
+        const dateEl = document.querySelector("#mainTopbar .brand-date");
+        if (dateEl) dateEl.classList.remove("hidden");
         setTopbarMode("front");
         bizEl.classList.remove("staff-active-title");
         bizEl.style.color = "";
@@ -1934,6 +2074,9 @@
       function renderHeaderStaffTitle(staff, theme) {
         const bizEl = document.getElementById("headerBusinessName");
         if (!bizEl || !staff) return;
+        bizEl.classList.remove("hidden");
+        const dateEl = document.querySelector("#mainTopbar .brand-date");
+        if (dateEl) dateEl.classList.remove("hidden");
         setTopbarMode("staff");
         const accent = theme ? theme.accent : "var(--primary)";
         const badgeBg = theme ? theme.badgeBg : "#eff6ff";
@@ -1947,10 +2090,12 @@
         setTopbarMode("manager");
         const bizEl = document.getElementById("headerBusinessName");
         if (bizEl) {
-          bizEl.classList.add("staff-active-title");
-          bizEl.style.color = "#0f172a";
-          bizEl.innerHTML = `<span>MANAGER DASHBOARD</span><span class="header-staff-code" style="--staff-code-bg:#ede9fe; --staff-code-fg:#5b21b6; --staff-code-border:#c4b5fd;">${escapeHtml(state.businessName)}</span>`;
+          bizEl.classList.remove("staff-active-title");
+          bizEl.innerHTML = "";
+          bizEl.classList.add("hidden");
         }
+        const dateEl = document.querySelector("#mainTopbar .brand-date");
+        if (dateEl) dateEl.classList.add("hidden");
         const mgrHeroTitle = document.getElementById("mgrDashboardShopTitle");
         renderTwoLineBrand(mgrHeroTitle, state.businessName);
       }
@@ -2294,10 +2439,13 @@
         if (Array.isArray(rawObj.staff) && rawObj.staff.length > 0) {
           fresh.staff = rawObj.staff.map((item, idx) => {
             const fallback = fresh.staff[idx] || fresh.staff[0];
+            const cleanCode = ((item.code || fallback.code).trim().toUpperCase().slice(0, 4)) || fallback.code;
             return {
               id: item.id || fallback.id,
               name: (item.name || fallback.name).trim() || fallback.name,
-              code: ((item.code || fallback.code).trim().toUpperCase().slice(0, 4)) || fallback.code,
+              code: cleanCode,
+              loginId: ((item.loginId || cleanCode).trim().toUpperCase().slice(0, 12)) || cleanCode,
+              password: typeof item.password === "string" ? item.password.trim() : "",
               commissionRate: Number.isFinite(Number(item.commissionRate)) ? Number(item.commissionRate) : fallback.commissionRate,
               billSeq: Number.isInteger(Number(item.billSeq)) && Number(item.billSeq) > 0 ? Number(item.billSeq) : 1,
               daysPresent: Number.isInteger(Number(item.daysPresent)) && Number(item.daysPresent) >= 0 ? Number(item.daysPresent) : 0,
@@ -2521,6 +2669,8 @@
             id: baseS.id,
             name: baseS.name,
             code: baseS.code,
+            loginId: baseS.loginId || baseS.code,
+            password: typeof baseS.password === "string" ? baseS.password : "",
             commissionRate: baseS.commissionRate,
             billSeq: maxBillNum,
             daysPresent: Math.max(Number(locS.daysPresent || 0), Number(cldS.daysPresent || 0)),
@@ -2983,15 +3133,16 @@
         }
         if (clean.includes("x")) {
           const parts = clean.split("x");
-          const rawQty = parseFloat(parts[0]);
-          const rawPrice = parseFloat(parts[1]);
-          const qty = Number.isFinite(rawQty) && rawQty > 0 ? rawQty : 1;
+          const rawPrice = parseFloat(parts[0]);
+          const qtyStr = (parts[1] || "").trim();
+          const rawQty = qtyStr === "" ? 1 : parseFloat(qtyStr);
           const price = Number.isFinite(rawPrice) && rawPrice >= 0 ? rawPrice : 0;
+          const qty = Number.isFinite(rawQty) && rawQty > 0 ? rawQty : 0;
           return {
             qty,
             price,
-            total: qty * price,
-            valid: price > 0
+            total: price * qty,
+            valid: price > 0 && qty > 0
           };
         } else {
           const rawPrice = parseFloat(clean);
@@ -3017,10 +3168,87 @@
         mulBtn.disabled = usedMul;
 
         const parsed = parseCalcExpression(calcExpr);
-        prevEl.textContent = `${parsed.qty} x ${parsed.price.toFixed(2)} = ${formatMoney(parsed.total)}`;
+        const unitLabel = parsed.qty === 1 ? "unit" : "units";
+        prevEl.textContent = `${formatMoney(parsed.price)} × ${formatQtyValue(parsed.qty)} ${unitLabel} = ${formatMoney(parsed.total)}`;
+      }
+
+      const BEEP_PREF_KEY = "skh_pos_calc_beep_enabled";
+      let calcBeepEnabled = true;
+      let sharedAudioCtx = null;
+
+      try {
+        const savedBeep = window.localStorage.getItem(BEEP_PREF_KEY);
+        if (savedBeep === "0") calcBeepEnabled = false;
+      } catch (err) {}
+
+      function updateBeepButtonUI() {
+        const btn = document.getElementById("toggleBeepSoundBtn");
+        if (!btn) return;
+        if (calcBeepEnabled) {
+          btn.textContent = "🔊 Beep: ON";
+          btn.style.background = "#eff6ff";
+          btn.style.color = "var(--primary)";
+          btn.style.borderColor = "#bfdbfe";
+        } else {
+          btn.textContent = "🔇 Beep: OFF";
+          btn.style.background = "#f1f5f9";
+          btn.style.color = "var(--muted)";
+          btn.style.borderColor = "#cbd5e1";
+        }
+      }
+
+      function playSoftCalcBeep(pitchType) {
+        if (!calcBeepEnabled) return;
+        try {
+          const AudioCtx = window.AudioContext || window.webkitAudioContext;
+          if (!AudioCtx) return;
+          if (!sharedAudioCtx) {
+            sharedAudioCtx = new AudioCtx();
+          }
+          if (sharedAudioCtx.state === "suspended") {
+            sharedAudioCtx.resume();
+          }
+          const now = sharedAudioCtx.currentTime;
+          const osc = sharedAudioCtx.createOscillator();
+          const gain = sharedAudioCtx.createGain();
+
+          osc.type = "sine";
+          if (pitchType === "add") {
+            osc.frequency.setValueAtTime(1040, now);
+          } else if (pitchType === "clear") {
+            osc.frequency.setValueAtTime(520, now);
+          } else {
+            osc.frequency.setValueAtTime(780, now);
+          }
+
+          gain.gain.setValueAtTime(0.001, now);
+          gain.gain.exponentialRampToValueAtTime(0.075, now + 0.006);
+          gain.gain.exponentialRampToValueAtTime(0.0001, now + 0.048);
+
+          osc.connect(gain);
+          gain.connect(sharedAudioCtx.destination);
+          osc.start(now);
+          osc.stop(now + 0.052);
+        } catch (err) {
+          // Ignore if device blocks audio
+        }
+      }
+
+      function ensureAutoAttendanceForStaff(staff, skipSave) {
+        if (!staff) return;
+        const tKey = getTodayKey();
+        if (staff.lastPresentDate !== tKey) {
+          staff.lastPresentDate = tKey;
+          staff.daysPresent = Number(staff.daysPresent || 0) + 1;
+          if (!skipSave) {
+            saveState();
+          }
+          showToast(`Attendance marked Present for ${staff.name} ✓`);
+        }
       }
 
       function handleCalcKey(key) {
+        playSoftCalcBeep("digit");
         if (key === ".") {
           const activeSeg = calcExpr.includes("x") ? calcExpr.split("x")[1] : calcExpr;
           if (activeSeg.includes(".")) return;
@@ -3055,6 +3283,7 @@
       }
 
       function handleCalcAction(action) {
+        playSoftCalcBeep(action === "add" ? "add" : action === "clear" || action === "backspace" ? "clear" : "digit");
         if (action === "clear") {
           calcExpr = "";
           updateCalcUI();
@@ -3070,7 +3299,8 @@
         if (action === "multiply") {
           if (hasMultiplyInExpr(calcExpr)) return;
           if (calcExpr === "" || calcExpr === ".") {
-            calcExpr = "1x";
+            showToast("Enter item price first, then press × Qty");
+            return;
           } else if (calcExpr.endsWith(".")) {
             calcExpr = calcExpr + "0x";
           } else {
@@ -3289,7 +3519,7 @@
             .map(
               (item, idx) => `
               <div class="bill-item-row">
-                <div class="bill-item-eq">${item.qty} x ${item.price.toFixed(2)} = ${formatMoney(item.total)}</div>
+                <div class="bill-item-eq">₹${item.price.toFixed(2)} × ${formatQtyValue(item.qty)} = ${formatMoney(item.total)}</div>
                 <div class="bill-item-actions">
                   <button type="button" class="mini-btn" title="Edit item in calculator" data-edit-idx="${idx}">✎</button>
                   <button type="button" class="mini-btn del" title="Remove item" data-remove-idx="${idx}">✕</button>
@@ -3304,7 +3534,7 @@
               const item = currentItems[i];
               if (!item) return;
               currentItems.splice(i, 1);
-              calcExpr = item.qty === 1 ? String(item.price) : `${item.qty}x${item.price}`;
+              calcExpr = item.qty === 1 ? String(item.price) : `${item.price}x${item.qty}`;
               updateCalcUI();
               renderCurrentBill();
             });
@@ -3434,7 +3664,7 @@
             }
             return `
               <button type="button" class="staff-btn" style="--card-color:${theme.accent}; --card-bg:${theme.bg}; --card-border:${theme.border};" data-staff-id="${staff.id}">
-                <div class="staff-btn-name">${escapeHtml(staff.name)}</div>
+                <div class="staff-btn-name">${escapeHtml(staff.name)}${staff.password ? " 🔒" : ""}</div>
                 <div class="staff-btn-bills">Bills: ${todayStat.billsCount}</div>
                 <div class="staff-btn-com">Com: ${formatMoney(todayStat.commission)}</div>
                 ${heldTag}
@@ -3444,7 +3674,7 @@
 
         grid.querySelectorAll("[data-staff-id]").forEach((btn) => {
           btn.addEventListener("click", () => {
-            openStaffWorkspace(btn.getAttribute("data-staff-id"));
+            handleStaffCardSelect(btn.getAttribute("data-staff-id"));
           });
         });
       }
@@ -3466,6 +3696,31 @@
         document.getElementById("backToStaffBtn").classList.add("hidden");
         document.getElementById("frontScreenSection").classList.remove("hidden");
         renderFrontScreen();
+      }
+
+      let pendingLoginStaffId = null;
+
+      function handleStaffCardSelect(staffId) {
+        const staff = getStaffById(staffId);
+        if (!staff) return;
+        if (staff.password && staff.password.trim() !== "") {
+          pendingLoginStaffId = staff.id;
+          document.getElementById("staffLoginModalTitle").textContent = `🔐 ${staff.name} Login`;
+          document.getElementById("staffLoginIdInput").value = staff.loginId || staff.code;
+          document.getElementById("staffLoginPassInput").value = "";
+          document.getElementById("staffLoginError").classList.add("hidden");
+          document.getElementById("staffLoginModal").classList.remove("hidden");
+          setTimeout(() => {
+            document.getElementById("staffLoginPassInput").focus();
+          }, 40);
+          return;
+        }
+        openStaffWorkspace(staff.id);
+      }
+
+      function closeStaffLoginModal() {
+        pendingLoginStaffId = null;
+        document.getElementById("staffLoginModal").classList.add("hidden");
       }
 
       function openStaffWorkspace(staffId) {
@@ -3491,9 +3746,17 @@
           backBtn.classList.remove("hidden");
         }
 
+        // Collapse dropdown menus by default so calculation workspace stays clean & compact
+        setStaffDropdownState("staffDetailsDropdownCard", "staffDetailsDropdownBody", "toggleStaffDetailsDropdownBtn", false);
+        setStaffDropdownState("savedEstimationsDropdownCard", "savedEstimationsDropdownBody", "toggleSavedEstimationsDropdownBtn", false);
+        pushStaffHistoryState();
+
         document.getElementById("frontScreenSection").classList.add("hidden");
         document.getElementById("managerDashboardSection").classList.add("hidden");
         document.getElementById("posWorkspace").classList.remove("hidden");
+
+        // Auto-mark attendance Present for today when staff opens & starts billing
+        ensureAutoAttendanceForStaff(staff, false);
 
         updateCalcUI();
         renderHeldBanner();
@@ -3538,14 +3801,14 @@
       }
 
       function populateEstimationModal(bill) {
-        // 42 columns fits cleanly on 3-inch (80mm) thermal paper without wrapping
-        const W = 42;
+        // 38 columns fits 75mm thermal paper cleanly with zero horizontal overflow or wrapping
+        const W = 38;
         const dashLine = "-".repeat(W);
         const eqLine = "=".repeat(W);
 
         const shopName = (state.businessName || "Shanti Kangan Hall").trim();
-        const dateStr = `DATE: ${formatDateKeyToDDMMYYYY(bill.dateKey, bill.displayDate)}`;
-        const estStr = `Est No: ${bill.estNo}`;
+        const dateStr = `DATE:${formatDateKeyToDDMMYYYY(bill.dateKey, bill.displayDate)}`;
+        const estStr = `Est:${bill.estNo}`;
 
         const lines = [];
         lines.push(padCenter(shopName, W));
@@ -3554,15 +3817,15 @@
         lines.push(dashLine);
         lines.push(padBetween(dateStr, estStr, W));
         lines.push(dashLine);
-        // Column layout: Qty (10 left) + Price (15 right) + Total (17 right) = 42 chars
-        lines.push(padRight("Qty", 10) + padLeft("Price", 15) + padLeft("Total", 17));
+        // Column layout: Qty (9 left) + Price (14 right) + Total (15 right) = 38 chars
+        lines.push(padRight("Qty", 9) + padLeft("Price", 14) + padLeft("Total", 15));
         lines.push(dashLine);
 
         (bill.items || []).forEach((it) => {
           const qStr = formatQtyValue(it.qty);
           const pStr = Number(it.price || 0).toFixed(2);
           const tStr = Number(it.total || 0).toFixed(2);
-          lines.push(padRight(qStr, 10) + padLeft(pStr, 15) + padLeft(tStr, 17));
+          lines.push(padRight(qStr, 9) + padLeft(pStr, 14) + padLeft(tStr, 15));
         });
 
         lines.push(dashLine);
@@ -3580,7 +3843,6 @@
         lines.push(eqLine);
         lines.push(padBetween("GRAND TOTAL", "Rs." + Number(bill.finalAmount || 0).toFixed(2), W));
         lines.push(eqLine);
-        lines.push("");
         lines.push(padCenter("Thank You! Visit Again", W));
 
         const preEl = document.getElementById("estReceiptPre");
@@ -3661,6 +3923,7 @@
           commissionEarned: comEarned
         };
 
+        ensureAutoAttendanceForStaff(staff, true);
         state.savedBills.unshift(savedRecord);
         staff.billSeq += 1;
         saveState();
@@ -3728,11 +3991,27 @@
             (s, i) => `
             <tr>
               <td><input type="text" data-mgr-edit-name="${i}" value="${escapeHtml(s.name)}" /></td>
-              <td><input type="text" data-mgr-edit-code="${i}" maxlength="4" value="${escapeHtml(s.code)}" style="text-transform:uppercase;" /></td>
+              <td><input type="text" data-mgr-edit-code="${i}" maxlength="8" value="${escapeHtml(s.loginId || s.code)}" style="text-transform:uppercase;" /></td>
+              <td><input type="text" data-mgr-edit-pass="${i}" value="${escapeHtml(s.password || "")}" placeholder="No password" /></td>
               <td><input type="number" data-mgr-edit-rate="${i}" min="0" max="100" step="0.5" value="${s.commissionRate}" /></td>
+              <td><button type="button" class="mini-btn del" data-mgr-reset-staff-pass="${i}" title="Clear/Reset this staff member's password">Reset</button></td>
             </tr>`
           )
           .join("");
+
+        tbody.querySelectorAll("[data-mgr-reset-staff-pass]").forEach((btn) => {
+          btn.addEventListener("click", () => {
+            const idx = Number(btn.getAttribute("data-mgr-reset-staff-pass"));
+            const staff = state.staff[idx];
+            if (!staff) return;
+            staff.password = "";
+            const passInp = document.querySelector(`[data-mgr-edit-pass="${idx}"]`);
+            if (passInp) passInp.value = "";
+            state.settingsUpdatedAt = Date.now();
+            saveState();
+            showToast(`Password cleared/reset for ${staff.name}`);
+          });
+        });
       }
 
       function syncManagerPeriodFilterVisibility() {
@@ -3805,6 +4084,7 @@
           backBtn.classList.remove("hidden");
         }
 
+        pushStaffHistoryState();
         document.getElementById("frontScreenSection").classList.add("hidden");
         document.getElementById("posWorkspace").classList.add("hidden");
         document.getElementById("managerDashboardSection").classList.remove("hidden");
@@ -4188,13 +4468,19 @@
         state.staff.forEach((s, i) => {
           const nameInput = document.querySelector(`[data-mgr-edit-name="${i}"]`);
           const codeInput = document.querySelector(`[data-mgr-edit-code="${i}"]`);
+          const passInput = document.querySelector(`[data-mgr-edit-pass="${i}"]`);
           const rateInput = document.querySelector(`[data-mgr-edit-rate="${i}"]`);
 
           if (nameInput && nameInput.value.trim()) {
             s.name = nameInput.value.trim();
           }
           if (codeInput && codeInput.value.trim()) {
-            s.code = codeInput.value.trim().toUpperCase().slice(0, 4);
+            const cleanId = codeInput.value.trim().toUpperCase().slice(0, 8);
+            s.loginId = cleanId;
+            s.code = cleanId.slice(0, 4);
+          }
+          if (passInput) {
+            s.password = passInput.value.trim();
           }
           if (rateInput) {
             const r = parseFloat(rateInput.value);
@@ -4241,13 +4527,62 @@
 
       function bindEvents() {
         let exitConfirmAction = null;
+        let isExitingApp = false;
 
-        function openExitConfirmation(title, message, onConfirm) {
+        function performAppExit() {
+          isExitingApp = true;
+          window.removeEventListener("beforeunload", handleBeforeUnload);
+          try {
+            window.close();
+          } catch (err) {}
+          setTimeout(() => {
+            try {
+              const stepsBack = window.history.length > 1 ? -(window.history.length - 1) : -1;
+              window.history.go(stepsBack);
+            } catch (err) {}
+            setTimeout(() => {
+              document.body.innerHTML =
+                '<div style="display:flex;flex-direction:column;align-items:center;justify-content:center;min-height:100vh;padding:24px;text-align:center;font-family:sans-serif;background:#f1f5f9;color:#0f172a;">' +
+                '<h2 style="margin-bottom:8px;color:#1e3a8a;">Shanti Kangan Hall POS Closed</h2>' +
+                '<p style="color:#475569;margin-bottom:18px;font-weight:600;">All data is saved safely. You can close this window or tap below to reopen.</p>' +
+                '<button onclick="window.location.reload()" style="padding:12px 22px;border:none;border-radius:10px;background:#0f766e;color:#fff;font-weight:800;font-size:1rem;cursor:pointer;">Reopen POS App</button>' +
+                '</div>';
+            }, 250);
+          }, 120);
+        }
+
+        function openExitConfirmation(title, message, onConfirm, confirmBtnLabel) {
           exitConfirmAction = onConfirm;
           document.getElementById("exitConfirmTitle").textContent = title || "Exit App?";
           document.getElementById("exitConfirmMessage").textContent =
             message || "Are you sure you want to exit? Any unsaved entries will be lost.";
+          const confirmBtn = document.getElementById("confirmExitBtn");
+          if (confirmBtn) {
+            confirmBtn.textContent = confirmBtnLabel || "Yes, Exit";
+          }
           document.getElementById("exitConfirmModal").classList.remove("hidden");
+        }
+
+        function requestLeaveStaffScreen() {
+          const hasUnsaved = currentItems.length > 0 || calcExpr.trim() !== "";
+          if (hasUnsaved) {
+            const sub = getSubtotal();
+            const disc = getDiscountAmount(sub);
+            const finalAmt = Math.max(0, sub - disc);
+            const itemCount = currentItems.length;
+            const detailHint =
+              itemCount > 0
+                ? `${itemCount} ${itemCount === 1 ? "entry" : "entries"} (${formatMoney(finalAmt)})`
+                : `an unfinished calculation (${calcExpr})`;
+            openExitConfirmation(
+              "Return to Main Menu?",
+              `You have ${detailHint} entered in the current bill that has not been saved yet. If you go back now, these entries will be cleared. Do you want to go back to the main menu?`,
+              showFrontScreen,
+              "Yes, Go Back"
+            );
+          } else {
+            showFrontScreen();
+          }
         }
 
         function closeExitConfirmation() {
@@ -4265,34 +4600,47 @@
           if (e.target && e.target.id === "exitConfirmModal") closeExitConfirmation();
         });
 
+        document.getElementById("toggleStaffDetailsDropdownBtn").addEventListener("click", () => {
+          const body = document.getElementById("staffDetailsDropdownBody");
+          const willOpen = body ? body.classList.contains("hidden") : true;
+          setStaffDropdownState("staffDetailsDropdownCard", "staffDetailsDropdownBody", "toggleStaffDetailsDropdownBtn", willOpen);
+        });
+
+        document.getElementById("toggleSavedEstimationsDropdownBtn").addEventListener("click", () => {
+          const body = document.getElementById("savedEstimationsDropdownBody");
+          const willOpen = body ? body.classList.contains("hidden") : true;
+          setStaffDropdownState("savedEstimationsDropdownCard", "savedEstimationsDropdownBody", "toggleSavedEstimationsDropdownBtn", willOpen);
+        });
+
         document.getElementById("backToStaffBtn").addEventListener("click", () => {
-          if (activeStaffId && (currentItems.length > 0 || calcExpr.trim() !== "")) {
-            openExitConfirmation(
-              "Leave Current Bill?",
-              "You have unsaved items in this bill. Are you sure you want to go back to the Staff screen?",
-              showFrontScreen
-            );
+          if (activeStaffId) {
+            requestLeaveStaffScreen();
           } else {
             showFrontScreen();
           }
         });
 
-        // Trap device/browser Back button so accidental back taps show confirmation instead of closing the app
+        // Trap device/browser Back button:
+        // - If any popup/modal is open -> close the popup
+        // - If inside a Staff screen (e.g., Latha) or Manager Dashboard -> go straight back to the main Staff Menu!
+        // - Only if already on the main Staff Menu -> ask "Are you sure you want to exit?"
         function pushHistoryGuardState() {
           try {
-            window.history.pushState({ skhPosGuard: true }, "", window.location.href);
+            window.history.pushState({ skhPosGuard: "home" }, "", window.location.href);
           } catch (err) {}
         }
 
         pushHistoryGuardState();
 
         window.addEventListener("popstate", () => {
-          // Immediately re-arm history state so the browser never exits directly
+          if (isExitingApp) return;
+          // Re-arm history guard so Android/Chrome never closes the app without confirmation
           pushHistoryGuardState();
 
           const discOpen = !document.getElementById("discountModal").classList.contains("hidden");
           const printOpen = !document.getElementById("printModal").classList.contains("hidden");
           const mgrLockOpen = !document.getElementById("managerLockModal").classList.contains("hidden");
+          const staffLoginOpen = !document.getElementById("staffLoginModal").classList.contains("hidden");
           const editBillOpen = !document.getElementById("editSavedBillModal").classList.contains("hidden");
           const exitModalOpen = !document.getElementById("exitConfirmModal").classList.contains("hidden");
 
@@ -4304,37 +4652,30 @@
             closeEstimationPreviewWithoutClearing();
             return;
           }
-          if (discOpen || mgrLockOpen || editBillOpen) {
+          if (discOpen || mgrLockOpen || staffLoginOpen || editBillOpen) {
             document.getElementById("discountModal").classList.add("hidden");
             document.getElementById("managerLockModal").classList.add("hidden");
+            closeStaffLoginModal();
             closeSavedBillEditor();
             return;
           }
 
           if (activeStaffId) {
-            openExitConfirmation(
-              "Go Back to Staff Screen?",
-              currentItems.length > 0 || calcExpr.trim() !== ""
-                ? "You have unsaved items in the current bill. Are you sure you want to leave?"
-                : "Are you sure you want to leave this staff screen?",
-              showFrontScreen
-            );
-          } else if (managerDashboardOpen) {
-            openExitConfirmation(
-              "Exit Manager Dashboard?",
-              "Are you sure you want to exit the Manager Dashboard?",
-              showFrontScreen
-            );
-          } else {
-            openExitConfirmation(
-              "Exit Shanti Kangan Hall POS?",
-              "Are you sure you want to close or leave the POS app?",
-              () => {
-                window.removeEventListener("beforeunload", handleBeforeUnload);
-                window.history.go(-2);
-              }
-            );
+            requestLeaveStaffScreen();
+            return;
           }
+
+          if (managerDashboardOpen) {
+            showFrontScreen();
+            return;
+          }
+
+          openExitConfirmation(
+            "Exit Shanti Kangan Hall POS?",
+            "Are you sure you want to exit the app?",
+            performAppExit,
+            "Yes, Exit"
+          );
         });
 
         function handleBeforeUnload(e) {
@@ -4342,6 +4683,47 @@
           e.returnValue = "";
         }
         window.addEventListener("beforeunload", handleBeforeUnload);
+
+        updateBeepButtonUI();
+        document.getElementById("toggleBeepSoundBtn").addEventListener("click", () => {
+          calcBeepEnabled = !calcBeepEnabled;
+          try {
+            window.localStorage.setItem(BEEP_PREF_KEY, calcBeepEnabled ? "1" : "0");
+          } catch (err) {}
+          updateBeepButtonUI();
+          if (calcBeepEnabled) playSoftCalcBeep("digit");
+          showToast(calcBeepEnabled ? "Calculator beep sound ON" : "Calculator beep sound OFF");
+        });
+
+        // Staff Login Modal events
+        document.getElementById("closeStaffLoginBtn").addEventListener("click", closeStaffLoginModal);
+        document.getElementById("cancelStaffLoginBtn").addEventListener("click", closeStaffLoginModal);
+        document.getElementById("staffLoginModal").addEventListener("click", (e) => {
+          if (e.target && e.target.id === "staffLoginModal") closeStaffLoginModal();
+        });
+        document.getElementById("staffLoginForm").addEventListener("submit", (e) => {
+          e.preventDefault();
+          const staff = getStaffById(pendingLoginStaffId);
+          if (!staff) {
+            closeStaffLoginModal();
+            return;
+          }
+          const enteredId = (document.getElementById("staffLoginIdInput").value || "").trim().toUpperCase();
+          const enteredPass = (document.getElementById("staffLoginPassInput").value || "").trim();
+          const expectedId = (staff.loginId || staff.code || "").trim().toUpperCase();
+          const expectedPass = (staff.password || "").trim();
+          const errEl = document.getElementById("staffLoginError");
+
+          if (enteredId === expectedId && enteredPass === expectedPass) {
+            errEl.classList.add("hidden");
+            const targetStaffId = staff.id;
+            closeStaffLoginModal();
+            openStaffWorkspace(targetStaffId);
+          } else {
+            errEl.classList.remove("hidden");
+            document.getElementById("staffLoginPassInput").select();
+          }
+        });
 
         // Manager Lock & Dashboard events
         document.getElementById("openManagerLockBtn").addEventListener("click", openManagerLockModal);
@@ -4661,13 +5043,15 @@
           const discOpen = !document.getElementById("discountModal").classList.contains("hidden");
           const printOpen = !document.getElementById("printModal").classList.contains("hidden");
           const mgrLockOpen = !document.getElementById("managerLockModal").classList.contains("hidden");
+          const staffLoginOpen = !document.getElementById("staffLoginModal").classList.contains("hidden");
 
           if (e.key === "Escape") {
             if (printOpen) {
               closeEstimationPreviewWithoutClearing();
-            } else if (discOpen || mgrLockOpen) {
+            } else if (discOpen || mgrLockOpen || staffLoginOpen) {
               document.getElementById("discountModal").classList.add("hidden");
               document.getElementById("managerLockModal").classList.add("hidden");
+              closeStaffLoginModal();
             } else if (managerDashboardOpen) {
               showFrontScreen();
             } else if (activeStaffId && calcExpr !== "") {
@@ -4678,7 +5062,7 @@
             return;
           }
 
-          if (discOpen || printOpen || mgrLockOpen || managerDashboardOpen || !activeStaffId) return;
+          if (discOpen || printOpen || mgrLockOpen || staffLoginOpen || managerDashboardOpen || !activeStaffId) return;
 
           const activeEl = document.activeElement;
           const tag = activeEl ? activeEl.tagName.toUpperCase() : "";
