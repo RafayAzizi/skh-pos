@@ -1455,13 +1455,16 @@
       <div class="top-pos-grid">
         <!-- Clean Calculator Panel -->
         <div class="card">
-          <div style="display:flex; align-items:center; justify-content:space-between; gap:8px; margin-bottom:8px; flex-wrap:wrap;">
-            <span style="font-size:0.82rem; font-weight:900; color:var(--primary); background:#eff6ff; border:1px solid #bfdbfe; padding:3px 9px; border-radius:7px; letter-spacing:0.3px;">Format: Price × Qty (Units)</span>
-            <button type="button" class="mini-btn" id="toggleBeepSoundBtn" style="font-size:0.78rem; padding:4px 10px; background:#eff6ff; color:var(--primary); border-color:#bfdbfe;" title="Turn calculator click beep sound ON or OFF">🔊 Beep: ON</button>
+          <div style="display:flex; align-items:center; justify-content:space-between; gap:6px; margin-bottom:8px; flex-wrap:wrap;">
+            <span style="font-size:0.8rem; font-weight:900; color:var(--primary); background:#eff6ff; border:1px solid #bfdbfe; padding:3px 8px; border-radius:7px; letter-spacing:0.2px;">Qty (Units) × Price</span>
+            <div style="display:inline-flex; align-items:center; gap:5px;">
+              <button type="button" class="mini-btn" id="toggleBeepSoundBtn" style="font-size:0.76rem; padding:4px 8px; background:#eff6ff; color:var(--primary); border-color:#bfdbfe;" title="Turn calculator click beep sound ON or OFF">🔊 Beep: ON</button>
+              <button type="button" class="mini-btn" id="toggleVibrateBtn" style="font-size:0.76rem; padding:4px 8px; background:#eff6ff; color:var(--primary); border-color:#bfdbfe;" title="Turn calculator key vibration ON or OFF">📳 Vib: ON</button>
+            </div>
           </div>
           <div class="calc-screen">
             <div class="calc-expr" id="calcExprDisplay">0</div>
-            <div class="calc-preview" id="calcPreviewDisplay">₹0.00 × 1 unit = ₹0.00</div>
+            <div class="calc-preview" id="calcPreviewDisplay">1 unit × ₹0.00 = ₹0.00</div>
           </div>
           <div class="keypad" id="calcKeypad">
             <button type="button" class="key-btn" data-key="7">7</button>
@@ -1638,7 +1641,7 @@
           </div>
           <div class="mgr-filter-group" id="mgrDatePickerWrap">
             <label for="mgrDateInput">Date:</label>
-            <input type="date" id="mgrDateInput" />
+            <input type="text" id="mgrDateInput" placeholder="dd-mm-yyyy" maxlength="10" inputmode="numeric" style="width:112px;" />
           </div>
           <div class="mgr-filter-group" id="mgrMonthPickerWrap">
             <label for="mgrMonthInput">Month:</label>
@@ -1696,7 +1699,7 @@
           </div>
           <div class="mgr-filter-group">
             <label for="mgrBillDateFilter">Date:</label>
-            <input type="date" id="mgrBillDateFilter" />
+            <input type="text" id="mgrBillDateFilter" placeholder="dd-mm-yyyy" maxlength="10" inputmode="numeric" style="width:112px;" />
           </div>
           <div class="mgr-filter-group" style="flex:1; min-width:140px;">
             <input type="text" id="mgrBillSearchInput" placeholder="Search Est No..." style="width:100%;" />
@@ -1715,32 +1718,20 @@
 
         <div class="form-group">
           <label for="mgrBusinessNameInput">Business Name</label>
-          <input type="text" id="mgrBusinessNameInput" class="form-control" />
+          <div style="display:flex; gap:8px;">
+            <input type="text" id="mgrBusinessNameInput" class="form-control" style="flex:1;" />
+            <button type="button" class="btn-primary" id="mgrSavePosSettingsBtn" style="width:auto; padding:9px 16px; grid-column:auto;">Save Name</button>
+          </div>
         </div>
 
-        <div style="font-size:0.86rem; font-weight:800; margin-bottom:4px;">
-          Staff Names, Login IDs, Passwords &amp; Commission %
-        </div>
-        <div style="font-size:0.75rem; color:var(--muted); font-weight:600; margin-bottom:8px;">
-          Assign a password to require login when a staff member taps their name. Leave blank for direct access.
-        </div>
-        <div style="overflow-x:auto;">
-          <table class="staff-settings-table" style="min-width:460px;">
-            <thead>
-              <tr>
-                <th>Name</th>
-                <th style="width:76px;">ID / Code</th>
-                <th style="width:110px;">Password</th>
-                <th style="width:68px;">Com %</th>
-                <th style="width:64px;">Reset</th>
-              </tr>
-            </thead>
-            <tbody id="mgrStaffEditRows"></tbody>
-          </table>
-        </div>
-
-        <div style="display:flex; gap:10px; margin-top:14px; margin-bottom:18px;">
-          <button type="button" class="btn-primary" id="mgrSavePosSettingsBtn" style="width:100%;">Save Settings</button>
+        <div class="backup-box" style="border-color:#c4b5fd; background:#f5f3ff; margin-bottom:16px;">
+          <div class="backup-title" style="color:#5b21b6;">👥 Staff Management</div>
+          <div class="backup-status" style="color:#4c1d95;">
+            Manage staff names, login IDs/codes, login passwords, commission %, and password resets in one place.
+          </div>
+          <button type="button" class="btn-primary" id="openStaffManagementModalBtn" style="width:100%; background:#7c3aed; grid-column:auto;">
+            👥 Open Staff Management
+          </button>
         </div>
 
         <div style="border-top:1px solid var(--border); padding-top:14px; margin-bottom:14px;">
@@ -1874,7 +1865,7 @@
       </div>
 
       <div style="font-size:0.82rem; font-weight:800; color:#334155; margin-bottom:6px;">
-        Calculations in this Bill (Tap ✕ to delete a wrong entry):
+        Edit Qty / Price below (totals &amp; staff accounts update automatically):
       </div>
       <div class="items-list" id="editSavedBillItemsList" style="max-height:220px;"></div>
 
@@ -1950,6 +1941,52 @@
     </div>
   </div>
 
+  <!-- Staff Management Modal (Manager Only) -->
+  <div class="modal-backdrop hidden" id="staffManagementModal">
+    <div class="modal-box" style="max-width:620px;">
+      <div class="modal-header">
+        <div>
+          <div class="modal-title" style="color:#5b21b6;">👥 Staff Management</div>
+          <div style="font-size:0.76rem; color:var(--muted); font-weight:600; margin-top:2px;">
+            Edit staff names, login IDs/codes, passwords &amp; commission %. Leave password blank for direct access.
+          </div>
+        </div>
+        <button type="button" class="close-btn" id="closeStaffManagementBtn">✕</button>
+      </div>
+
+      <div style="overflow-x:auto; border:1px solid var(--border); border-radius:10px; margin-bottom:12px;">
+        <table class="staff-settings-table" style="min-width:480px; margin-top:0;">
+          <thead>
+            <tr style="background:#f8fafc;">
+              <th style="padding-left:8px;">Name</th>
+              <th style="width:82px;">ID / Code</th>
+              <th style="width:120px;">Password</th>
+              <th style="width:72px;">Com %</th>
+              <th style="width:68px;">Reset</th>
+            </tr>
+          </thead>
+          <tbody id="mgrStaffEditRows"></tbody>
+        </table>
+      </div>
+
+      <div id="resetAllStaffPassConfirmBar" class="hidden" style="margin-bottom:10px; padding:10px; border-radius:10px; background:var(--danger-soft); border:1px solid #fecaca;">
+        <div style="font-size:0.82rem; font-weight:800; color:var(--danger); margin-bottom:8px;">
+          Clear/reset passwords for ALL 10 staff members?
+        </div>
+        <div style="display:flex; gap:8px;">
+          <button type="button" class="btn-secondary" id="cancelResetAllStaffPassBtn" style="flex:1; padding:7px;">Cancel</button>
+          <button type="button" class="btn-primary" id="confirmResetAllStaffPassBtn" style="flex:1; padding:7px; background:var(--danger); grid-column:auto;">Yes, Reset All Passwords</button>
+        </div>
+      </div>
+
+      <div style="display:flex; gap:8px; flex-wrap:wrap;">
+        <button type="button" class="mini-btn del" id="mgrResetAllStaffPassBtn" style="padding:10px 12px; font-size:0.84rem;">🔄 Reset All Passwords</button>
+        <button type="button" class="btn-secondary" id="cancelStaffManagementBtn" style="flex:1; padding:10px;">Close</button>
+        <button type="button" class="btn-primary" id="mgrSaveStaffMgmtBtn" style="flex:1.4; padding:10px; background:#7c3aed; grid-column:auto;">Save Staff Details</button>
+      </div>
+    </div>
+  </div>
+
   <!-- Manager Password Lock Modal -->
   <div class="modal-backdrop hidden" id="managerLockModal">
     <div class="modal-box" style="max-width:370px;">
@@ -1998,16 +2035,16 @@
       ];
 
       const DEFAULT_STAFF = [
-        { id: "s1", name: "Sagar", code: "SG", loginId: "SG", password: "", commissionRate: 1, billSeq: 1, daysPresent: 0, lastPresentDate: "" },
-        { id: "s2", name: "Rani", code: "RN", loginId: "RN", password: "", commissionRate: 1, billSeq: 1, daysPresent: 0, lastPresentDate: "" },
-        { id: "s3", name: "Ramya", code: "RM", loginId: "RM", password: "", commissionRate: 1, billSeq: 1, daysPresent: 0, lastPresentDate: "" },
-        { id: "s4", name: "Latha", code: "LT", loginId: "LT", password: "", commissionRate: 1, billSeq: 1, daysPresent: 0, lastPresentDate: "" },
-        { id: "s5", name: "Srinivas", code: "SR", loginId: "SR", password: "", commissionRate: 50, billSeq: 1, daysPresent: 0, lastPresentDate: "" },
-        { id: "s6", name: "Taj", code: "TJ", loginId: "TJ", password: "", commissionRate: 1, billSeq: 1, daysPresent: 0, lastPresentDate: "" },
-        { id: "s7", name: "Parmeshwari", code: "PM", loginId: "PM", password: "", commissionRate: 1, billSeq: 1, daysPresent: 0, lastPresentDate: "" },
-        { id: "s8", name: "Shashvita", code: "SV", loginId: "SV", password: "", commissionRate: 1, billSeq: 1, daysPresent: 0, lastPresentDate: "" },
-        { id: "s9", name: "FKH", code: "FK", loginId: "FK", password: "", commissionRate: 1, billSeq: 1, daysPresent: 0, lastPresentDate: "" },
-        { id: "s10", name: "KKH", code: "KK", loginId: "KK", password: "", commissionRate: 1, billSeq: 1, daysPresent: 0, lastPresentDate: "" }
+        { id: "s1", name: "Sagar", code: "SG", loginId: "SG", password: "", commissionRate: 1, billSeq: 1, daysPresent: 0, lastPresentDate: "", manualAbsentDate: "", attendanceUpdatedAt: 0 },
+        { id: "s2", name: "Rani", code: "RN", loginId: "RN", password: "", commissionRate: 1, billSeq: 1, daysPresent: 0, lastPresentDate: "", manualAbsentDate: "", attendanceUpdatedAt: 0 },
+        { id: "s3", name: "Ramya", code: "RM", loginId: "RM", password: "", commissionRate: 1, billSeq: 1, daysPresent: 0, lastPresentDate: "", manualAbsentDate: "", attendanceUpdatedAt: 0 },
+        { id: "s4", name: "Latha", code: "LT", loginId: "LT", password: "", commissionRate: 1, billSeq: 1, daysPresent: 0, lastPresentDate: "", manualAbsentDate: "", attendanceUpdatedAt: 0 },
+        { id: "s5", name: "Srinivas", code: "SR", loginId: "SR", password: "", commissionRate: 50, billSeq: 1, daysPresent: 0, lastPresentDate: "", manualAbsentDate: "", attendanceUpdatedAt: 0 },
+        { id: "s6", name: "Taj", code: "TJ", loginId: "TJ", password: "", commissionRate: 1, billSeq: 1, daysPresent: 0, lastPresentDate: "", manualAbsentDate: "", attendanceUpdatedAt: 0 },
+        { id: "s7", name: "Parmeshwari", code: "PM", loginId: "PM", password: "", commissionRate: 1, billSeq: 1, daysPresent: 0, lastPresentDate: "", manualAbsentDate: "", attendanceUpdatedAt: 0 },
+        { id: "s8", name: "Shashvita", code: "SV", loginId: "SV", password: "", commissionRate: 1, billSeq: 1, daysPresent: 0, lastPresentDate: "", manualAbsentDate: "", attendanceUpdatedAt: 0 },
+        { id: "s9", name: "FKH", code: "FK", loginId: "FK", password: "", commissionRate: 1, billSeq: 1, daysPresent: 0, lastPresentDate: "", manualAbsentDate: "", attendanceUpdatedAt: 0 },
+        { id: "s10", name: "KKH", code: "KK", loginId: "KK", password: "", commissionRate: 1, billSeq: 1, daysPresent: 0, lastPresentDate: "", manualAbsentDate: "", attendanceUpdatedAt: 0 }
       ];
 
       let memoryStore = {};
@@ -2314,12 +2351,60 @@
         return `${day}-${mon}-${year}`;
       }
 
+      function formatTime12Hr(dateObj) {
+        const dObj = dateObj || new Date();
+        let hours = dObj.getHours();
+        const minutes = String(dObj.getMinutes()).padStart(2, "0");
+        const ampm = hours >= 12 ? "PM" : "AM";
+        hours = hours % 12;
+        if (hours === 0) hours = 12;
+        return `${String(hours).padStart(2, "0")}:${minutes} ${ampm}`;
+      }
+
+      function getBillDisplayTime(bill) {
+        if (bill && typeof bill.displayTime === "string" && bill.displayTime.trim() !== "") {
+          return bill.displayTime.trim();
+        }
+        if (bill && Number.isFinite(Number(bill.createdAt)) && Number(bill.createdAt) > 0) {
+          return formatTime12Hr(new Date(Number(bill.createdAt)));
+        }
+        return formatTime12Hr(new Date());
+      }
+
       function formatBackupDateTag(dateObj) {
         const dObj = dateObj || new Date();
         const day = String(dObj.getDate()).padStart(2, "0");
         const mon = String(dObj.getMonth() + 1).padStart(2, "0");
         const year = dObj.getFullYear();
         return `${day}${mon}${year}`;
+      }
+
+      function parseDDMMYYYYToDateKey(ddmmyyyyStr) {
+        const clean = String(ddmmyyyyStr || "").trim();
+        const m = /^(\d{2})-(\d{2})-(\d{4})$/.exec(clean);
+        if (!m) return "";
+        const day = Number(m[1]);
+        const mon = Number(m[2]);
+        const yr = Number(m[3]);
+        if (mon < 1 || mon > 12 || day < 1 || day > 31 || yr < 2000 || yr > 2100) return "";
+        return `${m[3]}-${m[2]}-${m[1]}`;
+      }
+
+      function attachDDMMYYYYMask(inputEl, onValidChange) {
+        if (!inputEl) return;
+        inputEl.addEventListener("input", () => {
+          const digits = inputEl.value.replace(/\D/g, "").slice(0, 8);
+          let formatted = digits;
+          if (digits.length > 4) {
+            formatted = `${digits.slice(0, 2)}-${digits.slice(2, 4)}-${digits.slice(4)}`;
+          } else if (digits.length > 2) {
+            formatted = `${digits.slice(0, 2)}-${digits.slice(2)}`;
+          }
+          inputEl.value = formatted;
+          if (typeof onValidChange === "function" && (formatted === "" || formatted.length === 10)) {
+            onValidChange();
+          }
+        });
       }
 
       function formatDateKeyToDDMMYYYY(dateKey, fallbackDisplay) {
@@ -2449,7 +2534,9 @@
               commissionRate: Number.isFinite(Number(item.commissionRate)) ? Number(item.commissionRate) : fallback.commissionRate,
               billSeq: Number.isInteger(Number(item.billSeq)) && Number(item.billSeq) > 0 ? Number(item.billSeq) : 1,
               daysPresent: Number.isInteger(Number(item.daysPresent)) && Number(item.daysPresent) >= 0 ? Number(item.daysPresent) : 0,
-              lastPresentDate: item.lastPresentDate || ""
+              lastPresentDate: item.lastPresentDate || "",
+              manualAbsentDate: item.manualAbsentDate || "",
+              attendanceUpdatedAt: Number.isFinite(Number(item.attendanceUpdatedAt)) ? Number(item.attendanceUpdatedAt) : 0
             };
           });
         }
@@ -2660,10 +2747,10 @@
             }
           });
 
-          const latestPresentDate =
-            (locS.lastPresentDate || "") >= (cldS.lastPresentDate || "")
-              ? (locS.lastPresentDate || "")
-              : (cldS.lastPresentDate || "");
+          const locAttTime = Number(locS.attendanceUpdatedAt || 0);
+          const cldAttTime = Number(cldS.attendanceUpdatedAt || 0);
+          const useLocalAtt = locAttTime >= cldAttTime;
+          const attSource = useLocalAtt ? locS : cldS;
 
           return {
             id: baseS.id,
@@ -2673,8 +2760,10 @@
             password: typeof baseS.password === "string" ? baseS.password : "",
             commissionRate: baseS.commissionRate,
             billSeq: maxBillNum,
-            daysPresent: Math.max(Number(locS.daysPresent || 0), Number(cldS.daysPresent || 0)),
-            lastPresentDate: latestPresentDate
+            daysPresent: Math.max(0, Number(attSource.daysPresent || 0)),
+            lastPresentDate: attSource.lastPresentDate || "",
+            manualAbsentDate: attSource.manualAbsentDate || "",
+            attendanceUpdatedAt: Math.max(locAttTime, cldAttTime)
           };
         });
 
@@ -2868,7 +2957,9 @@
       function exportStaffOverviewCsv() {
         const mode = document.getElementById("mgrPeriodModeSelect").value || "today";
         const todayKey = getTodayKey();
-        const selectedDate = mode === "today" ? todayKey : (document.getElementById("mgrDateInput").value || todayKey);
+        const rawDateStr = document.getElementById("mgrDateInput").value || "";
+        const parsedKey = parseDDMMYYYYToDateKey(rawDateStr);
+        const selectedDate = mode === "today" ? todayKey : (parsedKey || todayKey);
         const selectedMonth = document.getElementById("mgrMonthInput").value || getMonthKey();
         const periodLabel = mode === "today" || mode === "date" ? formatBackupDateTag(new Date(selectedDate + "T00:00:00")) : mode === "month" ? selectedMonth.split("-").reverse().join("") : "All-3-Years";
 
@@ -2931,12 +3022,20 @@
 
       function exportFilteredBillsCsv() {
         const staffFilter = document.getElementById("mgrBillStaffFilter").value;
-        const dateFilter = document.getElementById("mgrBillDateFilter").value;
+        const rawDateFilter = (document.getElementById("mgrBillDateFilter").value || "").trim();
+        const dateFilterKey = parseDDMMYYYYToDateKey(rawDateFilter);
         const query = (document.getElementById("mgrBillSearchInput").value || "").trim().toLowerCase();
 
         const filtered = state.savedBills.filter((b) => {
           if (staffFilter !== "ALL" && b.staffId !== staffFilter) return false;
-          if (dateFilter && b.dateKey !== dateFilter) return false;
+          if (rawDateFilter) {
+            if (dateFilterKey) {
+              if (b.dateKey !== dateFilterKey) return false;
+            } else {
+              const disp = formatDateKeyToDDMMYYYY(b.dateKey, b.displayDate);
+              if (!disp.includes(rawDateFilter)) return false;
+            }
+          }
           if (query && !(b.estNo || "").toLowerCase().includes(query)) return false;
           return true;
         });
@@ -3133,15 +3232,14 @@
         }
         if (clean.includes("x")) {
           const parts = clean.split("x");
-          const rawPrice = parseFloat(parts[0]);
-          const qtyStr = (parts[1] || "").trim();
-          const rawQty = qtyStr === "" ? 1 : parseFloat(qtyStr);
+          const rawQty = parseFloat(parts[0]);
+          const rawPrice = parseFloat(parts[1]);
+          const qty = Number.isFinite(rawQty) && rawQty > 0 ? rawQty : 1;
           const price = Number.isFinite(rawPrice) && rawPrice >= 0 ? rawPrice : 0;
-          const qty = Number.isFinite(rawQty) && rawQty > 0 ? rawQty : 0;
           return {
             qty,
             price,
-            total: price * qty,
+            total: qty * price,
             valid: price > 0 && qty > 0
           };
         } else {
@@ -3169,16 +3267,20 @@
 
         const parsed = parseCalcExpression(calcExpr);
         const unitLabel = parsed.qty === 1 ? "unit" : "units";
-        prevEl.textContent = `${formatMoney(parsed.price)} × ${formatQtyValue(parsed.qty)} ${unitLabel} = ${formatMoney(parsed.total)}`;
+        prevEl.textContent = `${formatQtyValue(parsed.qty)} ${unitLabel} × ${formatMoney(parsed.price)} = ${formatMoney(parsed.total)}`;
       }
 
       const BEEP_PREF_KEY = "skh_pos_calc_beep_enabled";
+      const VIB_PREF_KEY = "skh_pos_calc_vib_enabled";
       let calcBeepEnabled = true;
+      let calcVibEnabled = true;
       let sharedAudioCtx = null;
 
       try {
         const savedBeep = window.localStorage.getItem(BEEP_PREF_KEY);
         if (savedBeep === "0") calcBeepEnabled = false;
+        const savedVib = window.localStorage.getItem(VIB_PREF_KEY);
+        if (savedVib === "0") calcVibEnabled = false;
       } catch (err) {}
 
       function updateBeepButtonUI() {
@@ -3197,7 +3299,33 @@
         }
       }
 
+      function updateVibrateButtonUI() {
+        const btn = document.getElementById("toggleVibrateBtn");
+        if (!btn) return;
+        if (calcVibEnabled) {
+          btn.textContent = "📳 Vib: ON";
+          btn.style.background = "#eff6ff";
+          btn.style.color = "var(--primary)";
+          btn.style.borderColor = "#bfdbfe";
+        } else {
+          btn.textContent = "📴 Vib: OFF";
+          btn.style.background = "#f1f5f9";
+          btn.style.color = "var(--muted)";
+          btn.style.borderColor = "#cbd5e1";
+        }
+      }
+
+      function triggerKeyVibrate(durationMs) {
+        if (!calcVibEnabled) return;
+        try {
+          if (typeof navigator !== "undefined" && typeof navigator.vibrate === "function") {
+            navigator.vibrate(durationMs || 28);
+          }
+        } catch (err) {}
+      }
+
       function playSoftCalcBeep(pitchType) {
+        triggerKeyVibrate(pitchType === "add" ? 45 : 28);
         if (!calcBeepEnabled) return;
         try {
           const AudioCtx = window.AudioContext || window.webkitAudioContext;
@@ -3212,23 +3340,24 @@
           const osc = sharedAudioCtx.createOscillator();
           const gain = sharedAudioCtx.createGain();
 
-          osc.type = "sine";
+          // Triangle wave + higher gain cuts clearly through counter noise without harshness
+          osc.type = "triangle";
           if (pitchType === "add") {
-            osc.frequency.setValueAtTime(1040, now);
+            osc.frequency.setValueAtTime(1180, now);
           } else if (pitchType === "clear") {
-            osc.frequency.setValueAtTime(520, now);
+            osc.frequency.setValueAtTime(600, now);
           } else {
-            osc.frequency.setValueAtTime(780, now);
+            osc.frequency.setValueAtTime(920, now);
           }
 
           gain.gain.setValueAtTime(0.001, now);
-          gain.gain.exponentialRampToValueAtTime(0.075, now + 0.006);
-          gain.gain.exponentialRampToValueAtTime(0.0001, now + 0.048);
+          gain.gain.exponentialRampToValueAtTime(0.32, now + 0.008);
+          gain.gain.exponentialRampToValueAtTime(0.0001, now + 0.072);
 
           osc.connect(gain);
           gain.connect(sharedAudioCtx.destination);
           osc.start(now);
-          osc.stop(now + 0.052);
+          osc.stop(now + 0.078);
         } catch (err) {
           // Ignore if device blocks audio
         }
@@ -3237,9 +3366,15 @@
       function ensureAutoAttendanceForStaff(staff, skipSave) {
         if (!staff) return;
         const tKey = getTodayKey();
+        // If Manager manually marked this staff member Absent today (e.g., emergency leave), do not auto-override
+        if (staff.manualAbsentDate === tKey) {
+          return;
+        }
         if (staff.lastPresentDate !== tKey) {
           staff.lastPresentDate = tKey;
+          staff.manualAbsentDate = "";
           staff.daysPresent = Number(staff.daysPresent || 0) + 1;
+          staff.attendanceUpdatedAt = Date.now();
           if (!skipSave) {
             saveState();
           }
@@ -3299,8 +3434,7 @@
         if (action === "multiply") {
           if (hasMultiplyInExpr(calcExpr)) return;
           if (calcExpr === "" || calcExpr === ".") {
-            showToast("Enter item price first, then press × Qty");
-            return;
+            calcExpr = "1x";
           } else if (calcExpr.endsWith(".")) {
             calcExpr = calcExpr + "0x";
           } else {
@@ -3519,7 +3653,7 @@
             .map(
               (item, idx) => `
               <div class="bill-item-row">
-                <div class="bill-item-eq">₹${item.price.toFixed(2)} × ${formatQtyValue(item.qty)} = ${formatMoney(item.total)}</div>
+                <div class="bill-item-eq">${formatQtyValue(item.qty)} × ₹${item.price.toFixed(2)} = ${formatMoney(item.total)}</div>
                 <div class="bill-item-actions">
                   <button type="button" class="mini-btn" title="Edit item in calculator" data-edit-idx="${idx}">✎</button>
                   <button type="button" class="mini-btn del" title="Remove item" data-remove-idx="${idx}">✕</button>
@@ -3534,7 +3668,7 @@
               const item = currentItems[i];
               if (!item) return;
               currentItems.splice(i, 1);
-              calcExpr = item.qty === 1 ? String(item.price) : `${item.price}x${item.qty}`;
+              calcExpr = item.qty === 1 ? String(item.price) : `${item.qty}x${item.price}`;
               updateCalcUI();
               renderCurrentBill();
             });
@@ -3586,7 +3720,7 @@
             (b) => `
             <div class="recent-bill-row">
               <div>
-                <strong>${escapeHtml(b.estNo)}</strong> • ${b.items.length} item(s) • <strong>${formatMoney(b.finalAmount)}</strong>
+                <strong>${escapeHtml(b.estNo)}</strong> • <span style="color:var(--muted); font-size:0.8rem;">${escapeHtml(getBillDisplayTime(b))}</span> • ${b.items.length} item(s) • <strong>${formatMoney(b.finalAmount)}</strong>
               </div>
               <button type="button" class="mini-btn" data-reprint-id="${escapeHtml(b.id)}">Reprint</button>
             </div>`
@@ -3611,8 +3745,9 @@
 
         const todayStat = getTodayStaffStat(staff.id);
         const monthCom = getMonthStaffCom(staff.id);
-        const todayStr = formatDisplayDate(new Date());
-        const tKey = getTodayKey();
+        const nowObj = new Date();
+        const todayStr = `${formatDisplayDate(nowObj)} • ${formatTime12Hr(nowObj)}`;
+        const tKey = getTodayKey(nowObj);
         const estNo = formatEstNumber(staff);
 
         document.getElementById("currentEstBadge").textContent = `Est No: ${estNo}`;
@@ -3807,7 +3942,9 @@
         const eqLine = "=".repeat(W);
 
         const shopName = (state.businessName || "Shanti Kangan Hall").trim();
-        const dateStr = `DATE:${formatDateKeyToDDMMYYYY(bill.dateKey, bill.displayDate)}`;
+        const dFormatted = formatDateKeyToDDMMYYYY(bill.dateKey, bill.displayDate);
+        const tFormatted = getBillDisplayTime(bill);
+        const dateTimeStr = `${dFormatted} ${tFormatted}`;
         const estStr = `Est:${bill.estNo}`;
 
         const lines = [];
@@ -3815,7 +3952,7 @@
         lines.push(padCenter("Main Road, Peddapalli", W));
         lines.push(padCenter("ESTIMATION", W));
         lines.push(dashLine);
-        lines.push(padBetween(dateStr, estStr, W));
+        lines.push(padBetween(dateTimeStr, estStr, W));
         lines.push(dashLine);
         // Column layout: Qty (9 left) + Price (14 right) + Total (15 right) = 38 chars
         lines.push(padRight("Qty", 9) + padLeft("Price", 14) + padLeft("Total", 15));
@@ -3864,11 +4001,15 @@
         const finalAmt = Math.max(0, sub - disc);
         const totalQty = calculateTotalQty(currentItems);
         const estNo = formatEstNumber(staff);
-        const displayDate = formatDisplayDate(new Date());
+        const nowObj = new Date();
+        const displayDate = formatDisplayDate(nowObj);
+        const displayTime = formatTime12Hr(nowObj);
 
         const previewDraft = {
           estNo,
           displayDate,
+          displayTime,
+          createdAt: nowObj.getTime(),
           items: currentItems.map((it) => ({ ...it })),
           totalQty,
           subtotal: sub,
@@ -3898,6 +4039,7 @@
         const estNo = formatEstNumber(staff);
         const now = new Date();
         const displayDate = formatDisplayDate(now);
+        const displayTime = formatTime12Hr(now);
         const dateKey = getTodayKey(now);
 
         const todayStat = getTodayStaffStat(staff.id);
@@ -3912,6 +4054,7 @@
           staffId: staff.id,
           dateKey,
           displayDate,
+          displayTime,
           createdAt: now.getTime(),
           items: currentItems.map((it) => ({ ...it })),
           totalQty,
@@ -4061,10 +4204,10 @@
         activeStaffId = null;
         managerDashboardOpen = true;
 
-        const todayKey = getTodayKey(new Date());
+        const todayDisplay = formatDisplayDate(new Date());
         const monthKey = getMonthKey(new Date());
         document.getElementById("mgrPeriodModeSelect").value = "today";
-        document.getElementById("mgrDateInput").value = todayKey;
+        document.getElementById("mgrDateInput").value = todayDisplay;
         document.getElementById("mgrMonthInput").value = monthKey;
 
         const staffFilter = document.getElementById("mgrBillStaffFilter");
@@ -4201,10 +4344,16 @@
             if (!staff) return;
             if (staff.lastPresentDate === todayKey) {
               staff.lastPresentDate = "";
-              staff.daysPresent = Math.max(0, staff.daysPresent - 1);
+              staff.manualAbsentDate = todayKey;
+              staff.daysPresent = Math.max(0, Number(staff.daysPresent || 0) - 1);
+              staff.attendanceUpdatedAt = Date.now();
+              showToast(`${staff.name} marked Absent for today`);
             } else {
               staff.lastPresentDate = todayKey;
-              staff.daysPresent += 1;
+              staff.manualAbsentDate = "";
+              staff.daysPresent = Number(staff.daysPresent || 0) + 1;
+              staff.attendanceUpdatedAt = Date.now();
+              showToast(`${staff.name} marked Present ✓`);
             }
             saveState();
             renderManagerOverview();
@@ -4215,7 +4364,8 @@
       function renderManagerBillsList() {
         const listEl = document.getElementById("mgrBillsList");
         const staffFilter = document.getElementById("mgrBillStaffFilter").value;
-        const dateFilter = document.getElementById("mgrBillDateFilter").value;
+        const rawDateFilter = (document.getElementById("mgrBillDateFilter").value || "").trim();
+        const dateFilter = parseDDMMYYYYToDateKey(rawDateFilter);
         const query = (document.getElementById("mgrBillSearchInput").value || "").trim().toLowerCase();
 
         const filtered = state.savedBills.filter((b) => {
@@ -4241,7 +4391,7 @@
             return `
               <div class="mgr-bill-card" style="border-left-color:${accent};">
                 <div class="bill-link-area" data-mgr-open-bill="${escapeHtml(b.id)}" title="Tap to open and view or delete calculations">
-                  <div><strong style="color:${accent};">${escapeHtml(b.estNo)}</strong> • <strong>${escapeHtml(staffName)}</strong> • <span style="color:var(--muted);">${escapeHtml(formatDateKeyToDDMMYYYY(b.dateKey, b.displayDate))}</span></div>
+                  <div><strong style="color:${accent};">${escapeHtml(b.estNo)}</strong> • <strong>${escapeHtml(staffName)}</strong> • <span style="color:var(--muted);">${escapeHtml(formatDateKeyToDDMMYYYY(b.dateKey, b.displayDate))} (${escapeHtml(getBillDisplayTime(b))})</span></div>
                   <div style="font-size:0.8rem; color:#334155; margin-top:2px;">
                     Qty: <strong>${formatQtyValue(qtySum)}</strong> • Items: ${b.items.length} • Amount: <strong>${formatMoney(b.finalAmount)}</strong>
                   </div>
@@ -4391,8 +4541,9 @@
         }
         const staff = getStaffById(bill.staffId);
         const staffName = staff ? staff.name : bill.staffId;
+        const timeTag = bill.displayTime ? ` • ${bill.displayTime}` : "";
         document.getElementById("editBillModalTitle").textContent = `Bill ${bill.estNo}`;
-        document.getElementById("editBillModalMeta").textContent = `Staff: ${staffName} • Date: ${formatDateKeyToDDMMYYYY(bill.dateKey, bill.displayDate)}`;
+        document.getElementById("editBillModalMeta").textContent = `Staff: ${staffName} • Date: ${formatDateKeyToDDMMYYYY(bill.dateKey, bill.displayDate)}${timeTag}`;
 
         const listEl = document.getElementById("editSavedBillItemsList");
         if (!bill.items || bill.items.length === 0) {
@@ -4401,14 +4552,61 @@
           listEl.innerHTML = bill.items
             .map(
               (item, idx) => `
-              <div class="bill-item-row">
-                <div class="bill-item-eq">${item.qty} x ${Number(item.price).toFixed(2)} = ${formatMoney(item.total)}</div>
+              <div class="bill-item-row" style="gap:6px; flex-wrap:wrap;">
+                <div style="display:flex; align-items:center; gap:5px; flex:1; min-width:210px;">
+                  <input type="number" data-edit-saved-qty="${idx}" value="${item.qty}" min="0.01" step="any" title="Edit Qty" style="width:62px; padding:5px 6px; border:1px solid #93c5fd; border-radius:6px; font-weight:800; font-size:0.86rem; background:#ffffff;" />
+                  <span style="font-weight:900; color:var(--muted);">×</span>
+                  <span style="font-weight:800; color:var(--muted);">₹</span>
+                  <input type="number" data-edit-saved-price="${idx}" value="${Number(item.price)}" min="0.01" step="any" title="Edit Price" style="width:82px; padding:5px 6px; border:1px solid #93c5fd; border-radius:6px; font-weight:800; font-size:0.86rem; background:#ffffff;" />
+                  <span style="font-weight:800; color:var(--primary);" data-edit-saved-line-total="${idx}">= ${formatMoney(item.total)}</span>
+                </div>
                 <div class="bill-item-actions">
-                  <button type="button" class="mini-btn del" title="Delete this calculation" data-del-saved-item="${idx}">✕ Delete</button>
+                  <button type="button" class="mini-btn del" title="Delete this calculation" data-del-saved-item="${idx}">✕</button>
                 </div>
               </div>`
             )
             .join("");
+
+          function handleSavedItemFieldChange(idx) {
+            const qtyInp = listEl.querySelector(`[data-edit-saved-qty="${idx}"]`);
+            const priceInp = listEl.querySelector(`[data-edit-saved-price="${idx}"]`);
+            const lineTotalEl = listEl.querySelector(`[data-edit-saved-line-total="${idx}"]`);
+            if (!qtyInp || !priceInp || !bill.items[idx]) return;
+
+            const newQty = parseFloat(qtyInp.value);
+            const newPrice = parseFloat(priceInp.value);
+            if (!Number.isFinite(newQty) || newQty <= 0 || !Number.isFinite(newPrice) || newPrice <= 0) {
+              return;
+            }
+            bill.items[idx].qty = newQty;
+            bill.items[idx].price = newPrice;
+            bill.items[idx].total = newQty * newPrice;
+            if (lineTotalEl) {
+              lineTotalEl.textContent = `= ${formatMoney(bill.items[idx].total)}`;
+            }
+            recalculateAndSyncSavedBill(bill);
+            document.getElementById("editBillSubtotalText").textContent = formatMoney(bill.subtotal);
+            document.getElementById("editBillDiscountText").textContent = `-${formatMoney(bill.discountAmount)}`;
+            document.getElementById("editBillFinalText").textContent = formatMoney(bill.finalAmount);
+          }
+
+          listEl.querySelectorAll("[data-edit-saved-qty]").forEach((inp) => {
+            const idx = Number(inp.getAttribute("data-edit-saved-qty"));
+            inp.addEventListener("input", () => handleSavedItemFieldChange(idx));
+            inp.addEventListener("change", () => {
+              handleSavedItemFieldChange(idx);
+              showToast("Item updated & accounts recalculated ✓");
+            });
+          });
+
+          listEl.querySelectorAll("[data-edit-saved-price]").forEach((inp) => {
+            const idx = Number(inp.getAttribute("data-edit-saved-price"));
+            inp.addEventListener("input", () => handleSavedItemFieldChange(idx));
+            inp.addEventListener("change", () => {
+              handleSavedItemFieldChange(idx);
+              showToast("Item updated & accounts recalculated ✓");
+            });
+          });
 
           listEl.querySelectorAll("[data-del-saved-item]").forEach((btn) => {
             btn.addEventListener("click", () => {
@@ -4620,17 +4818,28 @@
           }
         });
 
-        // Trap device/browser Back button:
-        // - If any popup/modal is open -> close the popup
-        // - If inside a Staff screen (e.g., Latha) or Manager Dashboard -> go straight back to the main Staff Menu!
-        // - Only if already on the main Staff Menu -> ask "Are you sure you want to exit?"
+        // Trap device/browser Back button (including Android Chrome's user-gesture history rule):
+        // - Arm history entries on load AND on first touch/pointer/key gesture so pressing Back on the front screen
+        //   always asks "Are you sure you want to exit?" instead of closing the app!
+        let historyGuardCount = 0;
         function pushHistoryGuardState() {
           try {
-            window.history.pushState({ skhPosGuard: "home" }, "", window.location.href);
+            historyGuardCount += 1;
+            window.history.pushState({ skhPosGuard: historyGuardCount }, "", window.location.href);
           } catch (err) {}
         }
 
+        try {
+          window.history.replaceState({ skhPosGuard: 0 }, "", window.location.href);
+        } catch (err) {}
         pushHistoryGuardState();
+
+        function armHistoryGuardOnFirstGesture() {
+          pushHistoryGuardState();
+        }
+        window.addEventListener("pointerdown", armHistoryGuardOnFirstGesture, { once: true, capture: true });
+        window.addEventListener("touchstart", armHistoryGuardOnFirstGesture, { once: true, capture: true, passive: true });
+        window.addEventListener("keydown", armHistoryGuardOnFirstGesture, { once: true, capture: true });
 
         window.addEventListener("popstate", () => {
           if (isExitingApp) return;
@@ -4642,6 +4851,7 @@
           const mgrLockOpen = !document.getElementById("managerLockModal").classList.contains("hidden");
           const staffLoginOpen = !document.getElementById("staffLoginModal").classList.contains("hidden");
           const editBillOpen = !document.getElementById("editSavedBillModal").classList.contains("hidden");
+          const staffMgmtOpen = !document.getElementById("staffManagementModal").classList.contains("hidden");
           const exitModalOpen = !document.getElementById("exitConfirmModal").classList.contains("hidden");
 
           if (exitModalOpen) {
@@ -4652,9 +4862,10 @@
             closeEstimationPreviewWithoutClearing();
             return;
           }
-          if (discOpen || mgrLockOpen || staffLoginOpen || editBillOpen) {
+          if (discOpen || mgrLockOpen || staffLoginOpen || editBillOpen || staffMgmtOpen) {
             document.getElementById("discountModal").classList.add("hidden");
             document.getElementById("managerLockModal").classList.add("hidden");
+            document.getElementById("staffManagementModal").classList.add("hidden");
             closeStaffLoginModal();
             closeSavedBillEditor();
             return;
@@ -4685,6 +4896,7 @@
         window.addEventListener("beforeunload", handleBeforeUnload);
 
         updateBeepButtonUI();
+        updateVibrateButtonUI();
         document.getElementById("toggleBeepSoundBtn").addEventListener("click", () => {
           calcBeepEnabled = !calcBeepEnabled;
           try {
@@ -4693,6 +4905,15 @@
           updateBeepButtonUI();
           if (calcBeepEnabled) playSoftCalcBeep("digit");
           showToast(calcBeepEnabled ? "Calculator beep sound ON" : "Calculator beep sound OFF");
+        });
+        document.getElementById("toggleVibrateBtn").addEventListener("click", () => {
+          calcVibEnabled = !calcVibEnabled;
+          try {
+            window.localStorage.setItem(VIB_PREF_KEY, calcVibEnabled ? "1" : "0");
+          } catch (err) {}
+          updateVibrateButtonUI();
+          if (calcVibEnabled) triggerKeyVibrate(35);
+          showToast(calcVibEnabled ? "Key vibration ON" : "Key vibration OFF");
         });
 
         // Staff Login Modal events
@@ -4758,22 +4979,65 @@
           renderManagerOverview();
         });
         document.getElementById("mgrMonthInput").addEventListener("change", renderManagerOverview);
+        attachDDMMYYYYMask(document.getElementById("mgrDateInput"), () => {
+          document.getElementById("mgrPeriodModeSelect").value = "date";
+          renderManagerOverview();
+        });
+
         document.getElementById("mgrResetTodayBtn").addEventListener("click", () => {
           document.getElementById("mgrPeriodModeSelect").value = "today";
-          document.getElementById("mgrDateInput").value = getTodayKey();
+          document.getElementById("mgrDateInput").value = formatDisplayDate(new Date());
           document.getElementById("mgrMonthInput").value = getMonthKey();
           syncManagerPeriodFilterVisibility();
           renderManagerOverview();
         });
 
         document.getElementById("mgrBillStaffFilter").addEventListener("change", renderManagerBillsList);
-        document.getElementById("mgrBillDateFilter").addEventListener("change", renderManagerBillsList);
+        attachDDMMYYYYMask(document.getElementById("mgrBillDateFilter"), renderManagerBillsList);
         document.getElementById("mgrBillSearchInput").addEventListener("input", renderManagerBillsList);
         document.getElementById("mgrClearBillFiltersBtn").addEventListener("click", () => {
           document.getElementById("mgrBillStaffFilter").value = "ALL";
           document.getElementById("mgrBillDateFilter").value = "";
           document.getElementById("mgrBillSearchInput").value = "";
           renderManagerBillsList();
+        });
+
+        // Staff Management Modal Events
+        function closeStaffManagementModal() {
+          document.getElementById("resetAllStaffPassConfirmBar").classList.add("hidden");
+          document.getElementById("staffManagementModal").classList.add("hidden");
+        }
+
+        document.getElementById("openStaffManagementModalBtn").addEventListener("click", () => {
+          document.getElementById("resetAllStaffPassConfirmBar").classList.add("hidden");
+          renderManagerStaffEditRows();
+          document.getElementById("staffManagementModal").classList.remove("hidden");
+        });
+        document.getElementById("closeStaffManagementBtn").addEventListener("click", closeStaffManagementModal);
+        document.getElementById("cancelStaffManagementBtn").addEventListener("click", closeStaffManagementModal);
+        document.getElementById("staffManagementModal").addEventListener("click", (e) => {
+          if (e.target && e.target.id === "staffManagementModal") closeStaffManagementModal();
+        });
+        document.getElementById("mgrSaveStaffMgmtBtn").addEventListener("click", () => {
+          saveManagerPosSettings();
+          closeStaffManagementModal();
+        });
+        document.getElementById("mgrResetAllStaffPassBtn").addEventListener("click", () => {
+          document.getElementById("resetAllStaffPassConfirmBar").classList.remove("hidden");
+        });
+        document.getElementById("cancelResetAllStaffPassBtn").addEventListener("click", () => {
+          document.getElementById("resetAllStaffPassConfirmBar").classList.add("hidden");
+        });
+        document.getElementById("confirmResetAllStaffPassBtn").addEventListener("click", () => {
+          state.staff.forEach((s, i) => {
+            s.password = "";
+            const passInp = document.querySelector(`[data-mgr-edit-pass="${i}"]`);
+            if (passInp) passInp.value = "";
+          });
+          state.settingsUpdatedAt = Date.now();
+          saveState();
+          document.getElementById("resetAllStaffPassConfirmBar").classList.add("hidden");
+          showToast("All staff passwords cleared/reset");
         });
 
         document.getElementById("mgrSavePosSettingsBtn").addEventListener("click", saveManagerPosSettings);
@@ -5029,10 +5293,16 @@
           const tKey = getTodayKey();
           if (staff.lastPresentDate === tKey) {
             staff.lastPresentDate = "";
-            staff.daysPresent = Math.max(0, staff.daysPresent - 1);
+            staff.manualAbsentDate = tKey;
+            staff.daysPresent = Math.max(0, Number(staff.daysPresent || 0) - 1);
+            staff.attendanceUpdatedAt = Date.now();
+            showToast(`${staff.name} marked Absent for today`);
           } else {
             staff.lastPresentDate = tKey;
-            staff.daysPresent += 1;
+            staff.manualAbsentDate = "";
+            staff.daysPresent = Number(staff.daysPresent || 0) + 1;
+            staff.attendanceUpdatedAt = Date.now();
+            showToast(`${staff.name} marked Present ✓`);
           }
           saveState();
           renderStaffSummary();
@@ -5102,8 +5372,15 @@
           pullStateFromGoogleDrive(false);
         }
         renderHeaderBusinessName();
-        const dateEl = document.getElementById("headerDateText");
-        if (dateEl) dateEl.textContent = formatDisplayDate(new Date());
+        function updateLiveHeaderDateTime() {
+          const dateEl = document.getElementById("headerDateText");
+          if (dateEl) {
+            const now = new Date();
+            dateEl.textContent = `${formatDisplayDate(now)} • ${formatTime12Hr(now)}`;
+          }
+        }
+        updateLiveHeaderDateTime();
+        setInterval(updateLiveHeaderDateTime, 30000);
         bindEvents();
         renderFrontScreen();
 
