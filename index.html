@@ -1263,91 +1263,29 @@
       margin-top: 6px;
     }
 
-    /* Estimation Print Slip Layout */
+    /* Estimation Print Slip Layout — Exact 3-Inch (42-Col) Monospace Alignment */
     .estimation-sheet {
       background: #ffffff;
       color: #000000;
       border: 1px dashed #94a3b8;
       border-radius: 10px;
-      padding: 16px;
+      padding: 12px 10px;
       font-family: "Courier New", Courier, monospace;
-      max-width: 340px;
-      margin: 0 auto 14px;
-    }
-
-    .est-shop {
-      font-size: 1.05rem;
-      font-weight: 800;
-      text-align: center;
-    }
-
-    .est-address {
-      font-size: 0.84rem;
-      font-weight: 700;
-      text-align: center;
-      margin-top: 2px;
-    }
-
-    .est-badge {
-      font-size: 0.95rem;
-      font-weight: 800;
-      text-align: center;
-      margin: 4px 0 8px;
-      letter-spacing: 1px;
-    }
-
-    .est-meta {
-      font-size: 0.82rem;
-      display: flex;
-      justify-content: space-between;
-      margin-bottom: 8px;
-      border-top: 1px dashed #000;
-      border-bottom: 1px dashed #000;
-      padding: 6px 0;
-    }
-
-    .est-table {
       width: 100%;
-      border-collapse: collapse;
-      font-size: 0.84rem;
+      max-width: 360px;
+      margin: 0 auto 14px;
+      overflow-x: auto;
     }
 
-    .est-table th,
-    .est-table td {
-      text-align: center;
-      padding: 5px 2px;
-    }
-
-    .est-table th {
-      border-bottom: 1px solid #000;
-      font-weight: 800;
-    }
-
-    .est-summary {
-      border-top: 1px dashed #000;
-      margin-top: 8px;
-      padding-top: 8px;
-      font-size: 0.88rem;
-    }
-
-    .est-row {
-      display: flex;
-      justify-content: space-between;
-      margin-bottom: 4px;
-    }
-
-    .est-grand {
-      font-size: 1rem;
-      font-weight: 800;
-      border-top: 1px solid #000;
-      padding-top: 5px;
-      margin-top: 4px;
-    }
-
-    .est-foot {
-      text-align: center;
-      font-size: 0.78rem;
-      margin-top: 10px;
+    .est-receipt-pre {
+      font-family: "Courier New", Courier, monospace;
+      font-size: 12.5px;
+      font-weight: 700;
+      line-height: 1.42;
+      color: #000000;
+      white-space: pre;
+      margin: 0;
+      letter-spacing: 0;
     }
 
     @media print {
@@ -1390,15 +1328,22 @@
       #printArea {
         position: static !important;
         width: 100% !important;
-        max-width: 80mm !important;
+        max-width: 76mm !important;
         margin: 0 auto !important;
-        padding: 4px !important;
+        padding: 2px 0 !important;
         border: none !important;
         box-shadow: none !important;
+        overflow: visible !important;
         page-break-inside: avoid !important;
         break-inside: avoid !important;
         page-break-after: avoid !important;
         break-after: avoid !important;
+      }
+      .est-receipt-pre {
+        font-size: 12px !important;
+        line-height: 1.38 !important;
+        font-weight: 700 !important;
+        color: #000000 !important;
       }
     }
   </style>
@@ -1810,42 +1755,7 @@
       </div>
 
       <div id="printArea" class="estimation-sheet">
-        <div class="est-shop" id="estShopName">Shanti Kangan Hall</div>
-        <div class="est-address">Main Road, Peddapalli</div>
-        <div class="est-badge">ESTIMATION</div>
-        <div class="est-meta">
-          <span id="estDateText">DATE: </span>
-          <span id="estNumberText">Est No: SG-001</span>
-        </div>
-        <table class="est-table">
-          <thead>
-            <tr>
-              <th>Qty</th>
-              <th>Price</th>
-              <th>Total</th>
-            </tr>
-          </thead>
-          <tbody id="estItemsBody"></tbody>
-        </table>
-        <div class="est-summary">
-          <div class="est-row">
-            <span>Total Qty</span>
-            <span id="estTotalQtyText">0</span>
-          </div>
-          <div class="est-row">
-            <span>Subtotal</span>
-            <span id="estSubtotalText">₹0.00</span>
-          </div>
-          <div class="est-row" id="estDiscountRow">
-            <span id="estDiscountLabel">Discount</span>
-            <span id="estDiscountVal">-₹0.00</span>
-          </div>
-          <div class="est-row est-grand">
-            <span>GRAND TOTAL</span>
-            <span id="estGrandTotalText">₹0.00</span>
-          </div>
-        </div>
-        <div class="est-foot">Thank You! Visit Again</div>
+        <pre id="estReceiptPre" class="est-receipt-pre"></pre>
       </div>
 
       <div class="print-modal-actions" style="display:flex; gap:10px;">
@@ -2222,8 +2132,10 @@
         return memoryStore.data || null;
       }
 
-      function writeStorage(payload) {
-        payload.updatedAt = Date.now();
+      function writeStorage(payload, preserveTimestamp) {
+        if (!preserveTimestamp || !Number.isFinite(Number(payload.updatedAt))) {
+          payload.updatedAt = Date.now();
+        }
         payload.retentionDays = RETENTION_DAYS;
         memoryStore.data = payload;
         try {
@@ -2296,13 +2208,15 @@
           cloudSyncUrl: "",
           cloudSyncKey: "SKH2026",
           lastCloudSyncAt: 0,
-          updatedAt: Date.now(),
+          updatedAt: 0,
+          settingsUpdatedAt: 0,
           retentionDays: RETENTION_DAYS,
           staff: DEFAULT_STAFF.map((s) => ({ ...s })),
           dailySales: {},
           monthlyCom: {},
           heldBills: {},
-          savedBills: []
+          savedBills: [],
+          deletedBillIds: []
         };
       }
 
@@ -2370,8 +2284,12 @@
             ? rawObj.cloudSyncKey.trim()
             : "SKH2026";
         fresh.lastCloudSyncAt = Number.isFinite(Number(rawObj.lastCloudSyncAt)) ? Number(rawObj.lastCloudSyncAt) : 0;
-        fresh.updatedAt = Number.isFinite(Number(rawObj.updatedAt)) ? Number(rawObj.updatedAt) : Date.now();
+        fresh.updatedAt = Number.isFinite(Number(rawObj.updatedAt)) ? Number(rawObj.updatedAt) : 0;
+        fresh.settingsUpdatedAt = Number.isFinite(Number(rawObj.settingsUpdatedAt)) ? Number(rawObj.settingsUpdatedAt) : 0;
         fresh.retentionDays = RETENTION_DAYS;
+        if (Array.isArray(rawObj.deletedBillIds)) {
+          fresh.deletedBillIds = rawObj.deletedBillIds.filter((x) => typeof x === "string");
+        }
 
         if (Array.isArray(rawObj.staff) && rawObj.staff.length > 0) {
           fresh.staff = rawObj.staff.map((item, idx) => {
@@ -2432,7 +2350,7 @@
         }
 
         state = normalizeStateObject(chosen);
-        saveState();
+        writeStorage(state, true);
 
         readFromIndexedDB().then((idbSaved) => {
           if (!idbSaved || typeof idbSaved !== "object") {
@@ -2446,7 +2364,7 @@
 
           if (idbTime > localTime || idbHasMoreBills) {
             state = normalizedIdb;
-            saveState();
+            writeStorage(state, true);
             if (activeStaffId) {
               const idx = state.staff.findIndex((x) => x.id === activeStaffId);
               const staff = idx >= 0 ? state.staff[idx] : null;
@@ -2507,6 +2425,132 @@
         }
       }
 
+      function rebuildAggregatesFromBills(targetState) {
+        const newDaily = {};
+        const newMonthly = {};
+
+        (targetState.savedBills || []).forEach((b) => {
+          if (!b || !b.staffId || !b.dateKey) return;
+          const dKey = b.dateKey;
+          const mKey = dKey.slice(0, 7);
+          const sid = b.staffId;
+          const amt = Number(b.finalAmount || 0);
+          const com = Number(b.commissionEarned || 0);
+
+          if (!newDaily[dKey]) newDaily[dKey] = {};
+          if (!newDaily[dKey][sid]) {
+            newDaily[dKey][sid] = { billsCount: 0, totalAmount: 0, commission: 0 };
+          }
+          newDaily[dKey][sid].billsCount += 1;
+          newDaily[dKey][sid].totalAmount += amt;
+          newDaily[dKey][sid].commission += com;
+
+          if (!newMonthly[mKey]) newMonthly[mKey] = {};
+          newMonthly[mKey][sid] = Number(newMonthly[mKey][sid] || 0) + com;
+        });
+
+        targetState.dailySales = newDaily;
+        targetState.monthlyCom = newMonthly;
+      }
+
+      function mergePosStates(localSt, cloudSt) {
+        const useCloudSettings = Number(cloudSt.settingsUpdatedAt || 0) >= Number(localSt.settingsUpdatedAt || 0) && Number(cloudSt.settingsUpdatedAt || 0) > 0;
+        const merged = createInitialState();
+
+        merged.businessName = useCloudSettings ? cloudSt.businessName : localSt.businessName;
+        merged.managerPassword = useCloudSettings ? cloudSt.managerPassword : localSt.managerPassword;
+        merged.cloudSyncUrl = localSt.cloudSyncUrl || cloudSt.cloudSyncUrl || "";
+        merged.cloudSyncKey = localSt.cloudSyncKey || cloudSt.cloudSyncKey || "SKH2026";
+        merged.settingsUpdatedAt = Math.max(Number(localSt.settingsUpdatedAt || 0), Number(cloudSt.settingsUpdatedAt || 0));
+        merged.updatedAt = Math.max(Number(localSt.updatedAt || 0), Number(cloudSt.updatedAt || 0));
+        merged.heldBills = localSt.heldBills || {};
+
+        // Union of deleted bill IDs (keep last 2000)
+        const deletedSet = new Set([...(localSt.deletedBillIds || []), ...(cloudSt.deletedBillIds || [])]);
+        merged.deletedBillIds = Array.from(deletedSet).slice(-2000);
+
+        // Union of savedBills by unique bill.id (excluding deleted IDs)
+        const billMap = new Map();
+        (cloudSt.savedBills || []).forEach((b) => {
+          if (b && b.id && !deletedSet.has(b.id)) {
+            billMap.set(b.id, b);
+          }
+        });
+        (localSt.savedBills || []).forEach((b) => {
+          if (b && b.id && !deletedSet.has(b.id)) {
+            const existing = billMap.get(b.id);
+            if (!existing) {
+              billMap.set(b.id, b);
+            } else {
+              // If edited on one device, prefer the one with newer editedAt or local if newer
+              const locEdit = Number(b.editedAt || b.createdAt || 0);
+              const cldEdit = Number(existing.editedAt || existing.createdAt || 0);
+              if (locEdit >= cldEdit) billMap.set(b.id, b);
+            }
+          }
+        });
+
+        merged.savedBills = Array.from(billMap.values()).sort(
+          (a, b) => Number(b.createdAt || 0) - Number(a.createdAt || 0)
+        );
+
+        // Merge staff list: max billSeq, max daysPresent, latest attendance, and newer settings
+        const baseStaffList = useCloudSettings ? cloudSt.staff : localSt.staff;
+        merged.staff = baseStaffList.map((baseS, idx) => {
+          const locS = localSt.staff.find((x) => x.id === baseS.id) || localSt.staff[idx] || baseS;
+          const cldS = cloudSt.staff.find((x) => x.id === baseS.id) || cloudSt.staff[idx] || baseS;
+
+          // Also ensure billSeq is higher than any existing bill number for that staff code
+          let maxBillNum = Math.max(Number(locS.billSeq || 1), Number(cldS.billSeq || 1));
+          merged.savedBills.forEach((b) => {
+            if (b.staffId === baseS.id && typeof b.estNo === "string") {
+              const parts = b.estNo.split("-");
+              const num = parseInt(parts[parts.length - 1], 10);
+              if (Number.isFinite(num) && num >= maxBillNum) {
+                maxBillNum = num + 1;
+              }
+            }
+          });
+
+          const latestPresentDate =
+            (locS.lastPresentDate || "") >= (cldS.lastPresentDate || "")
+              ? (locS.lastPresentDate || "")
+              : (cldS.lastPresentDate || "");
+
+          return {
+            id: baseS.id,
+            name: baseS.name,
+            code: baseS.code,
+            commissionRate: baseS.commissionRate,
+            billSeq: maxBillNum,
+            daysPresent: Math.max(Number(locS.daysPresent || 0), Number(cldS.daysPresent || 0)),
+            lastPresentDate: latestPresentDate
+          };
+        });
+
+        pruneExpiredThreeYearData(merged);
+        rebuildAggregatesFromBills(merged);
+        return merged;
+      }
+
+      function refreshActiveViewUI() {
+        updateStorageStatusLabel();
+        if (activeStaffId) {
+          const idx = state.staff.findIndex((x) => x.id === activeStaffId);
+          const staff = idx >= 0 ? state.staff[idx] : null;
+          if (staff) renderHeaderStaffTitle(staff, STAFF_THEMES[idx % STAFF_THEMES.length]);
+          renderHeldBanner();
+          renderStaffSummary();
+        } else if (managerDashboardOpen) {
+          renderHeaderManagerTitle();
+          renderManagerOverview();
+          renderManagerBillsList();
+        } else {
+          renderHeaderBusinessName();
+          renderFrontScreen();
+        }
+      }
+
       function pushStateToGoogleDrive(manualFeedback) {
         const url = (state.cloudSyncUrl || "").trim();
         const key = (state.cloudSyncKey || "SKH2026").trim();
@@ -2532,9 +2576,9 @@
             cloudSyncInProgress = false;
             if (resp && resp.ok) {
               state.lastCloudSyncAt = Date.now();
-              writeStorage(state);
+              writeStorage(state, true);
               updateCloudSyncBadge("ok");
-              if (manualFeedback) showToast("Synced & backed up to Google Drive ✓");
+              if (manualFeedback) showToast("Centralized data pushed to Google Drive ✓");
               return true;
             } else {
               const errMsg = resp && resp.error ? resp.error : "Sync failed";
@@ -2551,7 +2595,8 @@
           });
       }
 
-      function pullStateFromGoogleDrive(manualFeedback) {
+      // Centralized Two-Way Sync: Always pulls cloud first, merges all devices' bills, and pushes back if local had new entries!
+      function syncWithGoogleDrive(manualFeedback, pushAfterMerge) {
         const url = (state.cloudSyncUrl || "").trim();
         const key = (state.cloudSyncKey || "SKH2026").trim();
         if (!url) return Promise.resolve(false);
@@ -2574,53 +2619,44 @@
           .then((resp) => {
             cloudSyncInProgress = false;
             if (!resp || !resp.ok) {
-              const errMsg = resp && resp.error ? resp.error : "Pull failed";
+              const errMsg = resp && resp.error ? resp.error : "Sync failed";
               updateCloudSyncBadge("error", `Google Drive Sync Error: ${errMsg}`);
               if (manualFeedback) showToast(`Drive Error: ${errMsg}`);
               return false;
             }
 
+            const prevCount = state.savedBills.length;
+            const prevUpdated = Number(state.updatedAt || 0);
+
             if (resp.hasData && resp.data && typeof resp.data === "object") {
               const cloudNormalized = normalizeStateObject(resp.data);
-              // Keep local cloud connection credentials intact
-              cloudNormalized.cloudSyncUrl = url;
-              cloudNormalized.cloudSyncKey = key;
+              const cloudCount = cloudNormalized.savedBills.length;
+              const cloudUpdated = Number(cloudNormalized.updatedAt || 0);
 
-              const cloudTime = Number(cloudNormalized.updatedAt || 0);
-              const localTime = Number(state.updatedAt || 0);
+              state = mergePosStates(state, cloudNormalized);
+              state.lastCloudSyncAt = Date.now();
+              writeStorage(state, true);
+              refreshActiveViewUI();
 
-              if (manualFeedback || cloudTime > localTime) {
-                state = cloudNormalized;
-                state.lastCloudSyncAt = Date.now();
-                writeStorage(state);
-                updateStorageStatusLabel();
-                if (activeStaffId) {
-                  const idx = state.staff.findIndex((x) => x.id === activeStaffId);
-                  const staff = idx >= 0 ? state.staff[idx] : null;
-                  if (staff) renderHeaderStaffTitle(staff, STAFF_THEMES[idx % STAFF_THEMES.length]);
-                  renderHeldBanner();
-                  renderStaffSummary();
-                } else if (managerDashboardOpen) {
-                  renderHeaderManagerTitle();
-                  renderManagerOverview();
-                  renderManagerBillsList();
-                } else {
-                  renderHeaderBusinessName();
-                  renderFrontScreen();
-                }
-                if (manualFeedback) showToast("Loaded latest data from Google Drive ✓");
-              } else if (localTime > cloudTime) {
-                // Local has newer changes -> push to cloud
-                pushStateToGoogleDrive(false);
+              const mergedCount = state.savedBills.length;
+              const needPush =
+                Boolean(pushAfterMerge) ||
+                mergedCount > cloudCount ||
+                prevUpdated > cloudUpdated;
+
+              if (needPush) {
+                return pushStateToGoogleDrive(manualFeedback);
               }
-            } else if (state.savedBills.length > 0) {
-              // Cloud is empty but local has data -> push local up to cloud
-              pushStateToGoogleDrive(false);
+            } else if (state.savedBills.length > 0 || pushAfterMerge) {
+              return pushStateToGoogleDrive(manualFeedback);
             }
 
             state.lastCloudSyncAt = Date.now();
-            writeStorage(state);
+            writeStorage(state, true);
             updateCloudSyncBadge("ok");
+            if (manualFeedback) {
+              showToast(`Centralized sync complete (${state.savedBills.length} total bills) ✓`);
+            }
             return true;
           })
           .catch(() => {
@@ -2631,14 +2667,18 @@
           });
       }
 
+      function pullStateFromGoogleDrive(manualFeedback) {
+        return syncWithGoogleDrive(manualFeedback, false);
+      }
+
       function saveState(skipCloudPush) {
         pruneExpiredThreeYearData(state);
-        writeStorage(state);
+        writeStorage(state, false);
         if (!skipCloudPush && state.cloudSyncUrl && state.cloudSyncUrl.trim() !== "") {
           if (cloudPushDebounceTimer) clearTimeout(cloudPushDebounceTimer);
           cloudPushDebounceTimer = setTimeout(() => {
-            pushStateToGoogleDrive(false);
-          }, 1500);
+            syncWithGoogleDrive(false, true);
+          }, 1200);
         }
       }
 
@@ -3470,44 +3510,83 @@
         renderCurrentBill();
       }
 
+      function padCenter(str, width) {
+        const s = String(str || "");
+        if (s.length >= width) return s.slice(0, width);
+        const left = Math.floor((width - s.length) / 2);
+        const right = width - s.length - left;
+        return " ".repeat(left) + s + " ".repeat(right);
+      }
+
+      function padBetween(leftStr, rightStr, width) {
+        const l = String(leftStr || "");
+        const r = String(rightStr || "");
+        const spaceCount = Math.max(1, width - l.length - r.length);
+        return l + " ".repeat(spaceCount) + r;
+      }
+
+      function padLeft(str, width) {
+        const s = String(str || "");
+        if (s.length >= width) return s;
+        return " ".repeat(width - s.length) + s;
+      }
+
+      function padRight(str, width) {
+        const s = String(str || "");
+        if (s.length >= width) return s.slice(0, width);
+        return s + " ".repeat(width - s.length);
+      }
+
       function populateEstimationModal(bill) {
-        document.getElementById("estShopName").textContent = state.businessName;
-        document.getElementById("estDateText").textContent = `DATE: ${formatDateKeyToDDMMYYYY(bill.dateKey, bill.displayDate)}`;
-        document.getElementById("estNumberText").textContent = `Est No: ${bill.estNo}`;
+        // 42 columns fits cleanly on 3-inch (80mm) thermal paper without wrapping
+        const W = 42;
+        const dashLine = "-".repeat(W);
+        const eqLine = "=".repeat(W);
 
-        const tbody = document.getElementById("estItemsBody");
-        tbody.innerHTML = bill.items
-          .map(
-            (it) => `
-            <tr>
-              <td>${it.qty}</td>
-              <td>${Number(it.price).toFixed(2)}</td>
-              <td>${Number(it.total).toFixed(2)}</td>
-            </tr>`
-          )
-          .join("");
+        const shopName = (state.businessName || "Shanti Kangan Hall").trim();
+        const dateStr = `DATE: ${formatDateKeyToDDMMYYYY(bill.dateKey, bill.displayDate)}`;
+        const estStr = `Est No: ${bill.estNo}`;
 
+        const lines = [];
+        lines.push(padCenter(shopName, W));
+        lines.push(padCenter("Main Road, Peddapalli", W));
+        lines.push(padCenter("ESTIMATION", W));
+        lines.push(dashLine);
+        lines.push(padBetween(dateStr, estStr, W));
+        lines.push(dashLine);
+        // Column layout: Qty (10 left) + Price (15 right) + Total (17 right) = 42 chars
+        lines.push(padRight("Qty", 10) + padLeft("Price", 15) + padLeft("Total", 17));
+        lines.push(dashLine);
+
+        (bill.items || []).forEach((it) => {
+          const qStr = formatQtyValue(it.qty);
+          const pStr = Number(it.price || 0).toFixed(2);
+          const tStr = Number(it.total || 0).toFixed(2);
+          lines.push(padRight(qStr, 10) + padLeft(pStr, 15) + padLeft(tStr, 17));
+        });
+
+        lines.push(dashLine);
         const totalQty = Number.isFinite(Number(bill.totalQty))
           ? Number(bill.totalQty)
           : calculateTotalQty(bill.items);
-        const totalQtyEl = document.getElementById("estTotalQtyText");
-        if (totalQtyEl) {
-          totalQtyEl.textContent = formatQtyValue(totalQty);
+        lines.push(padBetween("Total Qty", formatQtyValue(totalQty), W));
+        lines.push(padBetween("Subtotal", "Rs." + Number(bill.subtotal || 0).toFixed(2), W));
+
+        if (Number(bill.discountAmount || 0) > 0) {
+          const discLbl = bill.discountType === "percent" ? `Discount (${bill.discountValue}%)` : "Discount";
+          lines.push(padBetween(discLbl, "-Rs." + Number(bill.discountAmount || 0).toFixed(2), W));
         }
 
-        document.getElementById("estSubtotalText").textContent = formatMoney(bill.subtotal);
+        lines.push(eqLine);
+        lines.push(padBetween("GRAND TOTAL", "Rs." + Number(bill.finalAmount || 0).toFixed(2), W));
+        lines.push(eqLine);
+        lines.push("");
+        lines.push(padCenter("Thank You! Visit Again", W));
 
-        const discRow = document.getElementById("estDiscountRow");
-        if (bill.discountAmount > 0) {
-          discRow.classList.remove("hidden");
-          document.getElementById("estDiscountLabel").textContent =
-            bill.discountType === "percent" ? `Discount (${bill.discountValue}%)` : "Discount";
-          document.getElementById("estDiscountVal").textContent = `-${formatMoney(bill.discountAmount)}`;
-        } else {
-          discRow.classList.add("hidden");
+        const preEl = document.getElementById("estReceiptPre");
+        if (preEl) {
+          preEl.textContent = lines.join("\n");
         }
-
-        document.getElementById("estGrandTotalText").textContent = formatMoney(bill.finalAmount);
       }
 
       function openEstimationPreviewForCurrentBill() {
@@ -3937,6 +4016,10 @@
         const idx = state.savedBills.findIndex((x) => x.id === billId);
         if (idx === -1) return;
         const bill = state.savedBills[idx];
+        if (!Array.isArray(state.deletedBillIds)) state.deletedBillIds = [];
+        if (bill.id && !state.deletedBillIds.includes(bill.id)) {
+          state.deletedBillIds.push(bill.id);
+        }
         state.savedBills.splice(idx, 1);
 
         if (bill.dateKey && state.dailySales[bill.dateKey] && state.dailySales[bill.dateKey][bill.staffId]) {
@@ -3983,6 +4066,7 @@
           bill.discountType || "flat",
           Number(bill.discountValue || 0)
         );
+        bill.editedAt = Date.now();
         bill.totalQty = calculateTotalQty(bill.items || []);
         bill.subtotal = totals.subtotal;
         bill.discountAmount = totals.discount;
@@ -4120,6 +4204,7 @@
           }
         });
 
+        state.settingsUpdatedAt = Date.now();
         saveState();
         renderHeaderManagerTitle();
         showToast("POS settings saved");
@@ -4382,7 +4467,7 @@
             showToast("Enter your Google Apps Script URL first");
             return;
           }
-          pushStateToGoogleDrive(true);
+          syncWithGoogleDrive(true, true);
         });
         document.getElementById("mgrPullCloudNowBtn").addEventListener("click", () => {
           if (!state.cloudSyncUrl) {
@@ -4637,6 +4722,19 @@
         if (dateEl) dateEl.textContent = formatDisplayDate(new Date());
         bindEvents();
         renderFrontScreen();
+
+        // Auto-sync across Windows & Android devices every 15 seconds and whenever app comes to foreground
+        setInterval(() => {
+          if (state.cloudSyncUrl && !cloudSyncInProgress && navigator.onLine !== false) {
+            syncWithGoogleDrive(false, false);
+          }
+        }, 15000);
+
+        document.addEventListener("visibilitychange", () => {
+          if (document.visibilityState === "visible" && state.cloudSyncUrl && navigator.onLine !== false) {
+            syncWithGoogleDrive(false, false);
+          }
+        });
       }
 
       if (document.readyState === "loading") {
