@@ -1636,7 +1636,7 @@
         <button type="button" class="mgr-tab-btn" data-mgr-tab="bills">🧾 Saved Bills</button>
         <button type="button" class="mgr-tab-btn" data-mgr-tab="settings">⚙ Security &amp; Backup</button>
         <button type="button" class="mgr-tab-btn" id="mgrTopStaffMgmtBtn" style="background:#f5f3ff; color:#5b21b6; border-color:#c4b5fd;">👥 Staff Management</button>
-        <button type="button" class="mgr-tab-btn" id="mgrTopReportsBtn" style="background:#fef3c7; color:#92400e; border-color:#fcd34d;">🏆 Reports</button>
+        <button type="button" class="mgr-tab-btn" id="mgrTopReportsBtn" style="background:#fef3c7; color:#92400e; border-color:#fcd34d;">🏆 Rewards &amp; Reports</button>
       </div>
 
       <!-- Tab 1: Shop Overview & Staff-Wise Performance (No Total Quantity KPI) -->
@@ -2015,88 +2015,109 @@
     </div>
   </div>
 
-  <!-- Performance & Reward Reports Modal (Manager Only) -->
+  <!-- Rewards & Reports Modal (Manager Only) -->
   <div class="modal-backdrop hidden" id="performanceReportsModal">
     <div class="modal-box" style="max-width:720px;">
       <div class="modal-header">
         <div>
-          <div class="modal-title" style="color:#92400e;">🏆 Staff Performance &amp; Reward Reports</div>
+          <div class="modal-title" style="color:#92400e;">🏆 Rewards &amp; Reports</div>
           <div style="font-size:0.76rem; color:var(--muted); font-weight:600; margin-top:2px;">
-            Select period or custom dates to view present days, top attendance, top commission &amp; top billing.
+            Tap any report section below to expand or collapse.
           </div>
         </div>
         <button type="button" class="close-btn" id="closeReportsModalBtn">✕</button>
       </div>
 
-      <div class="mgr-filter-bar" style="background:#fffbeb; border-color:#fde68a; margin-bottom:14px; justify-content:center; align-items:center; flex-wrap:nowrap; overflow-x:auto; gap:8px; padding:8px 10px;">
-        <div class="mgr-filter-group" style="color:#92400e; gap:4px; font-size:0.78rem; white-space:nowrap;">
-          <label for="reportPeriodTypeSelect">Period:</label>
-          <select id="reportPeriodTypeSelect" style="border-color:#f59e0b; padding:5px 6px; font-size:0.78rem;">
-            <option value="daily">Daily</option>
-            <option value="weekly">Weekly</option>
-            <option value="monthly">Monthly</option>
-            <option value="quarterly">Quarterly</option>
-            <option value="halfyearly">Half-Yearly</option>
-            <option value="yearly">Yearly</option>
-            <option value="custom">Custom</option>
-          </select>
+      <!-- Collapsible Section 1: Staff Performance & Reward Reports -->
+      <div class="staff-dropdown-card" id="repPerfDropdownCard" style="margin-bottom:12px; border-color:#fde68a;">
+        <button type="button" class="staff-dropdown-header" id="toggleRepPerfDropdownBtn" aria-expanded="false" style="background:#fffbeb; color:#92400e;">
+          <span>🏆 Staff Performance &amp; Reward Reports</span>
+          <span class="staff-dropdown-header-right">
+            <span class="staff-dropdown-pill" style="background:#fef3c7; color:#92400e; border-color:#fcd34d;">View</span>
+            <span class="staff-dropdown-arrow" style="color:#92400e;">▼</span>
+          </span>
+        </button>
+        <div class="staff-dropdown-body hidden" id="repPerfDropdownBody">
+          <div class="mgr-filter-bar" style="background:#fffbeb; border-color:#fde68a; margin-bottom:14px; justify-content:center; align-items:center; flex-wrap:nowrap; overflow-x:auto; gap:8px; padding:8px 10px;">
+            <div class="mgr-filter-group" style="color:#92400e; gap:4px; font-size:0.78rem; white-space:nowrap;">
+              <label for="reportPeriodTypeSelect">Period:</label>
+              <select id="reportPeriodTypeSelect" style="border-color:#f59e0b; padding:5px 6px; font-size:0.78rem;">
+                <option value="daily">Daily</option>
+                <option value="weekly">Weekly</option>
+                <option value="monthly">Monthly</option>
+                <option value="quarterly">Quarterly</option>
+                <option value="halfyearly">Half-Yearly</option>
+                <option value="yearly">Yearly</option>
+                <option value="custom">Custom</option>
+              </select>
+            </div>
+            <div class="mgr-filter-group" style="color:#92400e; gap:4px; font-size:0.78rem; white-space:nowrap;">
+              <label for="reportFromDateInput">From:</label>
+              <input type="text" id="reportFromDateInput" placeholder="dd-mm-yyyy" maxlength="10" inputmode="numeric" style="width:98px; border-color:#f59e0b; text-align:center; padding:5px 4px; font-size:0.78rem;" />
+            </div>
+            <div class="mgr-filter-group" style="color:#92400e; gap:4px; font-size:0.78rem; white-space:nowrap;">
+              <label for="reportToDateInput">To:</label>
+              <input type="text" id="reportToDateInput" placeholder="dd-mm-yyyy" maxlength="10" inputmode="numeric" style="width:98px; border-color:#f59e0b; text-align:center; padding:5px 4px; font-size:0.78rem;" />
+            </div>
+            <button type="button" class="mini-btn" id="reportDownloadCsvBtn" style="background:#dcfce7; color:#15803d; border-color:#86efac; padding:5px 10px; font-size:0.78rem; white-space:nowrap; flex-shrink:0;">⬇ CSV</button>
+          </div>
+
+          <div class="mgr-kpi-grid" style="margin-bottom:14px; text-align:center;">
+            <div class="mgr-kpi-card kpi-amber" style="display:flex; flex-direction:column; align-items:center; justify-content:center; text-align:center;">
+              <div class="mgr-kpi-label">Total Present Days</div>
+              <div class="mgr-kpi-val" id="repTotalPresentDays">0 Days</div>
+            </div>
+            <div class="mgr-kpi-card kpi-teal" style="display:flex; flex-direction:column; align-items:center; justify-content:center; text-align:center;">
+              <div class="mgr-kpi-label">🥇 Most Days Present</div>
+              <div class="mgr-kpi-val" id="repTopAttendance" style="font-size:0.98rem;">—</div>
+            </div>
+            <div class="mgr-kpi-card kpi-violet" style="display:flex; flex-direction:column; align-items:center; justify-content:center; text-align:center;">
+              <div class="mgr-kpi-label">🥇 Top Commission</div>
+              <div class="mgr-kpi-val" id="repTopCommission" style="font-size:0.98rem;">—</div>
+            </div>
+            <div class="mgr-kpi-card kpi-blue" style="display:flex; flex-direction:column; align-items:center; justify-content:center; text-align:center;">
+              <div class="mgr-kpi-label">🥇 Top Billing Amount</div>
+              <div class="mgr-kpi-val" id="repTopBilling" style="font-size:0.98rem;">—</div>
+            </div>
+          </div>
+
+          <div class="mgr-table-wrap">
+            <table class="mgr-table" id="repBreakdownTable" style="min-width:540px;">
+              <thead>
+                <tr>
+                  <th style="text-align:center;">Staff names</th>
+                  <th style="text-align:center;">Present Days</th>
+                  <th style="text-align:center;">Bills</th>
+                  <th style="text-align:center;">Billing Amount</th>
+                  <th style="text-align:center;">Commission Earned</th>
+                </tr>
+              </thead>
+              <tbody id="repStaffBreakdownBody"></tbody>
+            </table>
+          </div>
         </div>
-        <div class="mgr-filter-group" style="color:#92400e; gap:4px; font-size:0.78rem; white-space:nowrap;">
-          <label for="reportFromDateInput">From:</label>
-          <input type="text" id="reportFromDateInput" placeholder="dd-mm-yyyy" maxlength="10" inputmode="numeric" style="width:98px; border-color:#f59e0b; text-align:center; padding:5px 4px; font-size:0.78rem;" />
-        </div>
-        <div class="mgr-filter-group" style="color:#92400e; gap:4px; font-size:0.78rem; white-space:nowrap;">
-          <label for="reportToDateInput">To:</label>
-          <input type="text" id="reportToDateInput" placeholder="dd-mm-yyyy" maxlength="10" inputmode="numeric" style="width:98px; border-color:#f59e0b; text-align:center; padding:5px 4px; font-size:0.78rem;" />
-        </div>
-        <button type="button" class="mini-btn" id="reportDownloadCsvBtn" style="background:#dcfce7; color:#15803d; border-color:#86efac; padding:5px 10px; font-size:0.78rem; white-space:nowrap; flex-shrink:0;">⬇ CSV</button>
       </div>
 
-      <div class="mgr-kpi-grid" style="margin-bottom:14px; text-align:center;">
-        <div class="mgr-kpi-card kpi-amber" style="display:flex; flex-direction:column; align-items:center; justify-content:center; text-align:center;">
-          <div class="mgr-kpi-label">Total Present Days</div>
-          <div class="mgr-kpi-val" id="repTotalPresentDays">0 Days</div>
-        </div>
-        <div class="mgr-kpi-card kpi-teal" style="display:flex; flex-direction:column; align-items:center; justify-content:center; text-align:center;">
-          <div class="mgr-kpi-label">🥇 Most Days Present</div>
-          <div class="mgr-kpi-val" id="repTopAttendance" style="font-size:0.98rem;">—</div>
-        </div>
-        <div class="mgr-kpi-card kpi-violet" style="display:flex; flex-direction:column; align-items:center; justify-content:center; text-align:center;">
-          <div class="mgr-kpi-label">🥇 Top Commission</div>
-          <div class="mgr-kpi-val" id="repTopCommission" style="font-size:0.98rem;">—</div>
-        </div>
-        <div class="mgr-kpi-card kpi-blue" style="display:flex; flex-direction:column; align-items:center; justify-content:center; text-align:center;">
-          <div class="mgr-kpi-label">🥇 Top Billing Amount</div>
-          <div class="mgr-kpi-val" id="repTopBilling" style="font-size:0.98rem;">—</div>
-        </div>
-      </div>
-
-      <div class="mgr-table-wrap" style="margin-bottom:14px;">
-        <table class="mgr-table" id="repBreakdownTable" style="min-width:540px;">
-          <thead>
-            <tr>
-              <th style="text-align:center;">Staff names</th>
-              <th style="text-align:center;">Present Days</th>
-              <th style="text-align:center;">Bills</th>
-              <th style="text-align:center;">Billing Amount</th>
-              <th style="text-align:center;">Commission Earned</th>
-            </tr>
-          </thead>
-          <tbody id="repStaffBreakdownBody"></tbody>
-        </table>
-      </div>
-
-      <div class="backup-box" style="margin-top:0; background:#f8fafc; border-color:#cbd5e1;">
-        <div class="backup-title" style="color:#1e3a8a;">📅 Edit Past Date Attendance (e.g. 15 Days Back)</div>
-        <div class="backup-status" style="margin-bottom:8px;">
-          Pick a staff member and past date (dd-mm-yyyy) to mark Present or Absent for that day.
-        </div>
-        <div style="display:flex; flex-wrap:wrap; gap:8px; align-items:center;">
-          <select id="repPastAttStaffSelect" style="padding:6px 8px; border:1px solid #cbd5e1; border-radius:8px; font-weight:700; font-size:0.82rem; background:#ffffff;"></select>
-          <input type="text" id="repPastAttDateInput" placeholder="dd-mm-yyyy" maxlength="10" inputmode="numeric" style="width:106px; padding:6px 8px; border:1px solid #cbd5e1; border-radius:8px; font-weight:700; font-size:0.82rem; background:#ffffff; text-align:center;" />
-          <span id="repPastAttStatusBadge" style="font-size:0.78rem; font-weight:800; padding:4px 9px; border-radius:999px; background:#e2e8f0; color:#334155;">Status: —</span>
-          <button type="button" class="mini-btn" id="repPastAttMarkPresentBtn" style="background:#dcfce7; color:#15803d; border-color:#86efac; padding:6px 10px;">Mark Present</button>
-          <button type="button" class="mini-btn del" id="repPastAttMarkAbsentBtn" style="padding:6px 10px;">Mark Absent</button>
+      <!-- Collapsible Section 2: Edit Past Date Attendance (e.g. 15 Days Back) -->
+      <div class="staff-dropdown-card" id="repPastAttDropdownCard" style="border-color:#bfdbfe;">
+        <button type="button" class="staff-dropdown-header" id="toggleRepPastAttDropdownBtn" aria-expanded="false" style="background:#eff6ff; color:#1e3a8a;">
+          <span>📅 Edit Past Date Attendance (e.g. 15 Days Back)</span>
+          <span class="staff-dropdown-header-right">
+            <span class="staff-dropdown-pill">Edit</span>
+            <span class="staff-dropdown-arrow">▼</span>
+          </span>
+        </button>
+        <div class="staff-dropdown-body hidden" id="repPastAttDropdownBody">
+          <div class="backup-status" style="margin-bottom:8px;">
+            Pick a staff member and past date (dd-mm-yyyy) to mark Present or Absent for that day.
+          </div>
+          <div style="display:flex; flex-wrap:wrap; gap:8px; align-items:center;">
+            <select id="repPastAttStaffSelect" style="padding:6px 8px; border:1px solid #cbd5e1; border-radius:8px; font-weight:700; font-size:0.82rem; background:#ffffff;"></select>
+            <input type="text" id="repPastAttDateInput" placeholder="dd-mm-yyyy" maxlength="10" inputmode="numeric" style="width:106px; padding:6px 8px; border:1px solid #cbd5e1; border-radius:8px; font-weight:700; font-size:0.82rem; background:#ffffff; text-align:center;" />
+            <span id="repPastAttStatusBadge" style="font-size:0.78rem; font-weight:800; padding:4px 9px; border-radius:999px; background:#e2e8f0; color:#334155;">Status: —</span>
+            <button type="button" class="mini-btn" id="repPastAttMarkPresentBtn" style="background:#dcfce7; color:#15803d; border-color:#86efac; padding:6px 10px;">Mark Present</button>
+            <button type="button" class="mini-btn del" id="repPastAttMarkAbsentBtn" style="padding:6px 10px;">Mark Absent</button>
+          </div>
         </div>
       </div>
     </div>
@@ -4103,8 +4124,7 @@
         document.getElementById("managerDashboardSection").classList.add("hidden");
         document.getElementById("posWorkspace").classList.remove("hidden");
 
-        // Auto-mark attendance Present for today when staff opens & starts billing
-        ensureAutoAttendanceForStaff(staff, false);
+        // Attendance is marked Present automatically when first bill is saved (not on card click)
 
         updateCalcUI();
         renderHeldBanner();
@@ -5210,6 +5230,8 @@
       }
 
       function openPerformanceReportsModal() {
+        setStaffDropdownState("repPerfDropdownCard", "repPerfDropdownBody", "toggleRepPerfDropdownBtn", false);
+        setStaffDropdownState("repPastAttDropdownCard", "repPastAttDropdownBody", "toggleRepPastAttDropdownBtn", false);
         document.getElementById("reportPeriodTypeSelect").value = "monthly";
         const staffSel = document.getElementById("repPastAttStaffSelect");
         if (staffSel) {
@@ -5614,6 +5636,16 @@
           const pType = document.getElementById("reportPeriodTypeSelect").value || "report";
           downloadCsvFile(`SKH-Reward-Report-${pType}-${formatBackupDateTag(new Date())}.csv`, lastReportRowsForCsv);
           showToast("Reward report CSV downloaded ✓");
+        });
+        document.getElementById("toggleRepPerfDropdownBtn").addEventListener("click", () => {
+          const body = document.getElementById("repPerfDropdownBody");
+          const willOpen = body ? body.classList.contains("hidden") : true;
+          setStaffDropdownState("repPerfDropdownCard", "repPerfDropdownBody", "toggleRepPerfDropdownBtn", willOpen);
+        });
+        document.getElementById("toggleRepPastAttDropdownBtn").addEventListener("click", () => {
+          const body = document.getElementById("repPastAttDropdownBody");
+          const willOpen = body ? body.classList.contains("hidden") : true;
+          setStaffDropdownState("repPastAttDropdownCard", "repPastAttDropdownBody", "toggleRepPastAttDropdownBtn", willOpen);
         });
         document.getElementById("repPastAttStaffSelect").addEventListener("change", syncPastAttendanceEditorUI);
         attachDDMMYYYYMask(document.getElementById("repPastAttDateInput"), syncPastAttendanceEditorUI);
