@@ -56,11 +56,11 @@
     .topbar {
       background: var(--surface);
       border-bottom: 1px solid var(--border);
-      padding: 12px 18px;
+      padding: 10px 12px;
       display: flex;
       align-items: center;
       justify-content: space-between;
-      gap: 12px;
+      gap: 8px;
       position: sticky;
       top: 0;
       z-index: 25;
@@ -70,6 +70,8 @@
     .brand-block {
       display: flex;
       flex-direction: column;
+      min-width: 0;
+      flex: 1;
     }
 
     /* Centered vibrant full-color box for business name on the front screen */
@@ -191,34 +193,49 @@
 
     .topbar-actions {
       display: flex;
-      gap: 8px;
+      gap: 6px;
       align-items: center;
+      flex-shrink: 0;
+    }
+
+    .topbar:not(.front-topbar) .brand-date {
+      font-size: 0.68rem;
+      gap: 4px;
+      overflow: hidden;
+    }
+
+    .topbar:not(.front-topbar) .net-pill {
+      font-size: 0.62rem;
+      padding: 1px 6px;
+      white-space: nowrap;
+      flex-shrink: 0;
     }
 
     .staff-back-btn {
       background: var(--staff-btn-bg, #1d4ed8);
       border: 2px solid var(--staff-btn-border, #1e3a8a);
       color: #ffffff;
-      border-radius: 12px;
-      padding: 12px 22px;
-      min-height: 52px;
-      min-width: 134px;
-      font-size: 1.12rem;
+      border-radius: 10px;
+      padding: 8px 11px;
+      min-height: 40px;
+      min-width: auto;
+      font-size: 0.88rem;
       font-weight: 900;
       text-transform: uppercase;
-      letter-spacing: 0.6px;
+      letter-spacing: 0.4px;
       text-align: center;
       cursor: pointer;
       display: inline-flex;
       align-items: center;
       justify-content: center;
-      gap: 8px;
-      box-shadow: 0 5px 14px rgba(15, 23, 42, 0.22);
+      gap: 5px;
+      flex-shrink: 0;
+      box-shadow: 0 4px 10px rgba(15, 23, 42, 0.2);
       transition: transform 0.08s ease, box-shadow 0.15s ease, filter 0.15s ease;
     }
 
     .staff-back-arrow {
-      font-size: 1.5rem;
+      font-size: 1.15rem;
       line-height: 1;
       font-weight: 900;
       display: inline-flex;
@@ -5647,9 +5664,11 @@
         const canvas = document.getElementById("upiQrCanvas");
         const resultBox = document.getElementById("upiQrResultBox");
         const amtBadge = document.getElementById("upiQrAmountBadge");
+        const formEl = document.getElementById("upiQrGenerateForm");
         if (canvas && resultBox && amtBadge) {
           QRCodeGen.renderToCanvas(canvas, upiUri);
           amtBadge.textContent = `₹${fixedAmt}`;
+          if (formEl) formEl.classList.add("hidden");
           resultBox.classList.remove("hidden");
         }
       }
@@ -5658,6 +5677,7 @@
         const modal = document.getElementById("upiQrModal");
         const inp = document.getElementById("upiQrAmountInput");
         const resultBox = document.getElementById("upiQrResultBox");
+        const formEl = document.getElementById("upiQrGenerateForm");
         if (!modal || !inp) return;
 
         const amt = Number(prefillAmount || 0);
@@ -5666,13 +5686,15 @@
           renderDynamicUpiQrForAmount(amt);
         } else {
           inp.value = "";
+          if (formEl) formEl.classList.remove("hidden");
           if (resultBox) resultBox.classList.add("hidden");
         }
         modal.classList.remove("hidden");
-        setTimeout(() => {
-          inp.focus();
-          if (amt > 0) inp.select();
-        }, 40);
+        if (amt <= 0) {
+          setTimeout(() => {
+            inp.focus();
+          }, 40);
+        }
       }
 
       function closeUpiQrModal() {
