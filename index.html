@@ -1295,6 +1295,430 @@
       font-size: 0.85rem;
     }
 
+
+
+    /* Updated Staff POS Workspace Layout (Matches Screenshot) */
+    .quick-add-banner-btn {
+      grid-column: 1 / span 4;
+      background: linear-gradient(180deg, #f59e0b 0%, #d97706 100%);
+      color: #ffffff;
+      border: 1.5px solid #b45309;
+      border-radius: 12px;
+      padding: 15px 12px;
+      min-height: 56px;
+      font-size: 1.06rem;
+      font-weight: 900;
+      letter-spacing: 0.5px;
+      text-transform: uppercase;
+      cursor: pointer;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 7px;
+      box-shadow: 0 4px 12px rgba(217, 119, 6, 0.25);
+      transition: transform 0.06s ease, filter 0.12s ease;
+    }
+
+    .quick-add-banner-btn:hover {
+      filter: brightness(1.05);
+    }
+
+    .quick-add-banner-btn:active {
+      transform: scale(0.98);
+    }
+
+    .bill-tabs-bar {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      flex-wrap: wrap;
+      margin-bottom: 12px;
+    }
+
+    .bill-tab-pill {
+      border-radius: 999px;
+      padding: 8px 16px;
+      font-size: 0.88rem;
+      font-weight: 800;
+      cursor: pointer;
+      border: 1.5px solid #cbd5e1;
+      background: #ffffff;
+      color: #334155;
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      transition: transform 0.08s ease, background 0.15s ease;
+    }
+
+    .bill-tab-pill.active {
+      background: #1e3a8a;
+      color: #ffffff;
+      border-color: #1e3a8a;
+      box-shadow: 0 3px 8px rgba(30, 58, 138, 0.22);
+    }
+
+    .bill-tab-pill.hold-new-btn {
+      background: #fef3c7;
+      color: #92400e;
+      border-color: #f59e0b;
+    }
+
+    .bill-tab-pill.hold-new-btn:hover {
+      background: #fde68a;
+    }
+
+    .bill-tab-pill.held-slot {
+      background: #fffbeb;
+      color: #92400e;
+      border-color: #f59e0b;
+    }
+
+    .bill-tab-pill.held-slot.active {
+      background: #d97706;
+      color: #ffffff;
+      border-color: #b45309;
+    }
+
+    .pos-sub-panel {
+      background: var(--surface-alt);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 11px 12px;
+      margin-bottom: 10px;
+    }
+
+    .pay-mode-row {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      flex-wrap: wrap;
+    }
+
+    .pay-mode-label {
+      font-size: 0.82rem;
+      font-weight: 900;
+      color: #334155;
+      letter-spacing: 0.3px;
+      text-transform: uppercase;
+    }
+
+    .pay-mode-switch {
+      display: inline-flex;
+      background: #e2e8f0;
+      border-radius: 10px;
+      padding: 3px;
+      gap: 4px;
+    }
+
+    .pay-mode-opt {
+      border: none;
+      border-radius: 8px;
+      padding: 7px 14px;
+      font-size: 0.84rem;
+      font-weight: 900;
+      cursor: pointer;
+      background: transparent;
+      color: #334155;
+      display: inline-flex;
+      align-items: center;
+      gap: 5px;
+      transition: background 0.15s ease, color 0.15s ease;
+    }
+
+    .pay-mode-opt.active-cash {
+      background: #16a34a;
+      color: #ffffff;
+      box-shadow: 0 2px 6px rgba(22, 163, 74, 0.25);
+    }
+
+    .pay-mode-opt.active-online {
+      background: #1d4ed8;
+      color: #ffffff;
+      box-shadow: 0 2px 6px rgba(29, 78, 216, 0.25);
+    }
+
+    .upi-qr-scan-btn {
+      margin-top: 9px;
+      background: #0369a1;
+      color: #ffffff;
+      border: none;
+      border-radius: 9px;
+      padding: 9px 15px;
+      font-size: 0.84rem;
+      font-weight: 900;
+      letter-spacing: 0.3px;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      box-shadow: 0 3px 8px rgba(3, 105, 161, 0.22);
+    }
+
+    .upi-qr-scan-btn:hover {
+      background: #075985;
+    }
+
+    .inline-discount-row {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+    }
+
+    .inline-disc-toggle {
+      display: inline-flex;
+      background: #e2e8f0;
+      border-radius: 9px;
+      padding: 3px;
+      gap: 2px;
+    }
+
+    .inline-disc-pill {
+      border: none;
+      border-radius: 7px;
+      padding: 6px 12px;
+      font-size: 0.86rem;
+      font-weight: 900;
+      cursor: pointer;
+      background: transparent;
+      color: #334155;
+    }
+
+    .inline-disc-pill.active {
+      background: #1e3a8a;
+      color: #ffffff;
+    }
+
+    .inline-disc-input {
+      width: 96px;
+      padding: 7px 10px;
+      border: 1.5px solid #cbd5e1;
+      border-radius: 9px;
+      font-size: 0.96rem;
+      font-weight: 800;
+      text-align: right;
+      background: #ffffff;
+      color: var(--text);
+    }
+
+    .inline-disc-input:focus {
+      outline: none;
+      border-color: #1e3a8a;
+    }
+
+    .qty-badge-pill {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      background: #dbeafe;
+      color: #1e3a8a;
+      font-weight: 900;
+      font-size: 0.84rem;
+      padding: 2px 10px;
+      border-radius: 999px;
+      margin-left: 6px;
+    }
+
+    .bill-actions-4 {
+      margin-top: 14px;
+      display: grid;
+      grid-template-columns: 0.85fr 0.95fr 1.15fr 1.05fr;
+      gap: 7px;
+    }
+
+    .act-btn-4 {
+      border: none;
+      border-radius: 12px;
+      padding: 13px 6px;
+      font-size: 0.86rem;
+      font-weight: 900;
+      letter-spacing: 0.3px;
+      text-transform: uppercase;
+      color: #ffffff;
+      cursor: pointer;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      text-align: center;
+      line-height: 1.15;
+      min-height: 52px;
+      box-shadow: 0 3px 10px rgba(15, 23, 42, 0.14);
+      transition: transform 0.06s ease, filter 0.12s ease;
+    }
+
+    .act-btn-4:hover {
+      filter: brightness(1.07);
+    }
+
+    .act-btn-4:active {
+      transform: scale(0.97);
+    }
+
+    .act-hold {
+      background: #d97706;
+    }
+
+    .act-clear {
+      background: #dc2626;
+    }
+
+    .act-save-print {
+      background: #1e3a8a;
+    }
+
+    .act-save {
+      background: #16a34a;
+    }
+
+    /* Manager PIN Keypad Modal (Matches Manager pin.jpeg) */
+    #managerLockModal .mgr-pin-modal-box {
+      padding: 0;
+      overflow: hidden;
+      max-width: 360px;
+      border-radius: 18px;
+      background: #ffffff;
+    }
+
+    .mgr-pin-topbar {
+      background: #1e293b;
+      color: #ffffff;
+      padding: 13px 16px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+    }
+
+    .mgr-pin-topbar-title {
+      font-size: 0.98rem;
+      font-weight: 900;
+      letter-spacing: 0.5px;
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      text-transform: uppercase;
+    }
+
+    .mgr-pin-close-red {
+      background: #ef4444;
+      color: #ffffff;
+      border: none;
+      border-radius: 9px;
+      width: 34px;
+      height: 34px;
+      font-size: 1rem;
+      font-weight: 900;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+    }
+
+    .mgr-pin-close-red:hover {
+      background: #dc2626;
+    }
+
+    .mgr-pin-body {
+      padding: 16px 16px 18px;
+      text-align: center;
+    }
+
+    .mgr-pin-subtitle {
+      font-size: 0.84rem;
+      font-weight: 700;
+      color: #334155;
+      margin-bottom: 12px;
+    }
+
+    .mgr-pin-display-box {
+      background: #f1f5f9;
+      border: 1.5px solid #cbd5e1;
+      border-radius: 12px;
+      padding: 14px 12px;
+      margin-bottom: 14px;
+      min-height: 54px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 1.45rem;
+      font-weight: 900;
+      letter-spacing: 8px;
+      color: #1d4ed8;
+      user-select: none;
+    }
+
+    .mgr-pin-display-box.error {
+      border-color: #ef4444;
+      background: #fef2f2;
+      color: #dc2626;
+    }
+
+    .mgr-pin-pad {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 10px;
+      margin-bottom: 14px;
+    }
+
+    .mgr-pin-key {
+      background: #f1f5f9;
+      border: 1px solid #e2e8f0;
+      border-radius: 11px;
+      padding: 14px 8px;
+      min-height: 52px;
+      font-size: 1.25rem;
+      font-weight: 800;
+      color: #0f172a;
+      cursor: pointer;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      user-select: none;
+      transition: transform 0.06s ease, background 0.12s ease;
+    }
+
+    .mgr-pin-key:hover {
+      background: #e2e8f0;
+    }
+
+    .mgr-pin-key:active {
+      transform: scale(0.96);
+    }
+
+    .mgr-pin-key.key-c {
+      background: #fee2e2;
+      border-color: #fecaca;
+      color: #dc2626;
+    }
+
+    .mgr-pin-key.key-back {
+      background: #fef3c7;
+      border-color: #fde68a;
+      color: #b45309;
+    }
+
+    .mgr-pin-unlock-btn {
+      width: 100%;
+      background: #1d4ed8;
+      color: #ffffff;
+      border: none;
+      border-radius: 12px;
+      padding: 14px;
+      font-size: 0.96rem;
+      font-weight: 900;
+      letter-spacing: 0.5px;
+      text-transform: uppercase;
+      cursor: pointer;
+      box-shadow: 0 4px 12px rgba(29, 78, 216, 0.25);
+    }
+
+    .mgr-pin-unlock-btn:hover {
+      background: #1e40af;
+    }
+
+    .mgr-pin-unlock-btn:active {
+      transform: scale(0.98);
+    }
+
     .pin-error-text {
       color: var(--danger);
       font-size: 0.82rem;
@@ -1536,140 +1960,112 @@
             <button type="button" class="key-btn" data-key="00">00</button>
             <button type="button" class="key-btn" data-key=".">.</button>
 
-            <button type="button" class="key-btn key-add" data-action="add">+ ADD TO BILL</button>
+            <button type="button" class="quick-add-banner-btn" data-action="add">⚡ QUICK ADD (QTY 1)</button>
           </div>
         </div>
 
-        <!-- Current Bill, Hold/Continue & Discount Panel -->
-        <div class="card">
-          <div class="card-title">
-            <span>Current Bill</span>
-            <div style="display:inline-flex; align-items:center; gap:8px;">
-              <button type="button" id="openUpiQrStaffBtn" title="Generate Dynamic UPI QR for Bill" style="background:#eff6ff; color:#1e3a8a; border:1.5px solid #93c5fd; border-radius:8px; padding:4px 9px; cursor:pointer; display:inline-flex; align-items:center; gap:4px; font-weight:900; font-size:0.78rem;">
-                <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-                  <rect x="3" y="3" width="7" height="7" rx="1"></rect>
-                  <rect x="14" y="3" width="7" height="7" rx="1"></rect>
-                  <rect x="3" y="14" width="7" height="7" rx="1"></rect>
-                  <path d="M14 14h3v3h-3z"></path>
-                  <path d="M20 14v7h-7"></path>
-                </svg>
-                <span>QR</span>
-              </button>
-              <span id="currentEstBadge" style="color:var(--primary); font-weight:800;">Est No: SG-001</span>
-            </div>
+        <!-- Bill Tabs + Current Bill Panel -->
+        <div>
+          <!-- Top Bill Slot Pills (`Bill #1`, held slots, `+ Hold New`) -->
+          <div class="bill-tabs-bar" id="billTabsBar">
+            <button type="button" class="bill-tab-pill active" id="activeBillTabPill">Bill #1</button>
+            <button type="button" class="bill-tab-pill hold-new-btn" id="holdNewTabBtn">+ Hold New</button>
           </div>
 
-          <!-- Per-Staff Held Bill Banner -->
-          <div id="heldBillBanner" class="held-banner hidden">
-            <div class="held-banner-top">
-              <span class="held-banner-title">⏸ Bill on Hold</span>
-              <span class="held-banner-sub" id="heldBillSummaryText">0 items • ₹0.00</span>
-            </div>
-            <div class="held-banner-actions">
-              <button type="button" class="btn-resume" id="resumeHeldBillBtn">▶ Continue Held Bill</button>
-              <button type="button" class="btn-discard-hold" id="discardHeldBillBtn">Discard</button>
-            </div>
-          </div>
-
-          <!-- Hold Replace Confirmation Bar -->
-          <div id="holdReplaceBar" class="held-banner hidden" style="background:var(--danger-soft); border-color:#fecaca;">
-            <div class="held-banner-top">
-              <span class="held-banner-title" style="color:var(--danger);">A bill is already on hold!</span>
-            </div>
-            <div class="held-banner-actions">
-              <button type="button" class="btn-resume" id="confirmSwapHoldBtn" style="background:var(--warning);">Swap with Held Bill</button>
-              <button type="button" class="btn-discard-hold" id="confirmReplaceHoldBtn">Replace Held Bill</button>
-              <button type="button" class="mini-btn" id="cancelHoldReplaceBtn">Cancel</button>
-            </div>
-          </div>
-
-          <div class="items-list" id="billItemsList">
-            <div class="empty-bill">No items added yet. Use calculator and press + ADD TO BILL.</div>
-          </div>
-
-          <div class="totals-box">
-            <div class="total-line">
-              <span>Subtotal</span>
-              <span id="subtotalDisplay">₹0.00</span>
-            </div>
-            <div class="total-line">
-              <span>
-                Discount <span id="discountTag" style="color:var(--warning);"></span>
-              </span>
-              <div style="display:flex; align-items:center; gap:8px;">
-                <span id="discountAmountDisplay" style="color:var(--warning);">-₹0.00</span>
-                <button type="button" class="discount-btn" id="openDiscountBtn">Discount</button>
-              </div>
-            </div>
-            <div class="total-line final-total-line">
-              <span>Final Bill Amount</span>
-              <span id="finalBillDisplay">₹0.00</span>
-            </div>
-          </div>
-
-          <div class="bill-actions">
-            <button type="button" class="btn-secondary" id="clearBillBtn">Clear Bill</button>
-            <button type="button" class="btn-hold" id="holdBillBtn">⏸ Hold Bill</button>
-            <button type="button" class="btn-primary" id="saveOnlyBtn" style="grid-column:auto; background:var(--primary);">Save Bill</button>
-            <button type="button" class="btn-primary" id="savePrintBtn" style="grid-column:auto;">Save &amp; Print</button>
-          </div>
-        </div>
-      </div>
-
-      <!-- Dropdown 1: Staff Details & Commission Summary (Collapsed by default) -->
-      <div class="staff-dropdown-card" id="staffDetailsDropdownCard">
-        <button type="button" class="staff-dropdown-header" id="toggleStaffDetailsDropdownBtn" aria-expanded="false">
-          <span>📋 Staff Details &amp; Commission Summary</span>
-          <span class="staff-dropdown-header-right">
-            <span class="staff-dropdown-pill" id="summaryStaffCodeBadge">Code: —</span>
-            <span class="staff-dropdown-arrow">▼</span>
-          </span>
-        </button>
-        <div class="staff-dropdown-body hidden" id="staffDetailsDropdownBody">
-          <div class="summary-grid">
-            <div class="stat-box">
-              <div class="stat-label">Staff &amp; Date</div>
-              <div class="stat-value" id="summaryStaffName">—</div>
-              <div class="stat-sub" id="summaryDate">—</div>
-              <div class="stat-sub" id="summaryNextEst">Next Est No: —</div>
-            </div>
-
-            <div class="stat-box">
-              <div class="stat-label">Today's Bills</div>
-              <div class="stat-value" id="summaryTodaySales">₹0.00</div>
-              <div class="stat-sub" id="summaryTodayCount">0 Bills Today</div>
-            </div>
-
-            <div class="stat-box">
-              <div class="stat-label">Commission (Today &amp; Month)</div>
-              <div class="stat-value" id="summaryTodayCom" style="color:var(--success);">₹0.00</div>
-              <div class="stat-sub" id="summaryMonthCom">Month Com: ₹0.00</div>
-              <div class="stat-sub" style="margin-top:6px; font-weight:700; color:var(--text);">
-                Rate: <span id="inlineComRateDisplay">0%</span>
+          <div class="card">
+            <div class="card-title">
+              <span id="billCardHeadingTitle" style="font-weight:900; letter-spacing:0.3px;">BILL #1</span>
+              <div style="display:inline-flex; align-items:center; gap:8px;">
+                <span id="currentEstBadge" style="font-size:0.78rem; color:var(--muted); font-weight:800;">Est: SG-001</span>
+                <span id="billItemsCountBadge" style="color:var(--primary); font-weight:900; font-size:0.9rem;">0 Items</span>
               </div>
             </div>
 
-            <div class="stat-box">
-              <div class="stat-label">Attendance</div>
-              <div class="stat-value" id="summaryDaysPresent">0 Days Present</div>
-              <button type="button" class="attendance-btn" id="toggleAttendanceBtn">Mark Present Today</button>
+            <!-- Per-Staff Multiple Held Bills List -->
+            <div id="heldBillBanner" class="held-banner hidden">
+              <div class="held-banner-top">
+                <span class="held-banner-title" id="heldBillsHeaderTitle">⏸ Bills on Hold (0)</span>
+              </div>
+              <div id="heldBillsListContainer" style="display:flex; flex-direction:column; gap:6px;"></div>
             </div>
-          </div>
-        </div>
-      </div>
 
-      <!-- Dropdown 2: Today's Saved Estimations (Collapsed by default) -->
-      <div class="staff-dropdown-card" id="savedEstimationsDropdownCard">
-        <button type="button" class="staff-dropdown-header" id="toggleSavedEstimationsDropdownBtn" aria-expanded="false">
-          <span>🧾 Today's Saved Estimations</span>
-          <span class="staff-dropdown-header-right">
-            <span class="staff-dropdown-pill" id="recentBillsCountLabel">0 bills</span>
-            <span class="staff-dropdown-arrow">▼</span>
-          </span>
-        </button>
-        <div class="staff-dropdown-body hidden" id="savedEstimationsDropdownBody">
-          <div class="recent-bills-list" id="recentBillsList">
-            <div class="empty-bill" style="padding:14px;">No saved estimations yet today for this staff member.</div>
+            <div class="items-list" id="billItemsList">
+              <div class="empty-bill">No items added yet. Enter Qty, tap ×, enter Price, tap × to add.</div>
+            </div>
+
+            <!-- Pay Mode Box (CASH + UPI QR + PARTIAL PAY) -->
+            <div class="pos-sub-panel">
+              <div class="pay-mode-row" style="gap:7px;">
+                <span class="pay-mode-label">PAY MODE:</span>
+                <button type="button" class="pay-mode-opt active-cash" id="payModeCashBtn" style="border-radius:9px; padding:8px 13px;">💵 CASH</button>
+                <button type="button" class="upi-qr-scan-btn" id="openUpiQrStaffBtn" style="margin-top:0;">📷 UPI QR</button>
+                <button type="button" class="upi-qr-scan-btn" id="togglePartialPayBtn" style="margin-top:0; background:#7c3aed;">⚡ PARTIAL PAY</button>
+              </div>
+
+              <!-- Split / Partial Pay (Cash + Online) Panel -->
+              <div id="partialPayBox" class="hidden" style="margin-top:10px; padding:10px; background:#f5f3ff; border:1.5px solid #c4b5fd; border-radius:10px;">
+                <div style="font-size:0.78rem; font-weight:900; color:#5b21b6; margin-bottom:7px; display:flex; align-items:center; justify-content:space-between;">
+                  <span>SPLIT PAYMENT (ONLINE + CASH)</span>
+                  <button type="button" id="closePartialPayBtn" style="background:none; border:none; color:#6d28d9; font-weight:900; font-size:0.9rem; cursor:pointer;">✕</button>
+                </div>
+                <div style="display:grid; grid-template-columns:1fr 1fr; gap:8px;">
+                  <div>
+                    <label for="partialOnlineInput" style="display:block; font-size:0.74rem; font-weight:800; color:#1d4ed8; margin-bottom:3px;">📱 Online (UPI) ₹</label>
+                    <input type="number" id="partialOnlineInput" class="inline-disc-input" style="width:100%; text-align:left; border-color:#93c5fd;" min="0" step="0.01" placeholder="0" />
+                  </div>
+                  <div>
+                    <label for="partialCashInput" style="display:block; font-size:0.74rem; font-weight:800; color:#15803d; margin-bottom:3px;">💵 Cash ₹</label>
+                    <input type="number" id="partialCashInput" class="inline-disc-input" style="width:100%; text-align:left; border-color:#86efac;" min="0" step="0.01" placeholder="0" />
+                  </div>
+                </div>
+                <div style="display:flex; align-items:center; justify-content:space-between; gap:8px; margin-top:8px; flex-wrap:wrap;">
+                  <span id="partialPayBalanceText" style="font-size:0.76rem; font-weight:800; color:#4c1d95;">Enter online or cash amount</span>
+                  <button type="button" id="partialOnlineQrBtn" style="background:#0369a1; color:#ffffff; border:none; border-radius:7px; padding:5px 10px; font-size:0.76rem; font-weight:900; cursor:pointer;">📷 QR for Online ₹</button>
+                </div>
+              </div>
+            </div>
+
+            <!-- Inline Discount Box (`DISCOUNT` [₹ | %] [ 0 ]) -->
+            <div class="pos-sub-panel">
+              <div class="inline-discount-row">
+                <span class="pay-mode-label">DISCOUNT</span>
+                <div style="display:inline-flex; align-items:center; gap:8px;">
+                  <div class="inline-disc-toggle">
+                    <button type="button" class="inline-disc-pill active" id="inlineDiscFlatBtn">₹</button>
+                    <button type="button" class="inline-disc-pill" id="inlineDiscPercentBtn">%</button>
+                  </div>
+                  <input type="number" id="inlineDiscountInput" class="inline-disc-input" min="0" step="0.01" placeholder="0" />
+                </div>
+              </div>
+            </div>
+
+            <!-- Summary Totals -->
+            <div style="padding:4px 2px 0; display:flex; flex-direction:column; gap:7px;">
+              <div class="total-line" style="font-size:0.96rem;">
+                <span>Total Qty <span class="qty-badge-pill" id="totalQtyDisplay">0</span></span>
+                <span></span>
+              </div>
+              <div class="total-line" style="font-weight:700; color:#334155;">
+                <span>Sub Total:</span>
+                <span id="subtotalDisplay">₹0.00</span>
+              </div>
+              <div class="total-line" style="font-weight:800; color:var(--danger);">
+                <span>Discount: <span id="discountTag" style="font-size:0.82rem;"></span></span>
+                <span id="discountAmountDisplay">- ₹0.00</span>
+              </div>
+              <div class="total-line final-total-line" style="font-size:1.25rem; font-weight:900; color:#0f172a; border-top:1px solid var(--border); padding-top:10px; margin-top:2px;">
+                <span>GRAND TOTAL:</span>
+                <span id="finalBillDisplay">₹0.00</span>
+              </div>
+            </div>
+
+            <!-- 4-Button Bottom Action Row (`HOLD`, `CLEAR`, `SAVE & PRINT`, `SAVE`) -->
+            <div class="bill-actions-4">
+              <button type="button" class="act-btn-4 act-hold" id="holdBillBtn">HOLD</button>
+              <button type="button" class="act-btn-4 act-clear" id="clearBillBtn">CLEAR</button>
+              <button type="button" class="act-btn-4 act-save-print" id="savePrintBtn">SAVE &amp;<br />PRINT</button>
+              <button type="button" class="act-btn-4 act-save" id="saveOnlyBtn">SAVE</button>
+            </div>
           </div>
         </div>
       </div>
@@ -2212,23 +2608,31 @@
 
   <!-- Manager Password Lock Modal -->
   <div class="modal-backdrop hidden" id="managerLockModal">
-    <div class="modal-box" style="max-width:370px;">
-      <div class="modal-header">
-        <div class="modal-title">🔒 Manager Access</div>
-        <button type="button" class="close-btn" id="closeManagerLockBtn">✕</button>
+    <div class="modal-box mgr-pin-modal-box">
+      <div class="mgr-pin-topbar">
+        <div class="mgr-pin-topbar-title">🔒 MANAGER PIN</div>
+        <button type="button" class="mgr-pin-close-red" id="closeManagerLockBtn" aria-label="Close">✕</button>
       </div>
-      <form id="managerUnlockForm">
-        <div class="form-group">
-          <label for="managerPasswordInput">Enter Manager Password / PIN</label>
-          <input type="password" id="managerPasswordInput" class="form-control" placeholder="Enter PIN (Default: 1234)" autocomplete="current-password" />
-          <div style="font-size:0.76rem; color:var(--muted); font-weight:700; margin-top:4px;">Default PIN: 1234 (Changeable inside Manager Dashboard)</div>
-          <div id="managerLockError" class="pin-error-text hidden">Incorrect password. Please try again.</div>
+      <div class="mgr-pin-body">
+        <div class="mgr-pin-subtitle">Enter Manager PIN (Default: 1234)</div>
+        <div class="mgr-pin-display-box" id="mgrPinDisplayBox">- - - -</div>
+        <div id="managerLockError" class="pin-error-text hidden" style="margin-top:-6px; margin-bottom:10px;">Incorrect PIN. Please try again.</div>
+        <div class="mgr-pin-pad" id="mgrPinKeypad">
+          <button type="button" class="mgr-pin-key" data-mgr-pin-digit="1">1</button>
+          <button type="button" class="mgr-pin-key" data-mgr-pin-digit="2">2</button>
+          <button type="button" class="mgr-pin-key" data-mgr-pin-digit="3">3</button>
+          <button type="button" class="mgr-pin-key" data-mgr-pin-digit="4">4</button>
+          <button type="button" class="mgr-pin-key" data-mgr-pin-digit="5">5</button>
+          <button type="button" class="mgr-pin-key" data-mgr-pin-digit="6">6</button>
+          <button type="button" class="mgr-pin-key" data-mgr-pin-digit="7">7</button>
+          <button type="button" class="mgr-pin-key" data-mgr-pin-digit="8">8</button>
+          <button type="button" class="mgr-pin-key" data-mgr-pin-digit="9">9</button>
+          <button type="button" class="mgr-pin-key key-c" data-mgr-pin-action="clear">C</button>
+          <button type="button" class="mgr-pin-key" data-mgr-pin-digit="0">0</button>
+          <button type="button" class="mgr-pin-key key-back" data-mgr-pin-action="backspace" aria-label="Backspace">⌫</button>
         </div>
-        <div style="display:flex; gap:8px; margin-top:14px;">
-          <button type="button" class="btn-secondary" id="cancelManagerLockBtn" style="flex:1;">Cancel</button>
-          <button type="submit" class="btn-primary" style="flex:1.4; grid-column:auto;">Unlock Dashboard</button>
-        </div>
-      </form>
+        <button type="button" class="mgr-pin-unlock-btn" id="mgrPinUnlockSubmitBtn">UNLOCK MANAGER</button>
+      </div>
     </div>
   </div>
 
@@ -3493,6 +3897,9 @@
       let currentItems = [];
       let discountType = "flat";
       let discountValue = 0;
+      let paymentMode = "cash";
+      let partialOnlineAmount = 0;
+      let partialCashAmount = 0;
       let modalDiscType = "flat";
 
       function getStaffById(id) {
@@ -3523,15 +3930,30 @@
         state.monthlyCom[mKey][staffId] = Math.max(0, current + delta);
       }
 
-      function getHeldBillForStaff(staffId) {
+      function isValidHeldEntry(hb) {
+        return Boolean(
+          hb &&
+          typeof hb === "object" &&
+          ((Array.isArray(hb.items) && hb.items.length > 0) || (hb.calcExpr && hb.calcExpr.trim() !== ""))
+        );
+      }
+
+      function getHeldBillsListForStaff(staffId) {
         if (!state.heldBills || typeof state.heldBills !== "object") {
           state.heldBills = {};
         }
-        const hb = state.heldBills[staffId];
-        if (hb && ((Array.isArray(hb.items) && hb.items.length > 0) || (hb.calcExpr && hb.calcExpr.trim() !== ""))) {
-          return hb;
+        const raw = state.heldBills[staffId];
+        if (Array.isArray(raw)) {
+          const validList = raw.filter(isValidHeldEntry);
+          state.heldBills[staffId] = validList;
+          return validList;
         }
-        return null;
+        // Backward-compatibility: migrate legacy single-object hold into a 1-item array
+        if (isValidHeldEntry(raw)) {
+          state.heldBills[staffId] = [raw];
+          return state.heldBills[staffId];
+        }
+        return [];
       }
 
       function formatEstNumber(staff) {
@@ -3576,14 +3998,20 @@
         const exprEl = document.getElementById("calcExprDisplay");
         const prevEl = document.getElementById("calcPreviewDisplay");
         const mulBtn = document.getElementById("multiplyKeyBtn");
+        const quickAddBtn = document.querySelector("#calcKeypad [data-action='add']");
 
         const shownExpr = calcExpr === "" ? "0" : calcExpr;
         exprEl.textContent = shownExpr;
 
-        const usedMul = hasMultiplyInExpr(calcExpr);
-        mulBtn.disabled = usedMul;
-
         const parsed = parseCalcExpression(calcExpr);
+        const usedMul = hasMultiplyInExpr(calcExpr);
+        // Disable `x` only when `x` was just pressed without a price after it yet; allow second `x` to add item!
+        mulBtn.disabled = usedMul && !parsed.valid;
+
+        if (quickAddBtn) {
+          quickAddBtn.textContent = usedMul ? `⚡ ADD (${formatQtyValue(parsed.qty)} × ₹${parsed.price.toFixed(0)})` : "⚡ QUICK ADD (QTY 1)";
+        }
+
         const unitLabel = parsed.qty === 1 ? "unit" : "units";
         prevEl.textContent = `${formatQtyValue(parsed.qty)} ${unitLabel} × ${formatMoney(parsed.price)} = ${formatMoney(parsed.total)}`;
       }
@@ -3753,7 +4181,20 @@
         }
 
         if (action === "multiply") {
-          if (hasMultiplyInExpr(calcExpr)) return;
+          if (hasMultiplyInExpr(calcExpr)) {
+            const parsedSecondX = parseCalcExpression(calcExpr);
+            if (parsedSecondX.valid) {
+              currentItems.push({
+                qty: parsedSecondX.qty,
+                price: parsedSecondX.price,
+                total: parsedSecondX.total
+              });
+              calcExpr = "";
+              updateCalcUI();
+              renderCurrentBill();
+            }
+            return;
+          }
           if (calcExpr === "" || calcExpr === ".") {
             calcExpr = "1x";
           } else if (calcExpr.endsWith(".")) {
@@ -3815,80 +4256,102 @@
         return Math.min(subtotal, Math.max(0, disc));
       }
 
+      let pendingDiscardHoldIdx = null;
+
       function resetDiscardButtonState() {
         discardConfirmPending = false;
+        pendingDiscardHoldIdx = null;
         if (discardConfirmTimer) {
           clearTimeout(discardConfirmTimer);
           discardConfirmTimer = null;
         }
-        const discardBtn = document.getElementById("discardHeldBillBtn");
-        if (discardBtn) {
-          discardBtn.textContent = "Discard";
-          discardBtn.classList.remove("confirming");
-        }
       }
 
-      function hideHoldReplaceBar() {
-        const bar = document.getElementById("holdReplaceBar");
-        if (bar) bar.classList.add("hidden");
+      function hideHoldReplaceBar() {}
+
+      function renderBillTabsBar() {
+        const bar = document.getElementById("billTabsBar");
+        if (!bar || !activeStaffId) return;
+        const staff = getStaffById(activeStaffId);
+        const todayStat = staff ? getTodayStaffStat(staff.id) : { billsCount: 0 };
+        const activeBillNum = Number(todayStat.billsCount || 0) + 1;
+        const list = getHeldBillsListForStaff(activeStaffId);
+
+        let pillsHtml = `<button type="button" class="bill-tab-pill active" id="activeBillTabPill">Bill #${activeBillNum}</button>`;
+        list.forEach((hb, idx) => {
+          const totals = calculateTotalsForItems(
+            hb.items || [],
+            hb.discountType || "flat",
+            Number(hb.discountValue || 0)
+          );
+          pillsHtml += `<button type="button" class="bill-tab-pill held-slot" data-tab-resume-idx="${idx}" title="Tap to continue Hold #${idx + 1}">⏸ Hold #${idx + 1} (${formatMoney(totals.finalAmount)})</button>`;
+        });
+        pillsHtml += `<button type="button" class="bill-tab-pill hold-new-btn" id="holdNewTabBtn">+ Hold New</button>`;
+
+        bar.innerHTML = pillsHtml;
+        const holdNewBtn = document.getElementById("holdNewTabBtn");
+        if (holdNewBtn) holdNewBtn.addEventListener("click", holdCurrentBill);
+        bar.querySelectorAll("[data-tab-resume-idx]").forEach((btn) => {
+          btn.addEventListener("click", () => {
+            continueHeldBillAt(Number(btn.getAttribute("data-tab-resume-idx")));
+          });
+        });
       }
 
       function renderHeldBanner() {
         const banner = document.getElementById("heldBillBanner");
-        const summaryEl = document.getElementById("heldBillSummaryText");
+        const titleEl = document.getElementById("heldBillsHeaderTitle");
+        const listContainer = document.getElementById("heldBillsListContainer");
         if (!banner || !activeStaffId) return;
 
-        resetDiscardButtonState();
-        hideHoldReplaceBar();
-
-        const held = getHeldBillForStaff(activeStaffId);
-        if (!held) {
+        renderBillTabsBar();
+        const list = getHeldBillsListForStaff(activeStaffId);
+        if (list.length === 0) {
           banner.classList.add("hidden");
           return;
         }
 
-        const totals = calculateTotalsForItems(
-          held.items || [],
-          held.discountType || "flat",
-          Number(held.discountValue || 0)
-        );
-        const count = (held.items || []).length;
-        summaryEl.textContent = `${count} ${count === 1 ? "item" : "items"} • ${formatMoney(totals.finalAmount)}`;
-        banner.classList.remove("hidden");
-      }
-
-      function executeHoldSave(mode) {
-        const staff = getStaffById(activeStaffId);
-        if (!staff) return;
-
-        const existingHold = getHeldBillForStaff(staff.id);
-        const newHold = {
-          items: currentItems.map((it) => ({ ...it })),
-          discountType,
-          discountValue,
-          calcExpr
-        };
-
-        hideHoldReplaceBar();
-
-        if (mode === "swap" && existingHold) {
-          state.heldBills[staff.id] = newHold;
-          currentItems = Array.isArray(existingHold.items) ? existingHold.items.map((it) => ({ ...it })) : [];
-          discountType = existingHold.discountType || "flat";
-          discountValue = Number(existingHold.discountValue || 0);
-          calcExpr = existingHold.calcExpr || "";
-          saveState();
-          updateCalcUI();
-          renderCurrentBill();
-          renderHeldBanner();
-          showToast(`Swapped active bill with held bill for ${staff.name}`);
-        } else {
-          state.heldBills[staff.id] = newHold;
-          saveState();
-          resetCurrentBillOnly();
-          renderHeldBanner();
-          showToast(`Bill on hold for ${staff.name} — enter next bill`);
+        if (titleEl) {
+          titleEl.textContent = `⏸ Bills on Hold (${list.length})`;
         }
+
+        if (listContainer) {
+          listContainer.innerHTML = list
+            .map((hb, idx) => {
+              const totals = calculateTotalsForItems(
+                hb.items || [],
+                hb.discountType || "flat",
+                Number(hb.discountValue || 0)
+              );
+              const count = (hb.items || []).length;
+              const isConfirming = pendingDiscardHoldIdx === idx;
+              return `
+                <div style="display:flex; align-items:center; justify-content:space-between; gap:8px; flex-wrap:wrap; background:#ffffff; border:1px solid #fde68a; border-radius:9px; padding:7px 10px;">
+                  <div class="held-banner-sub">
+                    <strong>Hold #${idx + 1}</strong> • ${count} ${count === 1 ? "item" : "items"} • <strong>${formatMoney(totals.finalAmount)}</strong>
+                  </div>
+                  <div class="held-banner-actions">
+                    <button type="button" class="btn-resume" data-resume-hold-idx="${idx}" style="padding:5px 10px; font-size:0.78rem;">▶ Continue</button>
+                    <button type="button" class="btn-discard-hold ${isConfirming ? "confirming" : ""}" data-discard-hold-idx="${idx}" style="padding:5px 9px; font-size:0.78rem;">${isConfirming ? "Sure?" : "✕"}</button>
+                  </div>
+                </div>`;
+            })
+            .join("");
+
+          listContainer.querySelectorAll("[data-resume-hold-idx]").forEach((btn) => {
+            btn.addEventListener("click", () => {
+              continueHeldBillAt(Number(btn.getAttribute("data-resume-hold-idx")));
+            });
+          });
+
+          listContainer.querySelectorAll("[data-discard-hold-idx]").forEach((btn) => {
+            btn.addEventListener("click", () => {
+              discardHeldBillAt(Number(btn.getAttribute("data-discard-hold-idx")));
+            });
+          });
+        }
+
+        banner.classList.remove("hidden");
       }
 
       function holdCurrentBill() {
@@ -3902,73 +4365,174 @@
           return;
         }
 
-        const existingHold = getHeldBillForStaff(staff.id);
-        if (existingHold) {
-          const bar = document.getElementById("holdReplaceBar");
-          if (bar) bar.classList.remove("hidden");
-          return;
-        }
-
-        executeHoldSave("replace");
+        const list = getHeldBillsListForStaff(staff.id);
+        list.push({
+          items: currentItems.map((it) => ({ ...it })),
+          discountType,
+          discountValue,
+          paymentMode,
+          partialOnlineAmount,
+          partialCashAmount,
+          calcExpr,
+          heldAt: Date.now()
+        });
+        state.heldBills[staff.id] = list;
+        resetDiscardButtonState();
+        saveState();
+        resetCurrentBillOnly();
+        renderHeldBanner();
+        showToast(`Saved as Hold #${list.length} (${list.length} bill${list.length > 1 ? "s" : ""} on hold)`);
       }
 
-      function continueHeldBill() {
+      function continueHeldBillAt(idx) {
         const staff = getStaffById(activeStaffId);
         if (!staff) return;
-        const held = getHeldBillForStaff(staff.id);
-        if (!held) return;
+        const list = getHeldBillsListForStaff(staff.id);
+        if (idx < 0 || idx >= list.length) return;
 
+        const targetHold = list.splice(idx, 1)[0];
+
+        // If current active bill also has items, move it onto the hold list so nothing is lost!
         if (currentItems.length > 0 || calcExpr.trim() !== "") {
-          state.heldBills[staff.id] = {
+          list.push({
             items: currentItems.map((it) => ({ ...it })),
             discountType,
             discountValue,
-            calcExpr
-          };
-          showToast("Continued held bill (current bill moved to Hold)");
+            paymentMode,
+            partialOnlineAmount,
+            partialCashAmount,
+            calcExpr,
+            heldAt: Date.now()
+          });
+          showToast(`Continued Hold #${idx + 1} (previous bill moved to Hold)`);
         } else {
-          delete state.heldBills[staff.id];
-          showToast(`Continued held bill for ${staff.name}`);
+          showToast(`Continued Hold #${idx + 1}`);
         }
 
-        currentItems = Array.isArray(held.items) ? held.items.map((it) => ({ ...it })) : [];
-        discountType = held.discountType || "flat";
-        discountValue = Number(held.discountValue || 0);
-        calcExpr = held.calcExpr || "";
+        state.heldBills[staff.id] = list;
+        currentItems = Array.isArray(targetHold.items) ? targetHold.items.map((it) => ({ ...it })) : [];
+        discountType = targetHold.discountType || "flat";
+        discountValue = Number(targetHold.discountValue || 0);
+        paymentMode = targetHold.paymentMode || "cash";
+        partialOnlineAmount = Number(targetHold.partialOnlineAmount || 0);
+        partialCashAmount = Number(targetHold.partialCashAmount || 0);
+        calcExpr = targetHold.calcExpr || "";
 
+        resetDiscardButtonState();
         saveState();
         updateCalcUI();
         renderCurrentBill();
         renderHeldBanner();
       }
 
-      function handleDiscardHeldBillClick() {
+      function discardHeldBillAt(idx) {
         const staff = getStaffById(activeStaffId);
         if (!staff) return;
-        const discardBtn = document.getElementById("discardHeldBillBtn");
+        const list = getHeldBillsListForStaff(staff.id);
+        if (idx < 0 || idx >= list.length) return;
 
-        if (!discardConfirmPending) {
-          discardConfirmPending = true;
-          if (discardBtn) {
-            discardBtn.textContent = "Confirm Discard?";
-            discardBtn.classList.add("confirming");
-          }
+        if (pendingDiscardHoldIdx !== idx) {
+          pendingDiscardHoldIdx = idx;
+          if (discardConfirmTimer) clearTimeout(discardConfirmTimer);
           discardConfirmTimer = setTimeout(() => {
             resetDiscardButtonState();
+            renderHeldBanner();
           }, 3500);
+          renderHeldBanner();
           return;
         }
 
-        delete state.heldBills[staff.id];
+        list.splice(idx, 1);
+        state.heldBills[staff.id] = list;
+        resetDiscardButtonState();
         saveState();
         renderHeldBanner();
-        showToast("Held bill discarded");
+        showToast(`Hold #${idx + 1} discarded`);
+      }
+
+      function syncPayModeUI() {
+        const cashBtn = document.getElementById("payModeCashBtn");
+        const upiQrBtn = document.getElementById("openUpiQrStaffBtn");
+        const partialBtn = document.getElementById("togglePartialPayBtn");
+        const partialBox = document.getElementById("partialPayBox");
+        const onlineInp = document.getElementById("partialOnlineInput");
+        const cashInp = document.getElementById("partialCashInput");
+        const balText = document.getElementById("partialPayBalanceText");
+
+        if (cashBtn) {
+          cashBtn.className = "pay-mode-opt" + (paymentMode === "cash" ? " active-cash" : "");
+          if (paymentMode !== "cash") {
+            cashBtn.style.background = "#e2e8f0";
+          } else {
+            cashBtn.style.background = "";
+          }
+        }
+        if (upiQrBtn) {
+          upiQrBtn.style.outline = paymentMode === "online" ? "2.5px solid #0f172a" : "none";
+          upiQrBtn.style.background = paymentMode === "online" ? "#1d4ed8" : "#0369a1";
+        }
+        if (partialBtn) {
+          partialBtn.style.outline = paymentMode === "partial" ? "2.5px solid #4c1d95" : "none";
+        }
+        if (partialBox) {
+          partialBox.classList.toggle("hidden", paymentMode !== "partial");
+        }
+
+        if (paymentMode === "partial") {
+          const sub = getSubtotal();
+          const disc = getDiscountAmount(sub);
+          const grand = Math.max(0, sub - disc);
+          if (onlineInp && document.activeElement !== onlineInp) {
+            onlineInp.value = partialOnlineAmount > 0 ? String(partialOnlineAmount) : "";
+          }
+          if (cashInp && document.activeElement !== cashInp) {
+            cashInp.value = partialCashAmount > 0 ? String(partialCashAmount) : "";
+          }
+          if (balText) {
+            const enteredSum = Number(partialOnlineAmount || 0) + Number(partialCashAmount || 0);
+            const diff = grand - enteredSum;
+            if (grand <= 0) {
+              balText.textContent = "Add items to split payment";
+              balText.style.color = "#4c1d95";
+            } else if (Math.abs(diff) < 0.01) {
+              balText.textContent = `✓ Split matched: ₹${Number(partialOnlineAmount || 0).toFixed(2)} Online + ₹${Number(partialCashAmount || 0).toFixed(2)} Cash`;
+              balText.style.color = "#15803d";
+            } else if (diff > 0) {
+              balText.textContent = `Remaining: ₹${diff.toFixed(2)}`;
+              balText.style.color = "#b45309";
+            } else {
+              balText.textContent = `Extra entered: ₹${Math.abs(diff).toFixed(2)}`;
+              balText.style.color = "#dc2626";
+            }
+          }
+        }
+      }
+
+      function syncInlineDiscountUI() {
+        const flatBtn = document.getElementById("inlineDiscFlatBtn");
+        const pctBtn = document.getElementById("inlineDiscPercentBtn");
+        const inp = document.getElementById("inlineDiscountInput");
+        if (flatBtn) flatBtn.classList.toggle("active", discountType !== "percent");
+        if (pctBtn) pctBtn.classList.toggle("active", discountType === "percent");
+        if (inp && document.activeElement !== inp) {
+          inp.value = discountValue > 0 ? String(discountValue) : "";
+        }
       }
 
       function renderCurrentBill() {
         const listEl = document.getElementById("billItemsList");
+        const countBadge = document.getElementById("billItemsCountBadge");
+        const totalQtyEl = document.getElementById("totalQtyDisplay");
+
+        if (countBadge) {
+          countBadge.textContent = `${currentItems.length} ${currentItems.length === 1 ? "Item" : "Items"}`;
+        }
+        if (totalQtyEl) {
+          totalQtyEl.textContent = formatQtyValue(calculateTotalQty(currentItems));
+        }
+
         if (currentItems.length === 0) {
-          listEl.innerHTML = `<div class="empty-bill">No items added yet. Use calculator and press + ADD TO BILL.</div>`;
+          listEl.innerHTML = `<div class="empty-bill">No items added yet. Enter Qty, tap ×, enter Price, tap × to add.</div>`;
         } else {
           listEl.innerHTML = currentItems
             .map(
@@ -4004,6 +4568,9 @@
           });
         }
 
+        syncPayModeUI();
+        syncInlineDiscountUI();
+
         const sub = getSubtotal();
         const disc = getDiscountAmount(sub);
         const finalAmt = Math.max(0, sub - disc);
@@ -4015,7 +4582,7 @@
         } else {
           tagEl.textContent = "";
         }
-        document.getElementById("discountAmountDisplay").textContent = `-${formatMoney(disc)}`;
+        document.getElementById("discountAmountDisplay").textContent = `- ${formatMoney(disc)}`;
         document.getElementById("finalBillDisplay").textContent = formatMoney(finalAmt);
       }
 
@@ -4065,39 +4632,17 @@
         if (!staff) return;
 
         const todayStat = getTodayStaffStat(staff.id);
-        const monthCom = getMonthStaffCom(staff.id);
-        const nowObj = new Date();
-        const todayStr = `${formatDisplayDate(nowObj)} • ${formatTime12Hr(nowObj)}`;
-        const tKey = getTodayKey(nowObj);
         const estNo = formatEstNumber(staff);
+        const billNumToday = Number(todayStat.billsCount || 0) + 1;
 
-        document.getElementById("currentEstBadge").textContent = `Est No: ${estNo}`;
+        const estBadge = document.getElementById("currentEstBadge");
+        if (estBadge) estBadge.textContent = `Est: ${estNo}`;
 
-        document.getElementById("summaryStaffCodeBadge").textContent = `Code: ${staff.code}`;
-        document.getElementById("summaryStaffName").textContent = staff.name;
-        document.getElementById("summaryDate").textContent = todayStr;
-        document.getElementById("summaryNextEst").textContent = `Next Est No: ${estNo}`;
+        const tabPill = document.getElementById("activeBillTabPill");
+        if (tabPill) tabPill.textContent = `Bill #${billNumToday}`;
 
-        document.getElementById("summaryTodaySales").textContent = formatMoney(todayStat.totalAmount);
-        document.getElementById("summaryTodayCount").textContent = `${todayStat.billsCount} Bills Today`;
-
-        document.getElementById("summaryTodayCom").textContent = formatMoney(todayStat.commission);
-        document.getElementById("summaryMonthCom").textContent = `Month Com: ${formatMoney(monthCom)}`;
-
-        const rateDisplay = document.getElementById("inlineComRateDisplay");
-        if (rateDisplay) rateDisplay.textContent = `${staff.commissionRate}%`;
-
-        document.getElementById("summaryDaysPresent").textContent = `${staff.daysPresent} Days Present`;
-        const attBtn = document.getElementById("toggleAttendanceBtn");
-        if (staff.lastPresentDate === tKey) {
-          attBtn.textContent = "Present Marked Today ✓";
-          attBtn.classList.add("marked");
-        } else {
-          attBtn.textContent = "Mark Present Today";
-          attBtn.classList.remove("marked");
-        }
-
-        renderRecentStaffBills();
+        const headingTitle = document.getElementById("billCardHeadingTitle");
+        if (headingTitle) headingTitle.textContent = `BILL #${billNumToday}`;
       }
 
       function renderFrontScreen() {
@@ -4107,16 +4652,15 @@
         grid.innerHTML = state.staff
           .map((staff, idx) => {
             const todayStat = getTodayStaffStat(staff.id);
-            const held = getHeldBillForStaff(staff.id);
+            const heldList = getHeldBillsListForStaff(staff.id);
             const theme = STAFF_THEMES[idx % STAFF_THEMES.length];
             let heldTag = "";
-            if (held) {
-              const heldTotals = calculateTotalsForItems(
-                held.items || [],
-                held.discountType || "flat",
-                Number(held.discountValue || 0)
-              );
-              heldTag = `<div class="staff-btn-held">Bill on Hold (${formatMoney(heldTotals.finalAmount)})</div>`;
+            if (heldList.length > 0) {
+              const totalHeldAmt = heldList.reduce((acc, hb) => {
+                const t = calculateTotalsForItems(hb.items || [], hb.discountType || "flat", Number(hb.discountValue || 0));
+                return acc + t.finalAmount;
+              }, 0);
+              heldTag = `<div class="staff-btn-held">${heldList.length} on Hold (${formatMoney(totalHeldAmt)})</div>`;
             }
             return `
               <button type="button" class="staff-btn" style="--card-color:${theme.accent}; --card-bg:${theme.bg}; --card-border:${theme.border};" data-staff-id="${staff.id}">
@@ -4202,9 +4746,7 @@
           backBtn.classList.remove("hidden");
         }
 
-        // Collapse dropdown menus by default so calculation workspace stays clean & compact
-        setStaffDropdownState("staffDetailsDropdownCard", "staffDetailsDropdownBody", "toggleStaffDetailsDropdownBtn", false);
-        setStaffDropdownState("savedEstimationsDropdownCard", "savedEstimationsDropdownBody", "toggleSavedEstimationsDropdownBtn", false);
+        paymentMode = "cash";
         pushStaffHistoryState();
 
         document.getElementById("frontScreenSection").classList.add("hidden");
@@ -4224,6 +4766,15 @@
         currentItems = [];
         discountType = "flat";
         discountValue = 0;
+        paymentMode = "cash";
+        partialOnlineAmount = 0;
+        partialCashAmount = 0;
+        const discInp = document.getElementById("inlineDiscountInput");
+        if (discInp) discInp.value = "";
+        const onlineInp = document.getElementById("partialOnlineInput");
+        if (onlineInp) onlineInp.value = "";
+        const cashInp = document.getElementById("partialCashInput");
+        if (cashInp) cashInp.value = "";
         updateCalcUI();
         renderCurrentBill();
       }
@@ -4383,6 +4934,9 @@
           discountValue,
           discountAmount: disc,
           finalAmount: finalAmt,
+          payMode: paymentMode,
+          onlineAmount: paymentMode === "partial" ? Number(partialOnlineAmount || 0) : (paymentMode === "online" ? finalAmt : 0),
+          cashAmount: paymentMode === "partial" ? Number(partialCashAmount || 0) : (paymentMode === "cash" ? finalAmt : 0),
           commissionEarned: comEarned
         };
 
@@ -4431,19 +4985,48 @@
       }
 
       // Manager Lock & Dashboard Handlers
+      let managerPinBuffer = "";
+
+      function renderManagerPinDisplay() {
+        const box = document.getElementById("mgrPinDisplayBox");
+        if (!box) return;
+        const targetLen = Math.max(4, (state.managerPassword || "1234").length);
+        const slots = [];
+        for (let i = 0; i < Math.max(targetLen, managerPinBuffer.length); i++) {
+          slots.push(i < managerPinBuffer.length ? "●" : "-");
+        }
+        box.textContent = slots.join(" ");
+      }
+
       function openManagerLockModal() {
-        const input = document.getElementById("managerPasswordInput");
+        managerPinBuffer = "";
         const errEl = document.getElementById("managerLockError");
-        if (input) input.value = "";
+        const box = document.getElementById("mgrPinDisplayBox");
         if (errEl) errEl.classList.add("hidden");
+        if (box) box.classList.remove("error");
+        renderManagerPinDisplay();
         document.getElementById("managerLockModal").classList.remove("hidden");
-        setTimeout(() => {
-          if (input) input.focus();
-        }, 40);
       }
 
       function closeManagerLockModal() {
+        managerPinBuffer = "";
         document.getElementById("managerLockModal").classList.add("hidden");
+      }
+
+      function submitManagerPinAttempt() {
+        const errEl = document.getElementById("managerLockError");
+        const box = document.getElementById("mgrPinDisplayBox");
+        if (managerPinBuffer === state.managerPassword) {
+          if (errEl) errEl.classList.add("hidden");
+          if (box) box.classList.remove("error");
+          closeManagerLockModal();
+          openManagerDashboard();
+        } else {
+          if (errEl) errEl.classList.remove("hidden");
+          if (box) box.classList.add("error");
+          managerPinBuffer = "";
+          renderManagerPinDisplay();
+        }
       }
 
       let pendingDeleteStaffIdx = null;
@@ -5777,17 +6360,7 @@
           if (e.target && e.target.id === "exitConfirmModal") closeExitConfirmation();
         });
 
-        document.getElementById("toggleStaffDetailsDropdownBtn").addEventListener("click", () => {
-          const body = document.getElementById("staffDetailsDropdownBody");
-          const willOpen = body ? body.classList.contains("hidden") : true;
-          setStaffDropdownState("staffDetailsDropdownCard", "staffDetailsDropdownBody", "toggleStaffDetailsDropdownBtn", willOpen);
-        });
 
-        document.getElementById("toggleSavedEstimationsDropdownBtn").addEventListener("click", () => {
-          const body = document.getElementById("savedEstimationsDropdownBody");
-          const willOpen = body ? body.classList.contains("hidden") : true;
-          setStaffDropdownState("savedEstimationsDropdownCard", "savedEstimationsDropdownBody", "toggleSavedEstimationsDropdownBtn", willOpen);
-        });
 
         document.getElementById("backToStaffBtn").addEventListener("click", () => {
           if (activeStaffId) {
@@ -5941,6 +6514,10 @@
         // Dynamic UPI QR Payment events
         document.getElementById("openUpiQrFrontBtn").addEventListener("click", () => openUpiQrModal(0));
         document.getElementById("openUpiQrStaffBtn").addEventListener("click", () => {
+          if (paymentMode !== "partial") {
+            paymentMode = "online";
+            syncPayModeUI();
+          }
           const sub = getSubtotal();
           const disc = getDiscountAmount(sub);
           const finalAmt = Math.max(0, sub - disc);
@@ -5958,23 +6535,37 @@
         // Manager Lock & Dashboard events
         document.getElementById("openManagerLockBtn").addEventListener("click", openManagerLockModal);
         document.getElementById("closeManagerLockBtn").addEventListener("click", closeManagerLockModal);
-        document.getElementById("cancelManagerLockBtn").addEventListener("click", closeManagerLockModal);
         document.getElementById("managerLockModal").addEventListener("click", (e) => {
           if (e.target && e.target.id === "managerLockModal") closeManagerLockModal();
         });
-        document.getElementById("managerUnlockForm").addEventListener("submit", (e) => {
-          e.preventDefault();
-          const entered = (document.getElementById("managerPasswordInput").value || "").trim();
-          const errEl = document.getElementById("managerLockError");
-          if (entered === state.managerPassword) {
-            errEl.classList.add("hidden");
-            closeManagerLockModal();
-            openManagerDashboard();
-          } else {
-            errEl.classList.remove("hidden");
-            document.getElementById("managerPasswordInput").select();
-          }
+        document.querySelectorAll("#mgrPinKeypad [data-mgr-pin-digit]").forEach((btn) => {
+          btn.addEventListener("click", () => {
+            const d = btn.getAttribute("data-mgr-pin-digit") || "";
+            if (managerPinBuffer.length >= 12) return;
+            managerPinBuffer += d;
+            const errEl = document.getElementById("managerLockError");
+            const box = document.getElementById("mgrPinDisplayBox");
+            if (errEl) errEl.classList.add("hidden");
+            if (box) box.classList.remove("error");
+            renderManagerPinDisplay();
+          });
         });
+        document.querySelectorAll("#mgrPinKeypad [data-mgr-pin-action]").forEach((btn) => {
+          btn.addEventListener("click", () => {
+            const act = btn.getAttribute("data-mgr-pin-action");
+            if (act === "clear") {
+              managerPinBuffer = "";
+            } else if (act === "backspace") {
+              managerPinBuffer = managerPinBuffer.slice(0, -1);
+            }
+            const errEl = document.getElementById("managerLockError");
+            const box = document.getElementById("mgrPinDisplayBox");
+            if (errEl) errEl.classList.add("hidden");
+            if (box) box.classList.remove("error");
+            renderManagerPinDisplay();
+          });
+        });
+        document.getElementById("mgrPinUnlockSubmitBtn").addEventListener("click", submitManagerPinAttempt);
 
         document.querySelectorAll("[data-mgr-tab]").forEach((btn) => {
           btn.addEventListener("click", () => switchManagerTab(btn.getAttribute("data-mgr-tab")));
@@ -6340,38 +6931,87 @@
           btn.addEventListener("click", () => handleCalcAction(btn.getAttribute("data-action")));
         });
 
-        // Hold & Continue Bill events
+        // Multiple Hold & Continue Bill events
         document.getElementById("holdBillBtn").addEventListener("click", holdCurrentBill);
-        document.getElementById("confirmSwapHoldBtn").addEventListener("click", () => executeHoldSave("swap"));
-        document.getElementById("confirmReplaceHoldBtn").addEventListener("click", () => executeHoldSave("replace"));
-        document.getElementById("cancelHoldReplaceBtn").addEventListener("click", hideHoldReplaceBar);
-        document.getElementById("resumeHeldBillBtn").addEventListener("click", continueHeldBill);
-        document.getElementById("discardHeldBillBtn").addEventListener("click", handleDiscardHeldBillClick);
+        document.getElementById("holdNewTabBtn").addEventListener("click", holdCurrentBill);
 
-        // Discount modal events
-        document.getElementById("openDiscountBtn").addEventListener("click", openDiscountModal);
+        // Pay Mode (`CASH` / `UPI QR` / `PARTIAL PAY`) events
+        document.getElementById("payModeCashBtn").addEventListener("click", () => {
+          paymentMode = "cash";
+          syncPayModeUI();
+        });
+        document.getElementById("togglePartialPayBtn").addEventListener("click", () => {
+          if (paymentMode === "partial") {
+            paymentMode = "cash";
+          } else {
+            paymentMode = "partial";
+            const sub = getSubtotal();
+            const disc = getDiscountAmount(sub);
+            const grand = Math.max(0, sub - disc);
+            if (grand > 0 && partialOnlineAmount === 0 && partialCashAmount === 0) {
+              const half = Math.round((grand / 2) * 100) / 100;
+              partialOnlineAmount = half;
+              partialCashAmount = Math.max(0, Math.round((grand - half) * 100) / 100);
+            }
+          }
+          syncPayModeUI();
+        });
+        document.getElementById("closePartialPayBtn").addEventListener("click", () => {
+          paymentMode = "cash";
+          syncPayModeUI();
+        });
+        document.getElementById("partialOnlineInput").addEventListener("input", () => {
+          const val = parseFloat(document.getElementById("partialOnlineInput").value);
+          partialOnlineAmount = Number.isFinite(val) && val >= 0 ? val : 0;
+          const sub = getSubtotal();
+          const disc = getDiscountAmount(sub);
+          const grand = Math.max(0, sub - disc);
+          if (grand > 0 && partialOnlineAmount <= grand) {
+            partialCashAmount = Math.max(0, Math.round((grand - partialOnlineAmount) * 100) / 100);
+            const cashInp = document.getElementById("partialCashInput");
+            if (cashInp) cashInp.value = partialCashAmount > 0 ? String(partialCashAmount) : "0";
+          }
+          syncPayModeUI();
+        });
+        document.getElementById("partialCashInput").addEventListener("input", () => {
+          const val = parseFloat(document.getElementById("partialCashInput").value);
+          partialCashAmount = Number.isFinite(val) && val >= 0 ? val : 0;
+          const sub = getSubtotal();
+          const disc = getDiscountAmount(sub);
+          const grand = Math.max(0, sub - disc);
+          if (grand > 0 && partialCashAmount <= grand) {
+            partialOnlineAmount = Math.max(0, Math.round((grand - partialCashAmount) * 100) / 100);
+            const onlineInp = document.getElementById("partialOnlineInput");
+            if (onlineInp) onlineInp.value = partialOnlineAmount > 0 ? String(partialOnlineAmount) : "0";
+          }
+          syncPayModeUI();
+        });
+        document.getElementById("partialOnlineQrBtn").addEventListener("click", () => {
+          const amt = Number(partialOnlineAmount || 0);
+          if (amt <= 0) {
+            showToast("Enter Online (UPI) amount first");
+            return;
+          }
+          openUpiQrModal(amt);
+        });
+        document.getElementById("inlineDiscFlatBtn").addEventListener("click", () => {
+          discountType = "flat";
+          renderCurrentBill();
+        });
+        document.getElementById("inlineDiscPercentBtn").addEventListener("click", () => {
+          discountType = "percent";
+          renderCurrentBill();
+        });
+        document.getElementById("inlineDiscountInput").addEventListener("input", () => {
+          const raw = document.getElementById("inlineDiscountInput").value;
+          const val = parseFloat(raw);
+          discountValue = Number.isFinite(val) && val > 0 ? val : 0;
+          renderCurrentBill();
+        });
+
+        // Discount modal events (kept for Escape key compatibility)
         document.getElementById("closeDiscountBtn").addEventListener("click", () => {
           document.getElementById("discountModal").classList.add("hidden");
-        });
-        document.getElementById("discTypeFlatBtn").addEventListener("click", () => {
-          modalDiscType = "flat";
-          syncDiscountModalUI();
-        });
-        document.getElementById("discTypePercentBtn").addEventListener("click", () => {
-          modalDiscType = "percent";
-          syncDiscountModalUI();
-        });
-        document.getElementById("applyDiscountBtn").addEventListener("click", () => {
-          const val = parseFloat(document.getElementById("discountValueInput").value);
-          discountType = modalDiscType;
-          discountValue = Number.isFinite(val) && val > 0 ? val : 0;
-          document.getElementById("discountModal").classList.add("hidden");
-          renderCurrentBill();
-        });
-        document.getElementById("removeDiscountBtn").addEventListener("click", () => {
-          discountValue = 0;
-          document.getElementById("discountModal").classList.add("hidden");
-          renderCurrentBill();
         });
 
         // Bill actions
@@ -6425,27 +7065,7 @@
 
 
 
-        // Attendance toggle
-        document.getElementById("toggleAttendanceBtn").addEventListener("click", () => {
-          const staff = getStaffById(activeStaffId);
-          if (!staff) return;
-          const tKey = getTodayKey();
-          if (staff.lastPresentDate === tKey) {
-            staff.lastPresentDate = "";
-            staff.manualAbsentDate = tKey;
-            staff.daysPresent = Math.max(0, Number(staff.daysPresent || 0) - 1);
-            staff.attendanceUpdatedAt = Date.now();
-            showToast(`${staff.name} marked Absent for today`);
-          } else {
-            staff.lastPresentDate = tKey;
-            staff.manualAbsentDate = "";
-            staff.daysPresent = Number(staff.daysPresent || 0) + 1;
-            staff.attendanceUpdatedAt = Date.now();
-            showToast(`${staff.name} marked Present ✓`);
-          }
-          saveState();
-          renderStaffSummary();
-        });
+
 
         // Physical Keyboard Support
         document.addEventListener("keydown", (e) => {
@@ -6471,7 +7091,31 @@
             return;
           }
 
-          if (discOpen || printOpen || mgrLockOpen || staffLoginOpen || managerDashboardOpen || !activeStaffId) return;
+          if (mgrLockOpen) {
+            if (/^[0-9]$/.test(e.key) && managerPinBuffer.length < 12) {
+              e.preventDefault();
+              managerPinBuffer += e.key;
+              const errEl = document.getElementById("managerLockError");
+              const box = document.getElementById("mgrPinDisplayBox");
+              if (errEl) errEl.classList.add("hidden");
+              if (box) box.classList.remove("error");
+              renderManagerPinDisplay();
+            } else if (e.key === "Backspace") {
+              e.preventDefault();
+              managerPinBuffer = managerPinBuffer.slice(0, -1);
+              renderManagerPinDisplay();
+            } else if (e.key === "Delete") {
+              e.preventDefault();
+              managerPinBuffer = "";
+              renderManagerPinDisplay();
+            } else if (e.key === "Enter") {
+              e.preventDefault();
+              submitManagerPinAttempt();
+            }
+            return;
+          }
+
+          if (discOpen || printOpen || staffLoginOpen || managerDashboardOpen || !activeStaffId) return;
 
           const activeEl = document.activeElement;
           const tag = activeEl ? activeEl.tagName.toUpperCase() : "";
