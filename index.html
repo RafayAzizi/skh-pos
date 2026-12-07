@@ -171,9 +171,9 @@
     .home-tab-btn.active[data-home-tab="skh"] { background: #1d4ed8; color: #ffffff; box-shadow: 0 3px 10px rgba(29, 78, 216, 0.28); }
     .home-tab-btn.active[data-home-tab="shops"] { background: #0f766e; color: #ffffff; box-shadow: 0 3px 10px rgba(15, 118, 110, 0.28); }
 
-    /* Front Staff Cards Grid */
+    /* Front Staff Cards Grid (Balanced Symmetrical Columns) */
     .staff-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 12px; }
-    @media (min-width: 640px) { .staff-grid { grid-template-columns: repeat(var(--grid-cols, 4), minmax(0, 1fr)); } }
+    @media (min-width: 640px) { .staff-grid { grid-template-columns: repeat(var(--grid-cols, 3), minmax(0, 1fr)); } }
 
     .staff-btn {
       background: var(--card-bg, #1d4ed8);
@@ -896,6 +896,80 @@
     }
 
     .np-wa-btn:hover { background: #166534; }
+
+    /* Staff Attendance Month-Wise Visual Calendar */
+    .att-cal-box {
+      background: #ffffff;
+      border: 1.5px solid #99f6e4;
+      border-radius: 13px;
+      padding: 12px;
+      margin-bottom: 14px;
+    }
+    .att-cal-controls {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      align-items: center;
+      justify-content: space-between;
+      margin-bottom: 10px;
+    }
+    .att-cal-grid {
+      display: grid;
+      grid-template-columns: repeat(7, minmax(0, 1fr));
+      gap: 5px;
+      text-align: center;
+    }
+    .att-cal-dow {
+      font-size: 0.72rem;
+      font-weight: 900;
+      color: #475569;
+      padding: 4px 0;
+      text-transform: uppercase;
+    }
+    .att-cal-cell {
+      border-radius: 9px;
+      padding: 7px 3px;
+      min-height: 46px;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      gap: 2px;
+      font-weight: 900;
+      font-size: 0.85rem;
+      border: 1.5px solid transparent;
+      cursor: pointer;
+      user-select: none;
+    }
+    .att-cal-cell.empty {
+      background: transparent;
+      cursor: default;
+    }
+    .att-cal-cell.present {
+      background: #dcfce7;
+      color: #14532d;
+      border-color: #22c55e;
+    }
+    .att-cal-cell.absent {
+      background: #fee2e2;
+      color: #991b1b;
+      border-color: #ef4444;
+    }
+    .att-cal-cell.future {
+      background: #f8fafc;
+      color: #94a3b8;
+      border-color: #e2e8f0;
+      cursor: default;
+    }
+    .att-cal-cell:not(.empty):not(.future):hover {
+      filter: brightness(0.95);
+      transform: translateY(-1px);
+    }
+    .att-cal-tag {
+      font-size: 0.62rem;
+      font-weight: 900;
+      letter-spacing: 0.3px;
+    }
   </style>
 </head>
 <body>
@@ -1184,12 +1258,13 @@
         <button type="button" class="mgr-nav-pill" data-mgr-tab="bills">BILLS</button>
 
         <button type="button" class="mgr-nav-pill" data-mgr-tab="vendors">VENDORS</button>
-        <button type="button" class="mgr-nav-pill" data-mgr-tab="expenses">EXPENSES &amp; INC</button>
+        <button type="button" class="mgr-nav-pill" data-mgr-tab="expenses">EXPENSES</button>
         <button type="button" class="mgr-nav-pill" data-mgr-tab="reports">BUSINESS REPORTS</button>
 
+        <button type="button" class="mgr-nav-pill" data-mgr-tab="attendance">ATTENDANCE</button>
         <button type="button" class="mgr-nav-pill" data-mgr-tab="staffhub">STAFF &amp; REWARDS</button>
         <button type="button" class="mgr-nav-pill" data-mgr-tab="othershops">OTHER SHOPS</button>
-        <button type="button" class="mgr-nav-pill" data-mgr-tab="settings">SETTINGS</button>
+        <button type="button" class="mgr-nav-pill" data-mgr-tab="settings" style="grid-column: 1 / -1;">SETTINGS</button>
       </div>
 
       <!-- TAB 1: OVERVIEW -->
@@ -1289,7 +1364,7 @@
         </div>
         <div class="mgr-8kpi-grid" style="grid-template-columns:repeat(3, minmax(0, 1fr));">
           <div class="kpi-tile tile-emerald" style="min-height:86px;">
-            <div class="kpi-tile-title">Net Cash Drawer</div>
+            <div class="kpi-tile-title">Net Cash in Counter</div>
             <div class="kpi-tile-val" id="coCashNetVal" style="font-size:1.15rem;">₹0.00</div>
           </div>
           <div class="kpi-tile tile-blue" style="min-height:86px;">
@@ -1577,23 +1652,17 @@
         </div>
       </div>
 
-      <!-- TAB 5: EXPENSES & INCOME LEDGER -->
+      <!-- TAB 5: EXPENSES LEDGER -->
       <div id="mgrTabExpenses" class="card hidden" style="border-top:4px solid #059669;">
         <div class="card-title" style="color:#065f46;">
-          <span>📒 Expenses &amp; Income Ledger</span>
+          <span>📒 Expenses Ledger</span>
           <button type="button" class="mini-btn" id="mgrExportAccountsCsvBtn" style="background:#dcfce7; color:#15803d; border-color:#86efac;">⬇ CSV</button>
         </div>
         <form id="accAddEntryForm" style="background:#ecfdf5; border:1.5px solid #6ee7b7; border-radius:12px; padding:12px; margin-bottom:12px;">
-          <div style="display:grid; grid-template-columns:1fr 1fr; gap:8px; margin-bottom:8px;">
+          <div style="display:grid; grid-template-columns:1fr; gap:8px; margin-bottom:8px;">
+            <input type="hidden" id="accEntryTypeSelect" value="expense" />
             <div>
-              <label style="display:block; font-size:0.75rem; font-weight:800; margin-bottom:3px;">Type</label>
-              <select id="accEntryTypeSelect" class="form-control">
-                <option value="expense">📤 Expense (Money Out)</option>
-                <option value="income">📥 Income (Money In)</option>
-              </select>
-            </div>
-            <div>
-              <label style="display:block; font-size:0.75rem; font-weight:800; margin-bottom:3px;">Category</label>
+              <label style="display:block; font-size:0.75rem; font-weight:800; margin-bottom:3px;">Expense Category</label>
               <select id="accCategorySelect" class="form-control">
                 <option value="Shop Rent">Shop Rent</option>
                 <option value="Electricity & Utility">Electricity &amp; Utility</option>
@@ -1601,7 +1670,6 @@
                 <option value="Transport & Loading">Transport &amp; Loading</option>
                 <option value="Staff Salary / Advance">Staff Salary / Advance</option>
                 <option value="Packing & Covers">Packing &amp; Covers</option>
-                <option value="Direct / Other Income">Direct / Other Income</option>
                 <option value="General Expense">General Expense</option>
               </select>
             </div>
@@ -1665,6 +1733,125 @@
         <div id="vypReportContentArea"></div>
       </div>
 
+      <!-- TAB: ATTENDANCE (Auto-Present on First Saved Bill + From/To Date Range Report + Manual Override) -->
+      <div id="mgrTabAttendance" class="card hidden" style="border-top:4px solid #0d9488;">
+        <div class="card-title" style="color:#0f766e;">
+          <span>📅 Staff Attendance &amp; Period Report</span>
+          <button type="button" class="mini-btn" id="attExportCsvBtn" style="background:#dcfce7; color:#15803d; border-color:#86efac;">⬇ Export Attendance CSV</button>
+        </div>
+
+        <div style="font-size:0.78rem; font-weight:700; color:#334155; background:#f0fdfa; border:1px solid #99f6e4; border-radius:9px; padding:8px 11px; margin-bottom:12px;">
+          ℹ️ <strong>Auto-Attendance Rule:</strong> Any staff member who logs in and saves/prints their <strong>1st bill</strong> of the day is automatically marked <strong>Present ✓</strong> (otherwise <strong>Absent</strong>).
+        </div>
+
+        <!-- From Date -> To Date Range Filter + Quick Period Buttons (Today, Weekly, Monthly, Quarterly) -->
+        <div class="mgr-filter-bar" style="background:#f0fdfa; border-color:#99f6e4; flex-direction:column; align-items:stretch; gap:8px;">
+          <div style="display:flex; flex-wrap:wrap; gap:6px; align-items:center;">
+            <span style="font-size:0.76rem; font-weight:900; color:#0f766e;">QUICK RANGE:</span>
+            <button type="button" class="mini-btn" data-att-preset="today" style="background:#ffffff; border-color:#5eead4; color:#0f766e;">Today</button>
+            <button type="button" class="mini-btn" data-att-preset="week" style="background:#ffffff; border-color:#5eead4; color:#0f766e;">This Week</button>
+            <button type="button" class="mini-btn" data-att-preset="month" style="background:#ffffff; border-color:#5eead4; color:#0f766e;">This Month</button>
+            <button type="button" class="mini-btn" data-att-preset="quarter" style="background:#ffffff; border-color:#5eead4; color:#0f766e;">This Quarter</button>
+          </div>
+          <div style="display:flex; flex-wrap:wrap; gap:8px; align-items:center;">
+            <div class="mgr-filter-group" style="color:#0f766e;">
+              <label for="attFromDateInput">From Date:</label>
+              <input type="text" id="attFromDateInput" placeholder="dd-mm-yyyy" maxlength="10" inputmode="numeric" style="width:108px; border-color:#5eead4; text-align:center;" />
+            </div>
+            <div class="mgr-filter-group" style="color:#0f766e;">
+              <label for="attToDateInput">To Date:</label>
+              <input type="text" id="attToDateInput" placeholder="dd-mm-yyyy" maxlength="10" inputmode="numeric" style="width:108px; border-color:#5eead4; text-align:center;" />
+            </div>
+            <div class="mgr-filter-group" style="color:#0f766e;">
+              <label for="attDateCheckInput">Status Date:</label>
+              <input type="text" id="attDateCheckInput" placeholder="dd-mm-yyyy" maxlength="10" inputmode="numeric" style="width:108px; border-color:#5eead4; text-align:center;" />
+            </div>
+          </div>
+        </div>
+
+        <!-- 4 Highlight KPI Cards: Status Date Present, Selected Range Days, Highest Present, Highest Absent -->
+        <div class="mgr-8kpi-grid" style="margin-bottom:14px;">
+          <div class="kpi-tile tile-emerald" style="min-height:92px;">
+            <div class="kpi-tile-title">PRESENT ON STATUS DATE</div>
+            <div class="kpi-tile-val" id="attKpiDatePresent" style="font-size:1.18rem;">0 / 0</div>
+            <div class="kpi-tile-sub" id="attKpiDateSub">0 Absent</div>
+          </div>
+          <div class="kpi-tile tile-navy" style="min-height:92px;">
+            <div class="kpi-tile-title">SELECTED RANGE DAYS</div>
+            <div class="kpi-tile-val" id="attKpiMonthDays" style="font-size:1.18rem;">0 Days</div>
+            <div class="kpi-tile-sub" id="attKpiMonthSub">From — To</div>
+          </div>
+          <div class="kpi-tile tile-teal" style="min-height:92px;">
+            <div class="kpi-tile-title">🏆 HIGHEST PRESENT (RANGE)</div>
+            <div class="kpi-tile-val" id="attKpiHighestPresent" style="font-size:1rem;">—</div>
+            <div class="kpi-tile-sub" id="attKpiHighestPresentSub">0 days present</div>
+          </div>
+          <div class="kpi-tile tile-red" style="min-height:92px;">
+            <div class="kpi-tile-title">⚠️ HIGHEST ABSENT (RANGE)</div>
+            <div class="kpi-tile-val" id="attKpiHighestAbsent" style="font-size:1rem;">—</div>
+            <div class="kpi-tile-sub" id="attKpiHighestAbsentSub">0 days absent</div>
+          </div>
+        </div>
+
+        <!-- Range Staff-Wise Present & Absent Summary Table -->
+        <div class="breakdown-heading" style="font-size:0.88rem; color:#0f172a; margin-bottom:8px;">
+          <span>STAFF ATTENDANCE REPORT</span>
+          <span id="attMonthLabelBadge" style="font-size:0.75rem; color:#0f766e; background:#ccfbf1; padding:3px 9px; border-radius:999px;">—</span>
+        </div>
+        <div class="mgr-table-wrap" style="margin-bottom:14px;">
+          <table class="mgr-table">
+            <thead>
+              <tr>
+                <th>STAFF</th>
+                <th>STATUS DATE</th>
+                <th>PRESENT DAYS</th>
+                <th>ABSENT DAYS</th>
+                <th>ATTENDANCE %</th>
+                <th>QUICK TOGGLE</th>
+              </tr>
+            </thead>
+            <tbody id="attMonthlyTableBody"></tbody>
+          </table>
+        </div>
+
+        <!-- Month-Wise Visual Staff Attendance Calendar (Green = Present, Red = Absent, Click Date to Toggle) -->
+        <div class="att-cal-box">
+          <div class="att-cal-controls">
+            <div style="font-size:0.86rem; font-weight:900; color:#0f766e;">🗓️ STAFF MONTH-WISE CALENDAR VIEW</div>
+            <div style="display:flex; flex-wrap:wrap; gap:7px; align-items:center;">
+              <select id="attCalStaffSelect" style="padding:7px 9px; border:1.5px solid #5eead4; border-radius:8px; font-weight:800; background:#ffffff; color:#0f172a;"></select>
+              <button type="button" class="mini-btn" id="attCalPrevMonthBtn" title="Previous Month">◀</button>
+              <input type="month" id="attCalMonthInput" style="padding:6px 8px; border:1.5px solid #5eead4; border-radius:8px; font-weight:800; background:#ffffff;" />
+              <button type="button" class="mini-btn" id="attCalNextMonthBtn" title="Next Month">▶</button>
+            </div>
+          </div>
+
+          <div style="display:flex; flex-wrap:wrap; gap:10px; align-items:center; justify-content:space-between; font-size:0.75rem; font-weight:800; margin-bottom:8px; padding:6px 9px; background:#f8fafc; border-radius:8px;">
+            <div style="display:flex; gap:10px; align-items:center;">
+              <span style="color:#15803d;">🟩 Green = Present</span>
+              <span style="color:#dc2626;">🟥 Red = Absent</span>
+              <span style="color:#64748b;">(Tap any date to toggle)</span>
+            </div>
+            <div id="attCalSummaryText" style="color:#1e3a8a; font-weight:900;">—</div>
+          </div>
+
+          <div id="attCalPresentDatesList" style="font-size:0.76rem; font-weight:800; color:#15803d; margin-bottom:8px;"></div>
+
+          <div class="att-cal-grid">
+            <div class="att-cal-dow">Sun</div>
+            <div class="att-cal-dow">Mon</div>
+            <div class="att-cal-dow">Tue</div>
+            <div class="att-cal-dow">Wed</div>
+            <div class="att-cal-dow">Thu</div>
+            <div class="att-cal-dow">Fri</div>
+            <div class="att-cal-dow">Sat</div>
+          </div>
+          <div id="attCalDaysGrid" class="att-cal-grid" style="margin-top:4px;"></div>
+        </div>
+
+
+      </div>
+
       <!-- TAB 7: STAFF & REWARDS HUB -->
       <div id="mgrTabStaffHub" class="card hidden" style="border-top:4px solid #7c3aed;">
         <div class="card-title" style="color:#5b21b6;">
@@ -1690,33 +1877,50 @@
           <div style="font-size:0.8rem; font-weight:900; color:#5b21b6; margin-bottom:6px;">+ ADD NEW STAFF</div>
           <div style="display:flex; gap:6px; flex-wrap:wrap; align-items:center;">
             <input type="text" id="newStaffNameInput" class="form-control" placeholder="Staff Name" style="flex:1.4; min-width:110px; padding:7px;" />
-            <input type="text" id="newStaffCodeInput" class="form-control" placeholder="Code" maxlength="6" style="width:72px; padding:7px; text-transform:uppercase;" />
-            <input type="text" id="newStaffPassInput" class="form-control" placeholder="PIN (opt)" style="width:90px; padding:7px;" />
-            <input type="number" id="newStaffRateInput" class="form-control" value="1" min="0" max="100" step="0.5" style="width:66px; padding:7px;" />
+            <input type="text" id="newStaffCodeInput" class="form-control" placeholder="Code" maxlength="6" style="width:68px; padding:7px; text-transform:uppercase;" />
+            <input type="text" id="newStaffPassInput" class="form-control" placeholder="PIN (opt)" style="width:82px; padding:7px;" />
+            <input type="number" id="newStaffRateInput" class="form-control" value="1" min="0" max="100" step="0.5" title="Commission %" style="width:62px; padding:7px;" />
+            <input type="number" id="newStaffWageInput" class="form-control" placeholder="Daily ₹" min="0" step="1" title="Daily Wage (₹)" style="width:86px; padding:7px;" />
             <button type="button" class="btn-resume" id="mgrCreateStaffBtn" style="background:#7c3aed; padding:8px 12px;">+ Add</button>
+          </div>
+          <div style="font-size:0.72rem; font-weight:700; color:#6d28d9; margin-top:5px;">
+            ℹ️ Daily Wage (₹): Automatically added to Expenses once per day when the staff completes their 1st bill (editable in Expenses).
           </div>
         </div>
 
         <div class="mgr-table-wrap" style="margin-bottom:12px;">
           <table class="staff-settings-table">
             <thead>
-              <tr style="background:#f8fafc;"><th>Name</th><th style="width:74px;">Code</th><th style="width:95px;">PIN</th><th style="width:64px;">Com %</th><th style="width:95px;">Actions</th></tr>
+              <tr style="background:#f8fafc;"><th>Name</th><th style="width:70px;">Code</th><th style="width:88px;">PIN</th><th style="width:62px;">Com %</th><th style="width:88px;">Daily Wage ₹</th><th style="width:54px;">Del</th></tr>
             </thead>
             <tbody id="mgrStaffEditRows"></tbody>
           </table>
         </div>
         <button type="button" class="btn-primary" id="mgrSaveStaffMgmtBtn" style="width:100%; background:#7c3aed; margin-bottom:14px;">💾 Save Staff Details</button>
 
-        <div style="background:#eff6ff; border:1px solid #bfdbfe; border-radius:11px; padding:10px;">
-          <div style="font-size:0.82rem; font-weight:900; color:#1e3a8a; margin-bottom:6px;">📅 Edit Past Date Attendance</div>
-          <div style="display:flex; flex-wrap:wrap; gap:8px; align-items:center;">
-            <select id="repPastAttStaffSelect" style="padding:6px 8px; border:1px solid #cbd5e1; border-radius:8px; font-weight:700; background:#ffffff;"></select>
-            <input type="text" id="repPastAttDateInput" placeholder="dd-mm-yyyy" maxlength="10" inputmode="numeric" style="width:106px; padding:6px 8px; border:1px solid #cbd5e1; border-radius:8px; font-weight:700; background:#ffffff; text-align:center;" />
-            <span id="repPastAttStatusBadge" style="font-size:0.78rem; font-weight:800; padding:4px 9px; border-radius:999px; background:#e2e8f0;">Status: —</span>
-            <button type="button" class="mini-btn" id="repPastAttMarkPresentBtn" style="background:#dcfce7; color:#15803d; border-color:#86efac;">Mark Present</button>
-            <button type="button" class="mini-btn del" id="repPastAttMarkAbsentBtn">Mark Absent</button>
+        <!-- Staff Performance Visual Comparison Graph with From/To Date Filter -->
+        <div style="background:#ffffff; border:1.5px solid #ddd6fe; border-radius:13px; padding:13px;">
+          <div style="display:flex; align-items:center; justify-content:space-between; flex-wrap:wrap; gap:6px; margin-bottom:8px;">
+            <span style="font-size:0.9rem; font-weight:900; color:#4c1d95;">📊 STAFF PERFORMANCE GRAPH (SALES, COMMISSION &amp; ATTENDANCE)</span>
+            <span id="staffGraphRangeBadge" style="font-size:0.73rem; font-weight:800; color:#6d28d9; background:#f5f3ff; padding:3px 8px; border-radius:999px;">All Time</span>
           </div>
+          <div class="mgr-filter-bar" style="background:#f5f3ff; border-color:#ddd6fe; margin-bottom:10px;">
+            <div class="mgr-filter-group" style="color:#5b21b6;">
+              <label for="staffGraphFromInput">From:</label>
+              <input type="text" id="staffGraphFromInput" placeholder="dd-mm-yyyy" maxlength="10" inputmode="numeric" style="width:104px; border-color:#c4b5fd; text-align:center;" />
+            </div>
+            <div class="mgr-filter-group" style="color:#5b21b6;">
+              <label for="staffGraphToInput">To:</label>
+              <input type="text" id="staffGraphToInput" placeholder="dd-mm-yyyy" maxlength="10" inputmode="numeric" style="width:104px; border-color:#c4b5fd; text-align:center;" />
+            </div>
+            <button type="button" class="mini-btn" id="staffGraphTodayBtn" style="background:#ffffff; border-color:#c4b5fd; color:#5b21b6;">Today</button>
+            <button type="button" class="mini-btn" id="staffGraphMonthBtn" style="background:#ffffff; border-color:#c4b5fd; color:#5b21b6;">This Month</button>
+            <button type="button" class="mini-btn" id="staffGraphAllBtn" style="background:#ffffff; border-color:#c4b5fd; color:#5b21b6;">All Time</button>
+          </div>
+          <div id="staffPerformanceGraphContainer" style="display:flex; flex-direction:column; gap:10px;"></div>
         </div>
+
+
       </div>
 
       <!-- TAB 8: OTHER SHOPS ENTRY DETAILS -->
@@ -2076,14 +2280,14 @@
       ];
 
       const DEFAULT_STAFF = [
-        { id: "s1", name: "Sagar", code: "SG", loginId: "SG", password: "", commissionRate: 1, billSeq: 1, daysPresent: 0, lastPresentDate: "", manualAbsentDate: "", attendanceUpdatedAt: 0 },
-        { id: "s2", name: "Rani", code: "RN", loginId: "RN", password: "", commissionRate: 1, billSeq: 1, daysPresent: 0, lastPresentDate: "", manualAbsentDate: "", attendanceUpdatedAt: 0 },
-        { id: "s3", name: "Ramya", code: "RM", loginId: "RM", password: "", commissionRate: 1, billSeq: 1, daysPresent: 0, lastPresentDate: "", manualAbsentDate: "", attendanceUpdatedAt: 0 },
-        { id: "s4", name: "Latha", code: "LT", loginId: "LT", password: "", commissionRate: 1, billSeq: 1, daysPresent: 0, lastPresentDate: "", manualAbsentDate: "", attendanceUpdatedAt: 0 },
-        { id: "s5", name: "Srinivas", code: "SR", loginId: "SR", password: "", commissionRate: 50, billSeq: 1, daysPresent: 0, lastPresentDate: "", manualAbsentDate: "", attendanceUpdatedAt: 0 },
-        { id: "s6", name: "Taj", code: "TJ", loginId: "TJ", password: "", commissionRate: 1, billSeq: 1, daysPresent: 0, lastPresentDate: "", manualAbsentDate: "", attendanceUpdatedAt: 0 },
-        { id: "s7", name: "Parmeshwari", code: "PM", loginId: "PM", password: "", commissionRate: 1, billSeq: 1, daysPresent: 0, lastPresentDate: "", manualAbsentDate: "", attendanceUpdatedAt: 0 },
-        { id: "s8", name: "Shashvita", code: "SV", loginId: "SV", password: "", commissionRate: 1, billSeq: 1, daysPresent: 0, lastPresentDate: "", manualAbsentDate: "", attendanceUpdatedAt: 0 }
+        { id: "s1", name: "Sagar", code: "SG", loginId: "SG", password: "", commissionRate: 1, dailyWage: 0, billSeq: 1, daysPresent: 0, lastPresentDate: "", manualAbsentDate: "", attendanceUpdatedAt: 0 },
+        { id: "s2", name: "Rani", code: "RN", loginId: "RN", password: "", commissionRate: 1, dailyWage: 0, billSeq: 1, daysPresent: 0, lastPresentDate: "", manualAbsentDate: "", attendanceUpdatedAt: 0 },
+        { id: "s3", name: "Ramya", code: "RM", loginId: "RM", password: "", commissionRate: 1, dailyWage: 0, billSeq: 1, daysPresent: 0, lastPresentDate: "", manualAbsentDate: "", attendanceUpdatedAt: 0 },
+        { id: "s4", name: "Latha", code: "LT", loginId: "LT", password: "", commissionRate: 1, dailyWage: 0, billSeq: 1, daysPresent: 0, lastPresentDate: "", manualAbsentDate: "", attendanceUpdatedAt: 0 },
+        { id: "s5", name: "Srinivas", code: "SR", loginId: "SR", password: "", commissionRate: 50, dailyWage: 0, billSeq: 1, daysPresent: 0, lastPresentDate: "", manualAbsentDate: "", attendanceUpdatedAt: 0 },
+        { id: "s6", name: "Taj", code: "TJ", loginId: "TJ", password: "", commissionRate: 1, dailyWage: 0, billSeq: 1, daysPresent: 0, lastPresentDate: "", manualAbsentDate: "", attendanceUpdatedAt: 0 },
+        { id: "s7", name: "Parmeshwari", code: "PM", loginId: "PM", password: "", commissionRate: 1, dailyWage: 0, billSeq: 1, daysPresent: 0, lastPresentDate: "", manualAbsentDate: "", attendanceUpdatedAt: 0 },
+        { id: "s8", name: "Shashvita", code: "SV", loginId: "SV", password: "", commissionRate: 1, dailyWage: 0, billSeq: 1, daysPresent: 0, lastPresentDate: "", manualAbsentDate: "", attendanceUpdatedAt: 0 }
       ];
 
       const DEFAULT_OTHER_SHOPS = [
@@ -2369,6 +2573,7 @@
               loginId: code,
               password: typeof it.password === "string" ? it.password.trim() : "",
               commissionRate: Number.isFinite(Number(it.commissionRate)) ? Number(it.commissionRate) : fb.commissionRate,
+              dailyWage: Number.isFinite(Number(it.dailyWage)) && Number(it.dailyWage) >= 0 ? Number(it.dailyWage) : 0,
               billSeq: Number.isInteger(Number(it.billSeq)) && Number(it.billSeq) > 0 ? Number(it.billSeq) : 1,
               daysPresent: Number.isInteger(Number(it.daysPresent)) && Number(it.daysPresent) >= 0 ? Number(it.daysPresent) : 0,
               lastPresentDate: it.lastPresentDate || "",
@@ -2435,6 +2640,29 @@
 
         pruneExpiredThreeYearData(fresh);
         rebuildAggregatesFromBills(fresh);
+
+        // Ensure every staff member has an attendanceLog array and auto-sync dates from savedBills (unless manually marked absent)
+        fresh.staff.forEach((s) => {
+          if (!Array.isArray(fresh.attendanceLog[s.id])) fresh.attendanceLog[s.id] = [];
+          if (s.lastPresentDate && s.manualAbsentDate !== s.lastPresentDate && !fresh.attendanceLog[s.id].includes(s.lastPresentDate)) {
+            fresh.attendanceLog[s.id].push(s.lastPresentDate);
+          }
+        });
+        (fresh.savedBills || []).forEach((b) => {
+          if (!b || !b.staffId || !b.dateKey) return;
+          const sObj = fresh.staff.find((x) => x.id === b.staffId);
+          if (!sObj) return;
+          if (sObj.manualAbsentDate === b.dateKey) return;
+          if (!Array.isArray(fresh.attendanceLog[sObj.id])) fresh.attendanceLog[sObj.id] = [];
+          if (!fresh.attendanceLog[sObj.id].includes(b.dateKey)) {
+            fresh.attendanceLog[sObj.id].push(b.dateKey);
+          }
+        });
+        fresh.staff.forEach((s) => {
+          fresh.attendanceLog[s.id] = Array.from(new Set(fresh.attendanceLog[s.id])).sort();
+          s.daysPresent = Math.max(Number(s.daysPresent || 0), fresh.attendanceLog[s.id].length);
+        });
+
         return fresh;
       }
 
@@ -3065,6 +3293,9 @@
       function renderFrontScreen() {
         const grid = document.getElementById("frontScreen");
         if (!grid) return;
+        const cnt = state.staff.length;
+        const cols = cnt <= 1 ? 1 : (cnt === 2 || cnt === 4) ? 2 : (cnt === 3 || cnt === 5 || cnt === 6 || cnt === 9) ? 3 : 4;
+        grid.style.setProperty("--grid-cols", String(cols));
         const lbl = document.getElementById("toggleFrontComLabel");
         if (lbl) lbl.textContent = showFrontCommission ? "COM: ON" : "COM: OFF";
 
@@ -3541,6 +3772,28 @@
           if (!state.attendanceLog[staff.id].includes(dKey)) state.attendanceLog[staff.id].push(dKey);
         }
 
+        // Auto-add Daily Wage Expense once per day when staff completes their first bill (if dailyWage > 0)
+        const wageAmt = Number(staff.dailyWage || 0);
+        const wageEntryId = `wage_${staff.id}_${dKey}`;
+        if (wageAmt > 0 && Array.isArray(state.accountsLedger)) {
+          const alreadyLogged = state.accountsLedger.some((x) => x && x.id === wageEntryId);
+          const wasDeleted = Array.isArray(state.deletedBillIds) && state.deletedBillIds.includes(wageEntryId);
+          if (!alreadyLogged && !wasDeleted) {
+            state.accountsLedger.unshift({
+              id: wageEntryId,
+              type: "expense",
+              category: "Staff Salary / Advance",
+              amount: wageAmt,
+              payMode: "Cash",
+              dateKey: dKey,
+              displayTime: formatTime12Hr(now),
+              description: `Daily Wage — ${staff.name} (${staff.code})`,
+              staffId: staff.id,
+              createdAt: now.getTime()
+            });
+          }
+        }
+
         state.savedBills.unshift({
           id: `${estNo}-${Date.now()}`,
           estNo,
@@ -3672,6 +3925,7 @@
         document.getElementById("mgrTabVendors").classList.toggle("hidden", tabName !== "vendors");
         document.getElementById("mgrTabExpenses").classList.toggle("hidden", tabName !== "expenses");
         document.getElementById("mgrTabReports").classList.toggle("hidden", tabName !== "reports");
+        document.getElementById("mgrTabAttendance").classList.toggle("hidden", tabName !== "attendance");
         document.getElementById("mgrTabStaffHub").classList.toggle("hidden", tabName !== "staffhub");
         document.getElementById("mgrTabOtherShops").classList.toggle("hidden", tabName !== "othershops");
         document.getElementById("mgrTabSecurity").classList.toggle("hidden", tabName !== "settings");
@@ -3681,7 +3935,14 @@
         else if (tabName === "bills") renderManagerBillsList();
         else if (tabName === "vendors") switchVendorSubPage("dashboard");
         else if (tabName === "expenses") renderExpensesTab();
-        else if (tabName === "reports") renderBusinessReportsTab();
+        else if (tabName === "reports") {
+          const fInp = document.getElementById("vypFromDateInput");
+          const tInp = document.getElementById("vypToDateInput");
+          if (fInp && !fInp.value) fInp.value = formatDisplayDate(new Date());
+          if (tInp && !tInp.value) tInp.value = formatDisplayDate(new Date());
+          renderBusinessReportsTab();
+        }
+        else if (tabName === "attendance") initAndRenderAttendanceTab();
         else if (tabName === "staffhub") renderStaffHubTab();
         else if (tabName === "othershops") renderMgrOtherShopsTab();
         else if (tabName === "settings") {
@@ -3779,8 +4040,19 @@
           btn.addEventListener("click", () => {
             const s = getStaffById(btn.getAttribute("data-ov-att"));
             if (!s) return;
-            if (s.lastPresentDate === todayKey) { s.lastPresentDate = ""; s.manualAbsentDate = todayKey; s.daysPresent = Math.max(0, Number(s.daysPresent || 0) - 1); }
-            else { s.lastPresentDate = todayKey; s.manualAbsentDate = ""; s.daysPresent = Number(s.daysPresent || 0) + 1; }
+            if (!Array.isArray(state.attendanceLog[s.id])) state.attendanceLog[s.id] = [];
+            if (s.lastPresentDate === todayKey) {
+              s.lastPresentDate = "";
+              s.manualAbsentDate = todayKey;
+              state.attendanceLog[s.id] = state.attendanceLog[s.id].filter((d) => d !== todayKey);
+              s.daysPresent = state.attendanceLog[s.id].length;
+            } else {
+              s.lastPresentDate = todayKey;
+              s.manualAbsentDate = "";
+              if (!state.attendanceLog[s.id].includes(todayKey)) state.attendanceLog[s.id].push(todayKey);
+              state.attendanceLog[s.id].sort();
+              s.daysPresent = state.attendanceLog[s.id].length;
+            }
             s.attendanceUpdatedAt = Date.now();
             saveState(); renderManagerOverview();
           });
@@ -3997,7 +4269,35 @@
         const list = state.accountsLedger || [];
         document.getElementById("mgrAccountsTableBody").innerHTML = list.length === 0
           ? `<tr><td colspan="7" style="text-align:center; padding:14px;">No manual expenses or extra income added yet.</td></tr>`
-          : list.map((e) => `<tr><td>${escapeHtml(formatDateKeyToDDMMYYYY(e.dateKey))}</td><td><strong>${e.type.toUpperCase()}</strong></td><td>${escapeHtml(e.category)}</td><td>${escapeHtml(e.description || "—")}</td><td>${escapeHtml(e.payMode || "Cash")}</td><td style="font-weight:900; color:${e.type === "income" ? "#15803d" : "#dc2626"};">${formatMoney(e.amount)}</td><td><button type="button" class="mini-btn del" data-del-acc="${escapeHtml(e.id)}">✕</button></td></tr>`).join("");
+          : list.map((e) => `
+            <tr>
+              <td>${escapeHtml(formatDateKeyToDDMMYYYY(e.dateKey))}</td>
+              <td><strong>${e.type.toUpperCase()}</strong></td>
+              <td>${escapeHtml(e.category)}</td>
+              <td>${escapeHtml(e.description || "—")}</td>
+              <td>${escapeHtml(e.payMode || "Cash")}</td>
+              <td>
+                <input type="number" data-edit-acc-amt="${escapeHtml(e.id)}" value="${Number(e.amount || 0)}" min="0" step="any"
+                  style="width:88px; padding:5px 7px; border:1.5px solid #cbd5e1; border-radius:7px; font-weight:900; color:${e.type === "income" ? "#15803d" : "#dc2626"}; background:#ffffff; text-align:right;"
+                  title="Edit amount directly" />
+              </td>
+              <td><button type="button" class="mini-btn del" data-del-acc="${escapeHtml(e.id)}">✕</button></td>
+            </tr>`).join("");
+
+        document.querySelectorAll("[data-edit-acc-amt]").forEach((inp) => {
+          inp.addEventListener("change", () => {
+            const id = inp.getAttribute("data-edit-acc-amt");
+            const newAmt = parseFloat(inp.value);
+            if (!Number.isFinite(newAmt) || newAmt < 0) return;
+            const entry = (state.accountsLedger || []).find((x) => x.id === id);
+            if (entry) {
+              entry.amount = newAmt;
+              saveState();
+              showToast(`Updated amount to ${formatMoney(newAmt)} ✓`);
+            }
+          });
+        });
+
         document.querySelectorAll("[data-del-acc]").forEach((b) => {
           b.addEventListener("click", () => {
             const id = b.getAttribute("data-del-acc");
@@ -4041,26 +4341,500 @@
             ...(state.vendors || []).map((v) => { const st = getVendorStats(v.id); return `<tr><td>Vendor</td><td><strong>${escapeHtml(v.name)}</strong> (${escapeHtml(v.personName || "—")})</td><td>${formatMoney(st.totalPurchased)}</td><td>${formatMoney(st.totalPaid)}</td><td style="font-weight:900; color:#dc2626;">${formatMoney(st.due)}</td></tr>`; })
           ];
           container.innerHTML = `<div class="mgr-table-wrap"><table class="mgr-table"><thead><tr><th>Party Type</th><th>Shop &amp; Person</th><th>Total Billed</th><th>Paid</th><th>Due</th></tr></thead><tbody>${rows.join("")}</tbody></table></div>`;
+        } else if (repType === "daybook") {
+          const entries = [];
+          (state.savedBills || []).forEach((b) => {
+            if (fromKey && b.dateKey < fromKey) return;
+            if (toKey && b.dateKey > toKey) return;
+            const stf = getStaffById(b.staffId);
+            entries.push({
+              ts: Number(b.createdAt || 0),
+              date: formatDateKeyToDDMMYYYY(b.dateKey, b.displayDate),
+              time: getBillDisplayTime(b),
+              type: "SALE BILL",
+              desc: `${b.estNo} (${stf ? stf.name : b.staffId})`,
+              mode: (b.payMode || "cash").toUpperCase(),
+              inAmt: Number(b.finalAmount || 0),
+              outAmt: 0
+            });
+          });
+          (state.accountsLedger || []).forEach((e) => {
+            if (fromKey && e.dateKey < fromKey) return;
+            if (toKey && e.dateKey > toKey) return;
+            entries.push({
+              ts: Number(e.createdAt || 0),
+              date: formatDateKeyToDDMMYYYY(e.dateKey),
+              time: e.displayTime || "",
+              type: "EXPENSE",
+              desc: `${e.category}${e.description ? " — " + e.description : ""}`,
+              mode: e.payMode || "Cash",
+              inAmt: 0,
+              outAmt: Number(e.amount || 0)
+            });
+          });
+          (state.vendorEntries || []).forEach((v) => {
+            if (fromKey && v.dateKey < fromKey) return;
+            if (toKey && v.dateKey > toKey) return;
+            entries.push({
+              ts: Number(v.createdAt || 0),
+              date: formatDateKeyToDDMMYYYY(v.dateKey),
+              time: v.displayTime || "",
+              type: Number(v.billAmount || 0) > 0 ? "VENDOR BILL" : "VENDOR PAY",
+              desc: `${v.shopName}${v.note ? " — " + v.note : ""}`,
+              mode: v.payMode || "Cash",
+              inAmt: 0,
+              outAmt: Number(v.paidAmount || v.billAmount || 0)
+            });
+          });
+          entries.sort((a, b) => b.ts - a.ts);
+          const totIn = entries.reduce((s, x) => s + x.inAmt, 0);
+          const totOut = entries.reduce((s, x) => s + x.outAmt, 0);
+          container.innerHTML = `<div class="mgr-table-wrap"><table class="mgr-table"><thead><tr><th>Date &amp; Time</th><th>Type</th><th>Particulars</th><th>Mode</th><th>Money In</th><th>Money Out</th></tr></thead><tbody>` +
+            (entries.length === 0
+              ? `<tr><td colspan="6" style="text-align:center; padding:14px;">No entries found for selected dates.</td></tr>`
+              : entries.map((r) => `<tr><td>${escapeHtml(r.date)} ${escapeHtml(r.time)}</td><td><strong>${escapeHtml(r.type)}</strong></td><td>${escapeHtml(r.desc)}</td><td>${escapeHtml(r.mode)}</td><td style="color:#15803d; font-weight:800;">${r.inAmt > 0 ? formatMoney(r.inAmt) : "—"}</td><td style="color:#dc2626; font-weight:800;">${r.outAmt > 0 ? formatMoney(r.outAmt) : "—"}</td></tr>`).join("") +
+                `<tr class="total-row"><td colspan="4">TOTAL (${entries.length} Entries)</td><td style="color:#15803d;">${formatMoney(totIn)}</td><td style="color:#dc2626;">${formatMoney(totOut)}</td></tr>`) +
+            `</tbody></table></div>`;
         } else {
-          container.innerHTML = `<div class="empty-bill">Total Sales: <strong>${formatMoney(sales)}</strong> • Total Vendor Bills: <strong>${formatMoney(vPurch)}</strong> • Operating Expenses: <strong>${formatMoney(opExp)}</strong></div>`;
+          let cashIn = 0, onlineIn = 0, cashOut = 0, onlineOut = 0;
+          (state.savedBills || []).forEach((b) => {
+            if (fromKey && b.dateKey < fromKey) return;
+            if (toKey && b.dateKey > toKey) return;
+            const amt = Number(b.finalAmount || 0);
+            if (b.payMode === "online") onlineIn += amt;
+            else if (b.payMode === "partial") { onlineIn += Number(b.onlineAmount || 0); cashIn += Number(b.cashAmount || 0); }
+            else cashIn += amt;
+          });
+          (state.accountsLedger || []).forEach((e) => {
+            if (fromKey && e.dateKey < fromKey) return;
+            if (toKey && e.dateKey > toKey) return;
+            const amt = Number(e.amount || 0);
+            const isOn = (e.payMode || "").toLowerCase().includes("online") || (e.payMode || "").toLowerCase().includes("upi");
+            if (isOn) onlineOut += amt; else cashOut += amt;
+          });
+          (state.vendorEntries || []).forEach((v) => {
+            if (fromKey && v.dateKey < fromKey) return;
+            if (toKey && v.dateKey > toKey) return;
+            const paid = Number(v.paidAmount || 0);
+            if (paid > 0) { if (v.payMode === "UPI" || v.payMode === "Bank Transfer") onlineOut += paid; else cashOut += paid; }
+          });
+          container.innerHTML = `<div class="mgr-table-wrap"><table class="mgr-table"><thead><tr><th>Account</th><th>Money In</th><th>Money Out</th><th>Net Balance</th></tr></thead><tbody>
+            <tr><td><strong>💵 Cash in Counter</strong></td><td style="color:#15803d; font-weight:800;">${formatMoney(cashIn)}</td><td style="color:#dc2626; font-weight:800;">${formatMoney(cashOut)}</td><td style="font-weight:900;">${formatMoney(cashIn - cashOut)}</td></tr>
+            <tr><td><strong>📱 Online / UPI A/C</strong></td><td style="color:#15803d; font-weight:800;">${formatMoney(onlineIn)}</td><td style="color:#dc2626; font-weight:800;">${formatMoney(onlineOut)}</td><td style="font-weight:900;">${formatMoney(onlineIn - onlineOut)}</td></tr>
+            <tr class="total-row"><td>COMBINED TOTAL</td><td style="color:#15803d;">${formatMoney(cashIn + onlineIn)}</td><td style="color:#dc2626;">${formatMoney(cashOut + onlineOut)}</td><td>${formatMoney((cashIn + onlineIn) - (cashOut + onlineOut))}</td></tr>
+          </tbody></table></div>`;
         }
       }
 
-      function renderStaffHubTab() {
-        let topAtt = null, topCom = null, topBill = null;
-        state.staff.forEach((s) => {
-          let billsAmt = 0, comAmt = 0;
-          (state.savedBills || []).forEach((b) => { if (b.staffId === s.id) { billsAmt += Number(b.finalAmount || 0); comAmt += Number(b.commissionEarned || 0); } });
-          if (!topAtt || Number(s.daysPresent || 0) > Number(topAtt.daysPresent || 0)) topAtt = s;
-          if (!topCom || comAmt > topCom.val) topCom = { name: s.name, val: comAmt };
-          if (!topBill || billsAmt > topBill.val) topBill = { name: s.name, val: billsAmt };
+      /* =====================================================================
+         ATTENDANCE TAB: REGULAR AUTO-ATTENDANCE & DATE-RANGE REPORT
+         ===================================================================== */
+      let lastAttendanceCsvRows = [];
+
+      function getInclusiveDaysBetweenKeys(fromKey, toKey) {
+        if (!fromKey || !toKey || fromKey > toKey) return 0;
+        const fp = fromKey.split("-").map(Number);
+        const tp = toKey.split("-").map(Number);
+        const d1 = new Date(fp[0], fp[1] - 1, fp[2]);
+        const d2 = new Date(tp[0], tp[1] - 1, tp[2]);
+        const diffMs = d2.getTime() - d1.getTime();
+        return Math.floor(diffMs / (24 * 60 * 60 * 1000)) + 1;
+      }
+
+      function applyAttendancePresetRange(preset) {
+        const now = new Date();
+        const todayKey = getTodayKey(now);
+        let fromKey = todayKey;
+        const toKey = todayKey;
+
+        if (preset === "week") {
+          const dayOfWeek = now.getDay(); // 0=Sun..6=Sat
+          const diffToMon = dayOfWeek === 0 ? 6 : dayOfWeek - 1;
+          const mon = new Date(now.getFullYear(), now.getMonth(), now.getDate() - diffToMon);
+          fromKey = getTodayKey(mon);
+        } else if (preset === "month") {
+          fromKey = `${now.getFullYear()}-${String(now.getMonth() + 1).padStart(2, "0")}-01`;
+        } else if (preset === "quarter") {
+          const qStartMonth = Math.floor(now.getMonth() / 3) * 3;
+          fromKey = `${now.getFullYear()}-${String(qStartMonth + 1).padStart(2, "0")}-01`;
+        }
+
+        const fromInp = document.getElementById("attFromDateInput");
+        const toInp = document.getElementById("attToDateInput");
+        const statusInp = document.getElementById("attDateCheckInput");
+        if (fromInp) fromInp.value = formatDateKeyToDDMMYYYY(fromKey);
+        if (toInp) toInp.value = formatDateKeyToDDMMYYYY(toKey);
+        if (statusInp) statusInp.value = formatDateKeyToDDMMYYYY(toKey);
+        renderAttendanceTab();
+      }
+
+      function isStaffPresentOnDate(staffId, dateKey) {
+        const logArr = (state.attendanceLog && Array.isArray(state.attendanceLog[staffId])) ? state.attendanceLog[staffId] : [];
+        if (logArr.includes(dateKey)) return true;
+        const staff = getStaffById(staffId);
+        if (staff && staff.lastPresentDate === dateKey && staff.manualAbsentDate !== dateKey) return true;
+        return false;
+      }
+
+      function setStaffAttendanceForDate(staffId, dateKey, makePresent) {
+        const staff = getStaffById(staffId);
+        if (!staff || !dateKey) return;
+        if (!state.attendanceLog) state.attendanceLog = {};
+        if (!Array.isArray(state.attendanceLog[staff.id])) state.attendanceLog[staff.id] = [];
+
+        const todayKey = getTodayKey();
+        if (makePresent) {
+          if (!state.attendanceLog[staff.id].includes(dateKey)) {
+            state.attendanceLog[staff.id].push(dateKey);
+            state.attendanceLog[staff.id].sort();
+          }
+          if (dateKey === todayKey) {
+            staff.lastPresentDate = todayKey;
+            staff.manualAbsentDate = "";
+          } else if (staff.manualAbsentDate === dateKey) {
+            staff.manualAbsentDate = "";
+          }
+        } else {
+          state.attendanceLog[staff.id] = state.attendanceLog[staff.id].filter((d) => d !== dateKey);
+          if (dateKey === todayKey) {
+            staff.lastPresentDate = "";
+            staff.manualAbsentDate = todayKey;
+          } else {
+            staff.manualAbsentDate = dateKey;
+          }
+        }
+        staff.daysPresent = state.attendanceLog[staff.id].length;
+        staff.attendanceUpdatedAt = Date.now();
+        saveState();
+      }
+
+      function renderAttendanceTab() {
+        const fromInp = document.getElementById("attFromDateInput");
+        const toInp = document.getElementById("attToDateInput");
+        const dateInp = document.getElementById("attDateCheckInput");
+
+        const todayKey = getTodayKey();
+        let fromKey = parseDDMMYYYYToDateKey(fromInp ? fromInp.value : "") || `${todayKey.slice(0, 7)}-01`;
+        let toKey = parseDDMMYYYYToDateKey(toInp ? toInp.value : "") || todayKey;
+        if (fromKey > toKey) {
+          const tmp = fromKey;
+          fromKey = toKey;
+          toKey = tmp;
+        }
+        const selectedDateKey = parseDDMMYYYYToDateKey(dateInp ? dateInp.value : "") || toKey;
+        const totalRangeDays = Math.max(1, getInclusiveDaysBetweenKeys(fromKey, toKey));
+
+        const fromDisp = formatDateKeyToDDMMYYYY(fromKey);
+        const toDisp = formatDateKeyToDDMMYYYY(toKey);
+
+        const rangeBadge = document.getElementById("attMonthLabelBadge");
+        if (rangeBadge) {
+          rangeBadge.textContent = `${fromDisp} to ${toDisp} (${totalRangeDays} ${totalRangeDays === 1 ? "Day" : "Days"})`;
+        }
+
+        let datePresentCount = 0;
+        let highestPresentStaff = null;
+        let highestAbsentStaff = null;
+
+        const rowsData = state.staff.map((s) => {
+          const isPresOnDate = isStaffPresentOnDate(s.id, selectedDateKey);
+          if (isPresOnDate) datePresentCount += 1;
+
+          const logArr = (state.attendanceLog && Array.isArray(state.attendanceLog[s.id])) ? state.attendanceLog[s.id] : [];
+          const presentDaysInRange = logArr.filter((d) => d >= fromKey && d <= toKey).length;
+          const absentDaysInRange = Math.max(0, totalRangeDays - presentDaysInRange);
+          const pct = totalRangeDays > 0 ? Math.round((presentDaysInRange / totalRangeDays) * 100) : 0;
+
+          if (!highestPresentStaff || presentDaysInRange > highestPresentStaff.present) {
+            highestPresentStaff = { name: s.name, present: presentDaysInRange, absent: absentDaysInRange };
+          }
+          if (!highestAbsentStaff || absentDaysInRange > highestAbsentStaff.absent) {
+            highestAbsentStaff = { name: s.name, present: presentDaysInRange, absent: absentDaysInRange };
+          }
+
+          return {
+            id: s.id,
+            name: s.name,
+            code: s.code,
+            isPresOnDate,
+            presentDaysInRange,
+            absentDaysInRange,
+            pct
+          };
         });
 
-        document.getElementById("repTopAttendance").textContent = topAtt && topAtt.daysPresent > 0 ? `${topAtt.name} (${topAtt.daysPresent}d)` : "—";
+        const totalStaff = state.staff.length;
+        const dateAbsentCount = Math.max(0, totalStaff - datePresentCount);
+
+        document.getElementById("attKpiDatePresent").textContent = `${datePresentCount} / ${totalStaff}`;
+        document.getElementById("attKpiDateSub").textContent = `${dateAbsentCount} Absent on ${formatDateKeyToDDMMYYYY(selectedDateKey)}`;
+        document.getElementById("attKpiMonthDays").textContent = `${totalRangeDays} ${totalRangeDays === 1 ? "Day" : "Days"}`;
+        document.getElementById("attKpiMonthSub").textContent = `${fromDisp} → ${toDisp}`;
+
+        document.getElementById("attKpiHighestPresent").textContent =
+          (highestPresentStaff && highestPresentStaff.present > 0)
+            ? `${highestPresentStaff.name} (${highestPresentStaff.present}d)`
+            : "—";
+        document.getElementById("attKpiHighestPresentSub").textContent =
+          highestPresentStaff ? `${highestPresentStaff.present} present • ${highestPresentStaff.absent} absent` : "0 days present";
+
+        document.getElementById("attKpiHighestAbsent").textContent =
+          (highestAbsentStaff && highestAbsentStaff.absent > 0)
+            ? `${highestAbsentStaff.name} (${highestAbsentStaff.absent}d)`
+            : "—";
+        document.getElementById("attKpiHighestAbsentSub").textContent =
+          highestAbsentStaff ? `${highestAbsentStaff.absent} absent • ${highestAbsentStaff.present} present` : "0 days absent";
+
+        const tbody = document.getElementById("attMonthlyTableBody");
+        tbody.innerHTML = rowsData.map((r) => `
+          <tr>
+            <td><button type="button" data-att-cal-pick="${escapeHtml(r.id)}" style="background:none; border:none; padding:0; font:inherit; font-weight:900; color:#1e3a8a; text-decoration:underline; cursor:pointer; text-align:left;" title="View ${escapeHtml(r.name)}'s monthly calendar">${escapeHtml(r.name.toUpperCase())} (${escapeHtml(r.code)}) 🗓️</button></td>
+            <td>
+              <span style="display:inline-block; padding:3px 9px; border-radius:999px; font-size:0.76rem; font-weight:900; ${r.isPresOnDate ? "background:#dcfce7; color:#15803d;" : "background:#fee2e2; color:#dc2626;"}">
+                ${r.isPresOnDate ? "Present ✓" : "Absent"}
+              </span>
+            </td>
+            <td style="color:#15803d; font-weight:900;">${r.presentDaysInRange} days</td>
+            <td style="color:#dc2626; font-weight:900;">${r.absentDaysInRange} days</td>
+            <td><strong>${r.pct}%</strong></td>
+            <td>
+              <button type="button" class="mini-btn" data-att-toggle-id="${escapeHtml(r.id)}" style="${r.isPresOnDate ? "background:#fee2e2; color:#dc2626; border-color:#fecaca;" : "background:#dcfce7; color:#15803d; border-color:#86efac;"}">
+                ${r.isPresOnDate ? "Mark Absent" : "Mark Present"}
+              </button>
+            </td>
+          </tr>
+        `).join("");
+
+        tbody.querySelectorAll("[data-att-cal-pick]").forEach((btn) => {
+          btn.addEventListener("click", () => {
+            const sid = btn.getAttribute("data-att-cal-pick");
+            const calSel = document.getElementById("attCalStaffSelect");
+            if (calSel) calSel.value = sid;
+            renderAttendanceCalendar();
+            const box = document.querySelector(".att-cal-box");
+            if (box) box.scrollIntoView({ behavior: "smooth", block: "nearest" });
+          });
+        });
+
+        tbody.querySelectorAll("[data-att-toggle-id]").forEach((btn) => {
+          btn.addEventListener("click", () => {
+            const sid = btn.getAttribute("data-att-toggle-id");
+            const currentlyPresent = isStaffPresentOnDate(sid, selectedDateKey);
+            setStaffAttendanceForDate(sid, selectedDateKey, !currentlyPresent);
+            renderAttendanceTab();
+            renderAttendanceCalendar();
+            const stf = getStaffById(sid);
+            showToast(`${stf ? stf.name : "Staff"} marked ${!currentlyPresent ? "Present ✓" : "Absent"} for ${formatDateKeyToDDMMYYYY(selectedDateKey)}`);
+          });
+        });
+
+        renderAttendanceCalendar();
+
+        lastAttendanceCsvRows = [
+          ["Business", state.businessName, "From Date", fromDisp, "To Date", toDisp, "Status Date", formatDateKeyToDDMMYYYY(selectedDateKey)],
+          [],
+          ["Staff Name", "Code", "Status Date Result", "Present Days", "Absent Days", "Attendance %"],
+          ...rowsData.map((r) => [
+            r.name,
+            r.code,
+            r.isPresOnDate ? "Present" : "Absent",
+            r.presentDaysInRange,
+            r.absentDaysInRange,
+            `${r.pct}%`
+          ])
+        ];
+      }
+
+      function renderAttendanceCalendar() {
+        const calSel = document.getElementById("attCalStaffSelect");
+        const calMonthInp = document.getElementById("attCalMonthInput");
+        const gridEl = document.getElementById("attCalDaysGrid");
+        const sumEl = document.getElementById("attCalSummaryText");
+        const datesListEl = document.getElementById("attCalPresentDatesList");
+        if (!calSel || !calMonthInp || !gridEl) return;
+
+        const sid = calSel.value || (state.staff[0] ? state.staff[0].id : "");
+        const staff = getStaffById(sid);
+        const monthVal = calMonthInp.value || getMonthKey();
+        const [yrStr, moStr] = monthVal.split("-");
+        const yr = Number(yrStr) || new Date().getFullYear();
+        const mo = Number(moStr) || (new Date().getMonth() + 1);
+
+        const firstDow = new Date(yr, mo - 1, 1).getDay();
+        const daysInMonth = new Date(yr, mo, 0).getDate();
+        const todayKey = getTodayKey();
+
+        const fromKey = parseDDMMYYYYToDateKey((document.getElementById("attFromDateInput") || {}).value || "") || `${monthVal}-01`;
+        const toKey = parseDDMMYYYYToDateKey((document.getElementById("attToDateInput") || {}).value || "") || todayKey;
+        const logArr = (state.attendanceLog && Array.isArray(state.attendanceLog[sid])) ? state.attendanceLog[sid] : [];
+        const rangePresentDates = logArr.filter((d) => d >= fromKey && d <= toKey).sort();
+        if (datesListEl) {
+          if (rangePresentDates.length > 0) {
+            datesListEl.textContent = `✓ Present Dates in Selected Range (${formatDateKeyToDDMMYYYY(fromKey)} → ${formatDateKeyToDDMMYYYY(toKey)}): ${rangePresentDates.map((d) => formatDateKeyToDDMMYYYY(d)).join(", ")}`;
+          } else {
+            datesListEl.textContent = `No Present dates recorded in selected range (${formatDateKeyToDDMMYYYY(fromKey)} → ${formatDateKeyToDDMMYYYY(toKey)}).`;
+          }
+        }
+
+        let presentInMonth = 0;
+        let absentInMonth = 0;
+        const cells = [];
+
+        for (let i = 0; i < firstDow; i++) {
+          cells.push(`<div class="att-cal-cell empty"></div>`);
+        }
+
+        for (let day = 1; day <= daysInMonth; day++) {
+          const dKey = `${yr}-${String(mo).padStart(2, "0")}-${String(day).padStart(2, "0")}`;
+          const isFuture = dKey > todayKey;
+          const isPres = isStaffPresentOnDate(sid, dKey);
+
+          if (isFuture) {
+            cells.push(`<div class="att-cal-cell future"><span>${day}</span><span class="att-cal-tag">—</span></div>`);
+          } else if (isPres) {
+            presentInMonth += 1;
+            cells.push(`<button type="button" class="att-cal-cell present" data-cal-day-key="${dKey}" title="${formatDateKeyToDDMMYYYY(dKey)} — Present (Tap to toggle)"><span>${day}</span><span class="att-cal-tag">P</span></button>`);
+          } else {
+            absentInMonth += 1;
+            cells.push(`<button type="button" class="att-cal-cell absent" data-cal-day-key="${dKey}" title="${formatDateKeyToDDMMYYYY(dKey)} — Absent (Tap to toggle)"><span>${day}</span><span class="att-cal-tag">A</span></button>`);
+          }
+        }
+
+        gridEl.innerHTML = cells.join("");
+        if (sumEl) {
+          sumEl.textContent = `${staff ? staff.name : ""}: ${presentInMonth} Present (Green) • ${absentInMonth} Absent (Red)`;
+        }
+
+        gridEl.querySelectorAll("[data-cal-day-key]").forEach((btn) => {
+          btn.addEventListener("click", () => {
+            const dKey = btn.getAttribute("data-cal-day-key");
+            const curPres = isStaffPresentOnDate(sid, dKey);
+            setStaffAttendanceForDate(sid, dKey, !curPres);
+            renderAttendanceTab();
+            showToast(`${staff ? staff.name : "Staff"}: ${formatDateKeyToDDMMYYYY(dKey)} marked ${!curPres ? "Present ✓" : "Absent"}`);
+          });
+        });
+      }
+
+      function shiftCalendarMonth(delta) {
+        const inp = document.getElementById("attCalMonthInput");
+        if (!inp) return;
+        const [yStr, mStr] = (inp.value || getMonthKey()).split("-");
+        const d = new Date(Number(yStr), Number(mStr) - 1 + delta, 1);
+        inp.value = `${d.getFullYear()}-${String(d.getMonth() + 1).padStart(2, "0")}`;
+        renderAttendanceCalendar();
+      }
+
+      function initAndRenderAttendanceTab() {
+        const fromInp = document.getElementById("attFromDateInput");
+        const toInp = document.getElementById("attToDateInput");
+        const dateInp = document.getElementById("attDateCheckInput");
+        const calSel = document.getElementById("attCalStaffSelect");
+        const calMonthInp = document.getElementById("attCalMonthInput");
+
+        const now = new Date();
+        const todayKey = getTodayKey(now);
+        const firstOfMonthKey = `${now.getFullYear()}-${String(now.getMonth() + 1).padStart(2, "0")}-01`;
+
+        if (fromInp && !fromInp.value) fromInp.value = formatDateKeyToDDMMYYYY(firstOfMonthKey);
+        if (toInp && !toInp.value) toInp.value = formatDateKeyToDDMMYYYY(todayKey);
+        if (dateInp && !dateInp.value) dateInp.value = formatDateKeyToDDMMYYYY(todayKey);
+
+        const staffOptionsHtml = state.staff.map((s) => `<option value="${escapeHtml(s.id)}">${escapeHtml(s.name)} (${escapeHtml(s.code)})</option>`).join("");
+        if (calSel) {
+          const prevVal = calSel.value;
+          calSel.innerHTML = staffOptionsHtml;
+          if (prevVal && state.staff.some((s) => s.id === prevVal)) calSel.value = prevVal;
+        }
+        if (calMonthInp && !calMonthInp.value) calMonthInp.value = getMonthKey(now);
+
+        renderAttendanceTab();
+      }
+
+      function syncTodayStaffDailyWagesToExpenses() {
+        const now = new Date();
+        const dKey = getTodayKey(now);
+        let changed = false;
+        (state.staff || []).forEach((s) => {
+          const wageAmt = Number(s.dailyWage || 0);
+          const wageEntryId = `wage_${s.id}_${dKey}`;
+          const hasBillToday = (state.savedBills || []).some((b) => b && b.staffId === s.id && b.dateKey === dKey);
+          const isPresentToday = hasBillToday || (s.lastPresentDate === dKey && s.manualAbsentDate !== dKey);
+
+          const existingIdx = (state.accountsLedger || []).findIndex((x) => x && x.id === wageEntryId);
+          const wasDeleted = Array.isArray(state.deletedBillIds) && state.deletedBillIds.includes(wageEntryId);
+
+          if (wageAmt > 0 && isPresentToday && !wasDeleted) {
+            if (existingIdx === -1) {
+              state.accountsLedger.unshift({
+                id: wageEntryId,
+                type: "expense",
+                category: "Staff Salary / Advance",
+                amount: wageAmt,
+                payMode: "Cash",
+                dateKey: dKey,
+                displayTime: formatTime12Hr(now),
+                description: `Daily Wage — ${s.name} (${s.code})`,
+                staffId: s.id,
+                createdAt: now.getTime()
+              });
+              changed = true;
+            }
+          }
+        });
+        return changed;
+      }
+
+      function renderStaffHubTab() {
+        const fromInp = document.getElementById("staffGraphFromInput");
+        const toInp = document.getElementById("staffGraphToInput");
+        const fromKey = parseDDMMYYYYToDateKey(fromInp ? fromInp.value : "");
+        const toKey = parseDDMMYYYYToDateKey(toInp ? toInp.value : "");
+        const badgeEl = document.getElementById("staffGraphRangeBadge");
+        if (badgeEl) {
+          if (fromKey || toKey) {
+            badgeEl.textContent = `${fromKey ? formatDateKeyToDDMMYYYY(fromKey) : "Start"} → ${toKey ? formatDateKeyToDDMMYYYY(toKey) : "Today"}`;
+          } else {
+            badgeEl.textContent = "All Time";
+          }
+        }
+
+        let topAtt = null, topCom = null, topBill = null;
+        const staffMetrics = state.staff.map((s) => {
+          let billsAmt = 0, comAmt = 0, billsCnt = 0;
+          (state.savedBills || []).forEach((b) => {
+            if (b.staffId !== s.id) return;
+            if (fromKey && b.dateKey < fromKey) return;
+            if (toKey && b.dateKey > toKey) return;
+            billsCnt += 1;
+            billsAmt += Number(b.finalAmount || 0);
+            comAmt += Number(b.commissionEarned || 0);
+          });
+          const logArr = (state.attendanceLog && Array.isArray(state.attendanceLog[s.id])) ? state.attendanceLog[s.id] : [];
+          const presDays = (fromKey || toKey)
+            ? logArr.filter((d) => (!fromKey || d >= fromKey) && (!toKey || d <= toKey)).length
+            : Math.max(Number(s.daysPresent || 0), logArr.length);
+
+          if (!topAtt || presDays > topAtt.days) topAtt = { name: s.name, days: presDays };
+          if (!topCom || comAmt > topCom.val) topCom = { name: s.name, val: comAmt };
+          if (!topBill || billsAmt > topBill.val) topBill = { name: s.name, val: billsAmt };
+          return { staff: s, billsCnt, billsAmt, comAmt, presDays };
+        });
+
+        document.getElementById("repTopAttendance").textContent = topAtt && topAtt.days > 0 ? `${topAtt.name} (${topAtt.days}d)` : "—";
         document.getElementById("repTopCommission").textContent = topCom && topCom.val > 0 ? `${topCom.name} (${formatMoney(topCom.val)})` : "—";
         document.getElementById("repTopBilling").textContent = topBill && topBill.val > 0 ? `${topBill.name} (${formatMoney(topBill.val)})` : "—";
 
-        document.getElementById("mgrStaffEditRows").innerHTML = state.staff.map((s, i) => `<tr><td><input type="text" data-st-name="${i}" value="${escapeHtml(s.name)}" /></td><td><input type="text" data-st-code="${i}" maxlength="6" value="${escapeHtml(s.code)}" style="text-transform:uppercase;" /></td><td><input type="text" data-st-pin="${i}" value="${escapeHtml(s.password || "")}" placeholder="None" /></td><td><input type="number" data-st-rate="${i}" value="${s.commissionRate}" step="0.5" /></td><td><button type="button" class="mini-btn del" data-st-del="${i}">✕</button></td></tr>`).join("");
+        document.getElementById("mgrStaffEditRows").innerHTML = state.staff.map((s, i) => `
+          <tr>
+            <td><input type="text" data-st-name="${i}" value="${escapeHtml(s.name)}" /></td>
+            <td><input type="text" data-st-code="${i}" maxlength="6" value="${escapeHtml(s.code)}" style="text-transform:uppercase;" /></td>
+            <td><input type="text" data-st-pin="${i}" value="${escapeHtml(s.password || "")}" placeholder="None" /></td>
+            <td><input type="number" data-st-rate="${i}" value="${s.commissionRate}" step="0.5" /></td>
+            <td><input type="number" data-st-wage="${i}" value="${Number(s.dailyWage || 0)}" min="0" step="1" placeholder="0" /></td>
+            <td><button type="button" class="mini-btn del" data-st-del="${i}">✕</button></td>
+          </tr>`).join("");
+
         document.querySelectorAll("[data-st-del]").forEach((b) => {
           b.addEventListener("click", () => {
             if (state.staff.length <= 1) return;
@@ -4070,10 +4844,52 @@
           });
         });
 
-        const sel = document.getElementById("repPastAttStaffSelect");
-        sel.innerHTML = state.staff.map((s) => `<option value="${escapeHtml(s.id)}">${escapeHtml(s.name)}</option>`).join("");
-        const p15 = new Date(); p15.setDate(p15.getDate() - 15);
-        document.getElementById("repPastAttDateInput").value = formatDisplayDate(p15);
+        // Render Staff Performance Graph (Sales, Commission & Days Present horizontal bars)
+        const graphEl = document.getElementById("staffPerformanceGraphContainer");
+        if (graphEl) {
+          const maxSales = Math.max(1, ...staffMetrics.map((m) => m.billsAmt));
+          const maxCom = Math.max(1, ...staffMetrics.map((m) => m.comAmt));
+          const maxDays = Math.max(1, ...staffMetrics.map((m) => m.presDays));
+
+          graphEl.innerHTML = staffMetrics.map((m) => {
+            const salesPct = Math.round((m.billsAmt / maxSales) * 100);
+            const comPct = Math.round((m.comAmt / maxCom) * 100);
+            const daysPct = Math.round((m.presDays / maxDays) * 100);
+            return `
+              <div style="background:#f8fafc; border:1px solid #e2e8f0; border-radius:10px; padding:9px 11px;">
+                <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:6px; font-size:0.84rem;">
+                  <strong style="color:#0f172a;">${escapeHtml(m.staff.name.toUpperCase())} (${escapeHtml(m.staff.code)})</strong>
+                  <span style="font-size:0.75rem; font-weight:800; color:#475569;">${m.billsCnt} Bills • Wage: ${formatMoney(m.staff.dailyWage || 0)}/day</span>
+                </div>
+                <div style="display:flex; flex-direction:column; gap:5px; font-size:0.74rem; font-weight:800;">
+                  <div>
+                    <div style="display:flex; justify-content:space-between; color:#1e3a8a; margin-bottom:2px;">
+                      <span>Sales</span><span>${formatMoney(m.billsAmt)}</span>
+                    </div>
+                    <div style="height:8px; background:#dbeafe; border-radius:999px; overflow:hidden;">
+                      <div style="width:${salesPct}%; height:100%; background:#1d4ed8; border-radius:999px;"></div>
+                    </div>
+                  </div>
+                  <div>
+                    <div style="display:flex; justify-content:space-between; color:#6d28d9; margin-bottom:2px;">
+                      <span>Commission (${m.staff.commissionRate}%)</span><span>${formatMoney(m.comAmt)}</span>
+                    </div>
+                    <div style="height:8px; background:#ede9fe; border-radius:999px; overflow:hidden;">
+                      <div style="width:${comPct}%; height:100%; background:#7c3aed; border-radius:999px;"></div>
+                    </div>
+                  </div>
+                  <div>
+                    <div style="display:flex; justify-content:space-between; color:#15803d; margin-bottom:2px;">
+                      <span>Attendance</span><span>${m.presDays} Days Present</span>
+                    </div>
+                    <div style="height:8px; background:#dcfce7; border-radius:999px; overflow:hidden;">
+                      <div style="width:${daysPct}%; height:100%; background:#16a34a; border-radius:999px;"></div>
+                    </div>
+                  </div>
+                </div>
+              </div>`;
+          }).join("");
+        }
       }
 
       function renderMgrOtherShopsTab() {
@@ -5165,6 +5981,40 @@
           renderBusinessReportsTab();
         });
 
+        // Attendance Tab Events (From Date -> To Date + Quick Presets + Manual Override)
+        document.querySelectorAll("[data-att-preset]").forEach((btn) => {
+          btn.addEventListener("click", () => applyAttendancePresetRange(btn.getAttribute("data-att-preset")));
+        });
+        attachDDMMYYYYMask(document.getElementById("attFromDateInput"), renderAttendanceTab);
+        attachDDMMYYYYMask(document.getElementById("attToDateInput"), () => {
+          const toKey = parseDDMMYYYYToDateKey(document.getElementById("attToDateInput").value);
+          const statusInp = document.getElementById("attDateCheckInput");
+          if (toKey && toKey.length === 10 && statusInp) {
+            statusInp.value = formatDateKeyToDDMMYYYY(toKey);
+          }
+          renderAttendanceTab();
+        });
+        attachDDMMYYYYMask(document.getElementById("attDateCheckInput"), renderAttendanceTab);
+
+        document.getElementById("attExportCsvBtn").addEventListener("click", () => {
+          if (!lastAttendanceCsvRows || lastAttendanceCsvRows.length === 0) return;
+          const rows = lastAttendanceCsvRows;
+          const csvStr = rows.map((r) => r.map((c) => `"${String(c == null ? "" : c).replace(/"/g, '""')}"`).join(",")).join("\r\n");
+          const blob = new Blob(["\uFEFF" + csvStr], { type: "text/csv;charset=utf-8;" });
+          const a = document.createElement("a");
+          a.href = URL.createObjectURL(blob);
+          const fTag = (document.getElementById("attFromDateInput").value || "from").replace(/-/g, "");
+          const tTag = (document.getElementById("attToDateInput").value || "to").replace(/-/g, "");
+          a.download = `SKH-Attendance-${fTag}-to-${tTag}.csv`;
+          a.click();
+          showToast("Attendance CSV report downloaded ✓");
+        });
+
+        document.getElementById("attCalStaffSelect").addEventListener("change", renderAttendanceCalendar);
+        document.getElementById("attCalMonthInput").addEventListener("change", renderAttendanceCalendar);
+        document.getElementById("attCalPrevMonthBtn").addEventListener("click", () => shiftCalendarMonth(-1));
+        document.getElementById("attCalNextMonthBtn").addEventListener("click", () => shiftCalendarMonth(1));
+
         // Staff Hub Events
         document.getElementById("mgrCreateStaffBtn").addEventListener("click", () => {
           const name = (document.getElementById("newStaffNameInput").value || "").trim();
@@ -5175,6 +6025,7 @@
             name, code, loginId: code,
             password: (document.getElementById("newStaffPassInput").value || "").trim(),
             commissionRate: parseFloat(document.getElementById("newStaffRateInput").value) || 1,
+            dailyWage: parseFloat(document.getElementById("newStaffWageInput").value) || 0,
             billSeq: 1, daysPresent: 0, lastPresentDate: "", manualAbsentDate: "", attendanceUpdatedAt: 0
           });
           state.settingsUpdatedAt = Date.now();
@@ -5182,6 +6033,7 @@
           document.getElementById("newStaffNameInput").value = "";
           document.getElementById("newStaffCodeInput").value = "";
           document.getElementById("newStaffPassInput").value = "";
+          document.getElementById("newStaffWageInput").value = "";
           renderStaffHubTab(); showToast(`Added ${name} ✓`);
         });
 
@@ -5191,44 +6043,37 @@
             const c = document.querySelector(`[data-st-code="${i}"]`);
             const p = document.querySelector(`[data-st-pin="${i}"]`);
             const r = document.querySelector(`[data-st-rate="${i}"]`);
+            const w = document.querySelector(`[data-st-wage="${i}"]`);
             if (n && n.value.trim()) s.name = n.value.trim();
             if (c && c.value.trim()) s.code = c.value.trim().toUpperCase().slice(0, 4);
             if (p) s.password = p.value.trim();
             if (r) s.commissionRate = parseFloat(r.value) || 0;
+            if (w) s.dailyWage = Math.max(0, parseFloat(w.value) || 0);
           });
           state.settingsUpdatedAt = Date.now();
-          saveState(); showToast("Staff details saved ✓");
+          syncTodayStaffDailyWagesToExpenses();
+          saveState(); renderStaffHubTab(); showToast("Staff details & daily wages saved ✓");
         });
 
-        attachDDMMYYYYMask(document.getElementById("repPastAttDateInput"));
-        document.getElementById("repPastAttMarkPresentBtn").addEventListener("click", () => {
-          const s = getStaffById(document.getElementById("repPastAttStaffSelect").value);
-          const dk = parseDDMMYYYYToDateKey(document.getElementById("repPastAttDateInput").value);
-          if (!s || !dk) return;
-          if (!Array.isArray(state.attendanceLog[s.id])) state.attendanceLog[s.id] = [];
-          if (!state.attendanceLog[s.id].includes(dk)) {
-            state.attendanceLog[s.id].push(dk);
-            s.daysPresent = Number(s.daysPresent || 0) + 1;
-            if (dk === getTodayKey()) s.lastPresentDate = dk;
-            s.attendanceUpdatedAt = Date.now();
-            saveState();
-          }
-          document.getElementById("repPastAttStatusBadge").textContent = "Present ✓";
-          showToast(`Marked ${s.name} Present ✓`);
+        attachDDMMYYYYMask(document.getElementById("staffGraphFromInput"), renderStaffHubTab);
+        attachDDMMYYYYMask(document.getElementById("staffGraphToInput"), renderStaffHubTab);
+        document.getElementById("staffGraphTodayBtn").addEventListener("click", () => {
+          const tStr = formatDisplayDate(new Date());
+          document.getElementById("staffGraphFromInput").value = tStr;
+          document.getElementById("staffGraphToInput").value = tStr;
+          renderStaffHubTab();
         });
-        document.getElementById("repPastAttMarkAbsentBtn").addEventListener("click", () => {
-          const s = getStaffById(document.getElementById("repPastAttStaffSelect").value);
-          const dk = parseDDMMYYYYToDateKey(document.getElementById("repPastAttDateInput").value);
-          if (!s || !dk) return;
-          if (Array.isArray(state.attendanceLog[s.id]) && state.attendanceLog[s.id].includes(dk)) {
-            state.attendanceLog[s.id] = state.attendanceLog[s.id].filter((x) => x !== dk);
-            s.daysPresent = Math.max(0, Number(s.daysPresent || 0) - 1);
-            if (dk === getTodayKey()) { s.lastPresentDate = ""; s.manualAbsentDate = dk; }
-            s.attendanceUpdatedAt = Date.now();
-            saveState();
-          }
-          document.getElementById("repPastAttStatusBadge").textContent = "Absent";
-          showToast(`Marked ${s.name} Absent`);
+        document.getElementById("staffGraphMonthBtn").addEventListener("click", () => {
+          const now = new Date();
+          const fKey = `${now.getFullYear()}-${String(now.getMonth() + 1).padStart(2, "0")}-01`;
+          document.getElementById("staffGraphFromInput").value = formatDateKeyToDDMMYYYY(fKey);
+          document.getElementById("staffGraphToInput").value = formatDisplayDate(now);
+          renderStaffHubTab();
+        });
+        document.getElementById("staffGraphAllBtn").addEventListener("click", () => {
+          document.getElementById("staffGraphFromInput").value = "";
+          document.getElementById("staffGraphToInput").value = "";
+          renderStaffHubTab();
         });
 
         // Settings, Google Drive Two-Way Sync, JSON Backup & Portable HTML Export
@@ -5353,6 +6198,9 @@
 
       function init() {
         loadState();
+        if (syncTodayStaffDailyWagesToExpenses()) {
+          saveState(true);
+        }
         updateNetworkStatusUI();
         function updateClock() {
           const el = document.getElementById("headerDateText");
