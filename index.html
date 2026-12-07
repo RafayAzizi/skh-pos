@@ -543,6 +543,359 @@
       #printArea { width: 75mm !important; max-width: 75mm !important; margin: 0 !important; padding: 0 !important; border: none !important; }
       .est-receipt-pre { width: 75mm !important; max-width: 75mm !important; font-size: 11.5px !important; line-height: 1.28 !important; font-weight: 700 !important; color: #000000 !important; }
     }
+
+    /* Full-Screen Category-Wise Store Notepad with Checkboxes & Custom Categories */
+    .store-notepad-screen {
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+    }
+
+    .np-amber-header {
+      background: linear-gradient(135deg, #c2590a 0%, #d97706 100%);
+      color: #ffffff;
+      border-radius: 16px;
+      padding: 13px 14px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      box-shadow: 0 8px 20px rgba(180, 83, 9, 0.24);
+    }
+
+    .np-header-pill {
+      background: rgba(15, 23, 42, 0.34);
+      color: #ffffff;
+      border: 1.5px solid rgba(255, 255, 255, 0.35);
+      border-radius: 11px;
+      padding: 9px 12px;
+      font-size: 0.78rem;
+      font-weight: 900;
+      letter-spacing: 0.4px;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      gap: 5px;
+      white-space: nowrap;
+      text-transform: uppercase;
+    }
+
+    .np-header-pill:hover { background: rgba(15, 23, 42, 0.5); }
+
+    .np-header-title {
+      font-size: 1.12rem;
+      font-weight: 900;
+      letter-spacing: 0.4px;
+      line-height: 1.15;
+      text-transform: uppercase;
+      color: #ffffff;
+      text-align: center;
+    }
+
+    .np-cat-bar-wrap {
+      display: flex;
+      align-items: center;
+      gap: 6px;
+      overflow-x: auto;
+      padding-bottom: 3px;
+    }
+
+    .np-cat-tabs {
+      display: flex;
+      align-items: center;
+      gap: 6px;
+      flex-wrap: wrap;
+      flex: 1;
+    }
+
+    .np-cat-pill {
+      background: #ffffff;
+      border: 1.5px solid #e2e8f0;
+      color: #1e293b;
+      border-radius: 11px;
+      padding: 9px 12px;
+      font-size: 0.74rem;
+      font-weight: 900;
+      letter-spacing: 0.2px;
+      text-transform: uppercase;
+      cursor: pointer;
+      text-align: center;
+      box-shadow: 0 2px 5px rgba(15, 23, 42, 0.04);
+      transition: background 0.15s ease, color 0.15s ease, border-color 0.15s ease;
+      white-space: nowrap;
+    }
+
+    .np-cat-pill.active {
+      background: #1e3a8a;
+      color: #ffffff;
+      border-color: #1e3a8a;
+      box-shadow: 0 4px 10px rgba(30, 58, 138, 0.24);
+    }
+
+    .np-new-cat-btn {
+      background: #0f766e;
+      color: #ffffff;
+      border: 1.5px solid #0f766e;
+      border-radius: 11px;
+      padding: 9px 12px;
+      font-size: 0.74rem;
+      font-weight: 900;
+      text-transform: uppercase;
+      cursor: pointer;
+      white-space: nowrap;
+      box-shadow: 0 2px 6px rgba(15, 118, 110, 0.22);
+    }
+
+    .np-new-cat-btn:hover { background: #115e59; }
+
+    .np-new-cat-box {
+      display: flex;
+      gap: 6px;
+      align-items: center;
+      background: #f0fdfa;
+      border: 1.5px solid #5eead4;
+      border-radius: 12px;
+      padding: 8px 10px;
+    }
+
+    .np-editor-card {
+      background: #ffffff;
+      border: 1px solid #e2e8f0;
+      border-radius: 16px;
+      padding: 14px;
+      box-shadow: var(--shadow);
+    }
+
+    .np-editor-top {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      margin-bottom: 10px;
+      flex-wrap: wrap;
+    }
+
+    .np-cat-heading {
+      font-size: 1rem;
+      font-weight: 900;
+      color: #1e3a8a;
+      text-transform: uppercase;
+      letter-spacing: 0.3px;
+    }
+
+    .np-cat-sub {
+      font-size: 0.76rem;
+      font-weight: 600;
+      color: var(--muted);
+    }
+
+    .np-bullet-btn {
+      background: #1e3a8a;
+      color: #ffffff;
+      border: none;
+      border-radius: 10px;
+      padding: 8px 11px;
+      font-size: 0.78rem;
+      font-weight: 900;
+      cursor: pointer;
+      white-space: nowrap;
+    }
+
+    .np-bullet-btn:hover { background: #172554; }
+
+    .np-add-item-row {
+      display: flex;
+      gap: 7px;
+      align-items: center;
+      margin-bottom: 10px;
+    }
+
+    .np-add-item-input {
+      flex: 1;
+      padding: 10px 12px;
+      border: 1.5px solid #93c5fd;
+      border-radius: 11px;
+      font-size: 0.94rem;
+      font-weight: 700;
+      background: #ffffff;
+      color: #0f172a;
+    }
+
+    .np-add-item-input:focus {
+      outline: none;
+      border-color: #1e3a8a;
+    }
+
+    .np-checklist-box {
+      min-height: 220px;
+      max-height: 360px;
+      overflow-y: auto;
+      padding: 10px 12px;
+      border: 1.5px solid #cbd5e1;
+      border-radius: 12px;
+      background: #fefce8;
+      display: flex;
+      flex-direction: column;
+      gap: 6px;
+    }
+
+    .np-check-row {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      padding: 7px 8px;
+      border-radius: 9px;
+      background: rgba(255, 255, 255, 0.75);
+      border: 1px solid #fde68a;
+      transition: opacity 0.15s ease, background 0.15s ease;
+    }
+
+    .np-check-row.checked {
+      opacity: 0.46;
+      background: rgba(241, 245, 249, 0.65);
+      border-color: #e2e8f0;
+    }
+
+    .np-checkbox {
+      width: 21px;
+      height: 21px;
+      accent-color: #1e3a8a;
+      cursor: pointer;
+      flex-shrink: 0;
+    }
+
+    .np-item-text-input {
+      flex: 1;
+      border: none;
+      background: transparent;
+      font-family: inherit;
+      font-size: 0.96rem;
+      font-weight: 700;
+      color: #0f172a;
+      padding: 2px 4px;
+      min-width: 0;
+    }
+
+    .np-item-text-input:focus {
+      outline: none;
+      background: #ffffff;
+      border-radius: 5px;
+    }
+
+    .np-check-row.checked .np-item-text-input {
+      text-decoration: line-through;
+      color: #64748b;
+    }
+
+    .np-row-del-btn {
+      background: none;
+      border: none;
+      color: #dc2626;
+      font-weight: 900;
+      font-size: 0.9rem;
+      cursor: pointer;
+      padding: 3px 6px;
+      opacity: 0.75;
+    }
+
+    .np-row-del-btn:hover { opacity: 1; }
+
+    .np-meta-bar {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      font-size: 0.8rem;
+      font-weight: 800;
+      color: #475569;
+      margin: 8px 2px 12px;
+    }
+
+    .np-saved-status {
+      color: #15803d;
+      font-weight: 900;
+    }
+
+    .np-action-row {
+      display: grid;
+      grid-template-columns: 1fr 1fr 1.15fr;
+      gap: 8px;
+      margin-bottom: 10px;
+    }
+
+    .np-clear-btn {
+      background: #dc2626;
+      color: #ffffff;
+      border: none;
+      border-radius: 12px;
+      padding: 12px 8px;
+      font-size: 0.82rem;
+      font-weight: 900;
+      text-transform: uppercase;
+      cursor: pointer;
+    }
+
+    .np-clear-checked-btn {
+      background: #d97706;
+      color: #ffffff;
+      border: none;
+      border-radius: 12px;
+      padding: 12px 8px;
+      font-size: 0.82rem;
+      font-weight: 900;
+      text-transform: uppercase;
+      cursor: pointer;
+    }
+
+    .np-save-btn {
+      background: #16a34a;
+      color: #ffffff;
+      border: none;
+      border-radius: 12px;
+      padding: 12px 8px;
+      font-size: 0.84rem;
+      font-weight: 900;
+      text-transform: uppercase;
+      cursor: pointer;
+    }
+
+    .np-wa-share-row {
+      display: flex;
+      gap: 8px;
+      align-items: center;
+      background: #ecfdf5;
+      border: 1.5px solid #6ee7b7;
+      border-radius: 12px;
+      padding: 8px;
+    }
+
+    .np-wa-vendor-sel {
+      flex: 1;
+      min-width: 120px;
+      padding: 9px 9px;
+      border: 1px solid #a7f3d0;
+      border-radius: 9px;
+      font-size: 0.82rem;
+      font-weight: 800;
+      background: #ffffff;
+      color: #065f46;
+    }
+
+    .np-wa-btn {
+      background: #15803d;
+      color: #ffffff;
+      border: none;
+      border-radius: 10px;
+      padding: 10px 14px;
+      font-size: 0.84rem;
+      font-weight: 900;
+      cursor: pointer;
+      white-space: nowrap;
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+    }
+
+    .np-wa-btn:hover { background: #166534; }
   </style>
 </head>
 <body>
@@ -1456,32 +1809,75 @@
     </section>
   </main>
 
-  <div id="toastBanner" class="toast hidden"></div>
+    <!-- =====================================================================
+         STORE NOTEPAD WORKSPACE (Matches notes demo.jpeg + Category Lists & WhatsApp Share)
+         ===================================================================== -->
+    <section id="storeNotepadSection" class="store-notepad-screen hidden">
+      <div class="np-amber-header">
+        <button type="button" class="np-header-pill" id="npBackHomeBtn">← HOME</button>
+        <div class="np-header-title" style="white-space:nowrap;">📝 STORE NOTEPAD</div>
+        <button type="button" class="np-header-pill" id="npHeaderBeepBtn">🔊 BEEP ON</button>
+      </div>
 
-  <!-- Web Speech Voice-Typing Shop & Out-of-Stock Notepad Modal -->
-  <div class="modal-backdrop hidden" id="shopNotepadModal">
-    <div class="modal-box" style="max-width:450px;">
-      <div class="modal-header">
-        <div>
-          <div class="modal-title" style="color:#b45309;">📝 Out-of-Stock &amp; Shop Notes</div>
-          <div style="font-size:0.74rem; color:var(--muted); font-weight:700;">Tap Mic and speak item — auto-types and moves to next line.</div>
+      <!-- Category Tabs + `+ NEW` + `🗑 DEL CAT` -->
+      <div class="np-cat-bar-wrap">
+        <div class="np-cat-tabs" id="npCategoryTabsContainer" role="tablist"></div>
+        <button type="button" class="np-new-cat-btn" id="npOpenNewCatBtn" title="Create a new notes category">+ NEW</button>
+        <button type="button" class="mini-btn del" id="npDeleteCatBtn" style="padding:9px 11px; border-radius:11px; font-size:0.74rem; font-weight:900; white-space:nowrap;" title="Delete current category">🗑 DEL CAT</button>
+      </div>
+
+      <!-- Inline Create New Category Bar -->
+      <div id="npNewCatFormBox" class="np-new-cat-box hidden">
+        <input type="text" id="npNewCatNameInput" class="form-control" placeholder="New category name (e.g. Bangles, Cosmetics)..." style="flex:1; padding:8px 10px;" />
+        <button type="button" id="npSaveNewCatBtn" class="btn-primary" style="padding:8px 14px; background:#0f766e;">Add</button>
+        <button type="button" id="npCancelNewCatBtn" class="close-btn" style="padding:8px 10px;">✕</button>
+      </div>
+
+      <div class="np-editor-card">
+        <div class="np-editor-top">
+          <div>
+            <div style="display:flex; align-items:center; gap:8px; flex-wrap:wrap;">
+              <div class="np-cat-heading" id="npActiveCatTitle">GENERAL NOTES</div>
+            </div>
+            <div class="np-cat-sub" id="npSavedSubHint">Check off items you don't need • Tap SAVE NOTE to commit</div>
+          </div>
         </div>
-        <button type="button" class="close-btn" id="closeShopNotepadBtn">✕</button>
+
+        <div id="notepadVoiceStatus" style="font-size:0.76rem; font-weight:800; color:#b45309; margin-bottom:6px;"></div>
+
+        <!-- Quick Add Item Bar: Input + `+` Button + `🎤 Mic` Button right beside `+` -->
+        <form id="npQuickAddItemForm" class="np-add-item-row">
+          <input type="text" id="npQuickAddItemInput" class="np-add-item-input" placeholder="Add item for General..." />
+          <button type="submit" class="np-bullet-btn" style="padding:10px 14px; font-size:1rem;" title="Add item">+</button>
+          <button type="button" class="np-bullet-btn" id="npVoiceMicBtn" style="background:#dc2626; padding:10px 12px;" title="Speak item">🎤 Mic</button>
+        </form>
+
+        <!-- Interactive Checklist Container (Checked items get crossed-through & dimmed) -->
+        <div id="npChecklistContainer" class="np-checklist-box"></div>
+
+        <div class="np-meta-bar">
+          <span id="npCharLineCount">0 items • 0 checked</span>
+          <span class="np-saved-status" id="npSavedIndicator">✓ Saved</span>
+        </div>
+
+        <div class="np-action-row">
+          <button type="button" class="np-clear-btn" id="notepadClearBtn">CLEAR ALL</button>
+          <button type="button" class="np-clear-checked-btn" id="notepadClearCheckedBtn">DELETE CHECKED</button>
+          <button type="button" class="np-save-btn" id="notepadSaveBtn">💾 SAVE NOTE</button>
+        </div>
+
+        <!-- Direct WhatsApp Order Share: Saved Vendor Dropdown + Manual Mobile Number -->
+        <div class="np-wa-share-row" style="flex-wrap:wrap;">
+          <select id="npVendorSelect" class="np-wa-vendor-sel" style="flex:1; min-width:140px;" title="Select Saved Vendor">
+            <option value="">Saved Vendor (Optional)</option>
+          </select>
+          <input type="tel" id="npManualPhoneInput" class="np-wa-vendor-sel" style="flex:1; min-width:140px;" maxlength="10" inputmode="numeric" placeholder="Or Type 10-Digit Mobile..." title="Type mobile number manually" />
+          <button type="button" class="np-wa-btn" id="npWhatsAppShareBtn">💬 Share on WhatsApp</button>
+        </div>
       </div>
-      <div style="display:flex; gap:8px; margin-bottom:8px;">
-        <button type="button" id="notepadVoiceMicBtn" style="flex:1; background:linear-gradient(135deg, #dc2626 0%, #b91c1c 100%); color:#ffffff; border:none; border-radius:10px; padding:10px 12px; font-size:0.88rem; font-weight:900; cursor:pointer; display:inline-flex; align-items:center; justify-content:center; gap:6px;">
-          <span>🎤</span><span id="notepadMicBtnText">Tap Mic to Speak</span>
-        </button>
-        <button type="button" id="notepadNewLineBtn" class="btn-secondary" style="padding:10px 12px;">↵ Next Line</button>
-      </div>
-      <div id="notepadVoiceStatus" style="font-size:0.76rem; font-weight:800; color:#b45309; margin-bottom:6px; min-height:16px;"></div>
-      <textarea id="shopNotepadTextarea" rows="8" class="form-control" placeholder="Tap Mic to speak or type out-of-stock items..." style="background:#fffbeb; border-color:#fcd34d; margin-bottom:10px; line-height:1.5;"></textarea>
-      <div style="display:flex; gap:8px;">
-        <button type="button" id="notepadClearBtn" class="mini-btn del" style="padding:10px;">Clear</button>
-        <button type="button" id="notepadSaveBtn" class="btn-primary" style="flex:1; background:#059669;">💾 Save Notes</button>
-      </div>
-    </div>
-  </div>
+    </section>
+
+  <div id="toastBanner" class="toast hidden"></div>
 
   <!-- View / Edit Saved Bill Calculations Modal -->
   <div class="modal-backdrop hidden" id="editSavedBillModal">
@@ -1708,6 +2104,7 @@
           lastCloudSyncAt: 0,
           updatedAt: 0,
           settingsUpdatedAt: 0,
+          notesUpdatedAt: 0,
           retentionYears: DEFAULT_RETENTION_YEARS,
           retentionDays: DEFAULT_RETENTION_YEARS * 365,
           staff: DEFAULT_STAFF.map((s) => ({ ...s })),
@@ -1717,6 +2114,15 @@
           vendorEntries: [],
           accountsLedger: [],
           shopNotepad: "",
+          noteCategories: ["General", "To Do", "Jewellery", "Decoration", "Watches"],
+          deletedNoteCategories: [],
+          categoryNotes: {
+            "General": "",
+            "To Do": "",
+            "Jewellery": "",
+            "Decoration": "",
+            "Watches": ""
+          },
           attendanceLog: {},
           dailySales: {},
           monthlyCom: {},
@@ -1950,6 +2356,7 @@
         fresh.lastCloudSyncAt = Number(rawObj.lastCloudSyncAt || 0);
         fresh.updatedAt = Number(rawObj.updatedAt || 0);
         fresh.settingsUpdatedAt = Number(rawObj.settingsUpdatedAt || 0);
+        fresh.notesUpdatedAt = Number(rawObj.notesUpdatedAt || 0);
         if (Array.isArray(rawObj.deletedBillIds)) fresh.deletedBillIds = rawObj.deletedBillIds.filter((x) => typeof x === "string");
         if (Array.isArray(rawObj.staff) && rawObj.staff.length > 0) {
           fresh.staff = rawObj.staff.map((it, idx) => {
@@ -1993,6 +2400,35 @@
         if (Array.isArray(rawObj.vendorEntries)) fresh.vendorEntries = rawObj.vendorEntries;
         if (Array.isArray(rawObj.accountsLedger)) fresh.accountsLedger = rawObj.accountsLedger;
         if (typeof rawObj.shopNotepad === "string") fresh.shopNotepad = rawObj.shopNotepad;
+        const delCatsList = Array.isArray(rawObj.deletedNoteCategories)
+          ? rawObj.deletedNoteCategories.filter((c) => typeof c === "string" && c.trim() !== "")
+          : [];
+        fresh.deletedNoteCategories = Array.from(new Set(delCatsList));
+        const delCatsLower = new Set(fresh.deletedNoteCategories.map((c) => c.toLowerCase()));
+
+        const hasSavedCats = Array.isArray(rawObj.noteCategories);
+        const baseCats = hasSavedCats
+          ? rawObj.noteCategories.filter((c) => typeof c === "string" && c.trim() !== "")
+          : ["General", "To Do", "Jewellery", "Decoration", "Watches"];
+        const mergedCatSet = new Set();
+        baseCats.forEach((c) => {
+          if (!delCatsLower.has(c.trim().toLowerCase())) mergedCatSet.add(c.trim());
+        });
+        if (rawObj.categoryNotes && typeof rawObj.categoryNotes === "object") {
+          Object.keys(rawObj.categoryNotes).forEach((k) => {
+            const cleanK = String(k || "").trim();
+            if (cleanK && !delCatsLower.has(cleanK.toLowerCase())) mergedCatSet.add(cleanK);
+          });
+        }
+        fresh.noteCategories = Array.from(mergedCatSet);
+        fresh.categoryNotes = {};
+        fresh.noteCategories.forEach((cat) => {
+          fresh.categoryNotes[cat] = (rawObj.categoryNotes && typeof rawObj.categoryNotes[cat] === "string")
+            ? rawObj.categoryNotes[cat] : "";
+        });
+        if (fresh.noteCategories.includes("General") && !fresh.categoryNotes["General"] && fresh.shopNotepad) {
+          fresh.categoryNotes["General"] = fresh.shopNotepad;
+        }
         if (rawObj.attendanceLog && typeof rawObj.attendanceLog === "object") fresh.attendanceLog = rawObj.attendanceLog;
         if (rawObj.heldBills && typeof rawObj.heldBills === "object") fresh.heldBills = rawObj.heldBills;
         if (Array.isArray(rawObj.savedBills)) fresh.savedBills = rawObj.savedBills;
@@ -2116,8 +2552,29 @@
         (localSt.accountsLedger || []).forEach((e) => { if (e && e.id && !deletedSet.has(e.id)) accMap.set(e.id, e); });
         merged.accountsLedger = Array.from(accMap.values());
 
-        merged.shopNotepad = (Number(cloudSt.updatedAt || 0) > Number(localSt.updatedAt || 0) && cloudSt.shopNotepad)
-          ? cloudSt.shopNotepad : (localSt.shopNotepad || cloudSt.shopNotepad || "");
+        const locNoteTs = Number(localSt.notesUpdatedAt || 0);
+        const cldNoteTs = Number(cloudSt.notesUpdatedAt || 0);
+        const useCloudNotes = cldNoteTs > locNoteTs;
+        merged.notesUpdatedAt = Math.max(locNoteTs, cldNoteTs);
+
+        const activeDeletedCats = useCloudNotes
+          ? (cloudSt.deletedNoteCategories || [])
+          : (localSt.deletedNoteCategories || []);
+        merged.deletedNoteCategories = Array.from(new Set(activeDeletedCats));
+        const delCatSet = new Set(merged.deletedNoteCategories.map((c) => c.toLowerCase()));
+
+        const rawUnion = useCloudNotes
+          ? [...(cloudSt.noteCategories || []), ...(localSt.noteCategories || [])]
+          : [...(localSt.noteCategories || []), ...(cloudSt.noteCategories || [])];
+        const catUnion = Array.from(new Set(rawUnion.filter((c) => c && !delCatSet.has(c.toLowerCase()))));
+        merged.noteCategories = catUnion;
+        merged.categoryNotes = {};
+        catUnion.forEach((cat) => {
+          const cVal = (cloudSt.categoryNotes && typeof cloudSt.categoryNotes[cat] === "string") ? cloudSt.categoryNotes[cat] : "";
+          const lVal = (localSt.categoryNotes && typeof localSt.categoryNotes[cat] === "string") ? localSt.categoryNotes[cat] : "";
+          merged.categoryNotes[cat] = useCloudNotes ? cVal : lVal;
+        });
+        merged.shopNotepad = merged.categoryNotes["General"] || "";
 
         const mergedAttLog = {};
         const allStaffIds = new Set([...Object.keys((cloudSt && cloudSt.attendanceLog) || {}), ...Object.keys((localSt && localSt.attendanceLog) || {})]);
@@ -2613,8 +3070,14 @@
 
         const noteBadge = document.getElementById("frontNotepadBadgeLabel");
         if (noteBadge) {
-          const lines = (state.shopNotepad || "").split("\n").map((x) => x.trim()).filter(Boolean).length;
-          noteBadge.textContent = lines > 0 ? `NOTES (${lines})` : "NOTEPAD";
+          const cn = state.categoryNotes || {};
+          const cats = state.noteCategories || ["General", "To Do", "Jewellery", "Decoration", "Watches"];
+          const activeCount = cats.reduce((acc, cat) => {
+            const txt = cn[cat] || (cat === "General" ? (state.shopNotepad || "") : "");
+            const lines = txt.split("\n").map((x) => x.trim()).filter((l) => l && !l.startsWith("[x] "));
+            return acc + lines.length;
+          }, 0);
+          noteBadge.textContent = activeCount > 0 ? `NOTES (${activeCount})` : "NOTEPAD";
         }
 
         grid.innerHTML = state.staff
@@ -2732,13 +3195,17 @@
         });
       }
 
+      let storeNotepadOpen = false;
       function showFrontScreen() {
-        activeStaffId = null; activeOtherShopId = null; managerDashboardOpen = false;
+        if (typeof discardUnsavedDraftIfAny === 'function') discardUnsavedDraftIfAny();
+        activeStaffId = null; activeOtherShopId = null; managerDashboardOpen = false; storeNotepadOpen = false;
         calcExpr = ""; currentItems = []; discountType = "flat"; discountValue = 0; pendingPreviewActive = false;
         renderHeaderBusinessName();
         document.getElementById("posWorkspace").classList.add("hidden");
         document.getElementById("otherShopWorkspace").classList.add("hidden");
         document.getElementById("managerDashboardSection").classList.add("hidden");
+        const npSec = document.getElementById("storeNotepadSection");
+        if (npSec) npSec.classList.add("hidden");
         document.getElementById("backToStaffBtn").classList.add("hidden");
         document.getElementById("frontScreenSection").classList.remove("hidden");
         switchHomeTab(activeHomeTab);
@@ -3693,12 +4160,11 @@
           if (!document.getElementById("printModal").classList.contains("hidden")) { document.getElementById("printModal").classList.add("hidden"); pendingPreviewActive = false; return; }
           if (!document.getElementById("editSavedBillModal").classList.contains("hidden")) { document.getElementById("editSavedBillModal").classList.add("hidden"); return; }
           if (!document.getElementById("upiQrModal").classList.contains("hidden")) { document.getElementById("upiQrModal").classList.add("hidden"); return; }
-          if (!document.getElementById("shopNotepadModal").classList.contains("hidden")) { document.getElementById("shopNotepadModal").classList.add("hidden"); return; }
           if (!document.getElementById("managerLockModal").classList.contains("hidden")) { closeManagerLockModal(); return; }
           if (!document.getElementById("staffLoginModal").classList.contains("hidden")) { closeStaffLoginModal(); return; }
 
           if (activeStaffId) { requestLeaveStaffScreen(); return; }
-          if (activeOtherShopId || managerDashboardOpen) { showFrontScreen(); return; }
+          if (activeOtherShopId || managerDashboardOpen || storeNotepadOpen) { showFrontScreen(); return; }
 
           openExitConfirmation("Exit Shanti Kangan Hall POS?", "Are you sure you want to exit the app?", performAppExit, "Yes, Exit");
         });
@@ -3920,81 +4386,516 @@
           showToast("Bill deleted ✓");
         });
 
-        // Web Speech Voice-Typing Notepad events
+        // Store Notepad Screen:
+        // - Draft buffer in memory (`draftCatItems`) so clearing/editing without clicking SAVE NOTE reverts if you leave or reload!
+        // - Clicking SAVE NOTE (or sharing to WhatsApp) commits the draft permanently to state, IndexedDB & Google Drive.
+        // - Any category (including old ones like Watches, Jewellery, Decoration, To Do, General) can be deleted and recreated anytime.
+        let activeNotepadCategory = "General";
+        let draftCatItems = null;
+        let hasUnsavedNoteDraft = false;
         let activeSpeechRec = null;
         let isVoiceListening = false;
 
-        function placeNotepadCursorOnNewLine() {
-          const ta = document.getElementById("shopNotepadTextarea");
-          if (!ta) return;
-          const val = ta.value || "";
-          if (val.length > 0 && !val.endsWith("\n")) ta.value = val + "\n";
-          ta.focus();
-          ta.selectionStart = ta.value.length;
-          ta.selectionEnd = ta.value.length;
-          ta.scrollTop = ta.scrollHeight;
+        function ensureCategoryNotesObj() {
+          if (!Array.isArray(state.noteCategories)) {
+            state.noteCategories = [];
+          }
+          if (!Array.isArray(state.deletedNoteCategories)) {
+            state.deletedNoteCategories = [];
+          }
+          if (!state.categoryNotes || typeof state.categoryNotes !== "object") {
+            state.categoryNotes = {};
+          }
+          state.noteCategories.forEach((c) => {
+            if (typeof state.categoryNotes[c] !== "string") state.categoryNotes[c] = "";
+          });
+        }
+
+        function parseNoteItems(rawStr) {
+          return String(rawStr || "")
+            .split("\n")
+            .map((line) => line.trim())
+            .filter((line) => line !== "")
+            .map((line) => {
+              if (line.startsWith("[x] ")) {
+                return { checked: true, text: line.slice(4).trim() };
+              }
+              if (line.startsWith("• ")) {
+                return { checked: false, text: line.slice(2).trim() };
+              }
+              return { checked: false, text: line };
+            });
+        }
+
+        function serializeNoteItems(itemsArr) {
+          return (itemsArr || [])
+            .map((it) => {
+              const clean = String(it.text || "").trim();
+              if (!clean) return "";
+              return it.checked ? `[x] ${clean}` : `• ${clean}`;
+            })
+            .filter(Boolean)
+            .join("\n");
+        }
+
+        function getCommittedCatItems(catName) {
+          ensureCategoryNotesObj();
+          const targetCat = catName || activeNotepadCategory;
+          return parseNoteItems(state.categoryNotes[targetCat] || "");
+        }
+
+        function getActiveDraftItems() {
+          if (Array.isArray(draftCatItems)) {
+            return draftCatItems;
+          }
+          draftCatItems = getCommittedCatItems(activeNotepadCategory).map((x) => ({ ...x }));
+          return draftCatItems;
+        }
+
+        function markDraftDirtyUI() {
+          hasUnsavedNoteDraft = true;
+          const savedEl = document.getElementById("npSavedIndicator");
+          if (savedEl) {
+            savedEl.textContent = "Unsaved (Tap SAVE NOTE)";
+            savedEl.style.color = "#b45309";
+          }
+        }
+
+        function markDraftSavedUI() {
+          hasUnsavedNoteDraft = false;
+          const savedEl = document.getElementById("npSavedIndicator");
+          if (savedEl) {
+            savedEl.textContent = "✓ Saved";
+            savedEl.style.color = "#15803d";
+          }
+        }
+
+        function commitDraftToStorage(pushCloudNow) {
+          ensureCategoryNotesObj();
+          const itemsToSave = getActiveDraftItems().map((x) => ({ ...x }));
+          const serialized = serializeNoteItems(itemsToSave);
+          if (activeNotepadCategory) {
+            state.categoryNotes[activeNotepadCategory] = serialized;
+            if (activeNotepadCategory === "General") state.shopNotepad = serialized;
+          }
+          state.notesUpdatedAt = Date.now();
+          draftCatItems = itemsToSave;
+          saveState();
+          markDraftSavedUI();
+          if (pushCloudNow && state.cloudSyncUrl && state.cloudSyncUrl.trim()) {
+            syncWithGoogleDrive(false, true);
+          }
+        }
+
+        function discardUnsavedDraftIfAny() {
+          draftCatItems = null;
+          markDraftSavedUI();
+        }
+
+        function renderNotepadCategoryPills() {
+          ensureCategoryNotesObj();
+          const container = document.getElementById("npCategoryTabsContainer");
+          if (!container) return;
+          if (state.noteCategories.length === 0) {
+            container.innerHTML = `<span style="font-size:0.78rem; font-weight:700; color:var(--muted);">No categories — tap + NEW to create one</span>`;
+            return;
+          }
+          container.innerHTML = state.noteCategories
+            .map((cat) => {
+              const isAct = cat === activeNotepadCategory;
+              return `<button type="button" class="np-cat-pill ${isAct ? "active" : ""}" data-np-cat="${escapeHtml(cat)}">${escapeHtml(cat)}</button>`;
+            })
+            .join("");
+
+          container.querySelectorAll("[data-np-cat]").forEach((btn) => {
+            btn.addEventListener("click", () => {
+              stopNotepadVoice();
+              selectNotepadCategory(btn.getAttribute("data-np-cat"));
+            });
+          });
+        }
+
+        function renderChecklistItems() {
+          const listEl = document.getElementById("npChecklistContainer");
+          const statEl = document.getElementById("npCharLineCount");
+          const heading = document.getElementById("npActiveCatTitle");
+          const delCatBtn = document.getElementById("npDeleteCatBtn");
+          if (!listEl) return;
+
+          if (!activeNotepadCategory || !state.noteCategories.includes(activeNotepadCategory)) {
+            if (heading) heading.textContent = "NO CATEGORY SELECTED";
+            if (delCatBtn) delCatBtn.classList.add("hidden");
+            if (statEl) statEl.textContent = "0 items • 0 checked";
+            listEl.innerHTML = `<div class="empty-bill" style="padding:28px 12px;">Tap <strong>+ NEW</strong> above to create a notes category.</div>`;
+            return;
+          }
+
+          if (heading) heading.textContent = `${activeNotepadCategory.toUpperCase()} NOTES`;
+          if (delCatBtn) delCatBtn.classList.remove("hidden");
+
+          const items = getActiveDraftItems();
+          const checkedCount = items.filter((x) => x.checked).length;
+          if (statEl) {
+            statEl.textContent = `${items.length} ${items.length === 1 ? "item" : "items"} • ${checkedCount} checked`;
+          }
+
+          if (items.length === 0) {
+            listEl.innerHTML = `<div class="empty-bill" style="padding:28px 12px;">No items in ${escapeHtml(activeNotepadCategory)} yet. Type above or tap Mic to add.</div>`;
+            return;
+          }
+
+          listEl.innerHTML = items
+            .map(
+              (item, idx) => `
+              <div class="np-check-row ${item.checked ? "checked" : ""}" data-np-row="${idx}">
+                <input type="checkbox" class="np-checkbox" data-np-chk="${idx}" ${item.checked ? "checked" : ""} title="Check off item" />
+                <input type="text" class="np-item-text-input" data-np-txt="${idx}" value="${escapeHtml(item.text)}" />
+                <button type="button" class="np-row-del-btn" data-np-del="${idx}" title="Delete line">✕</button>
+              </div>`
+            )
+            .join("");
+
+          listEl.querySelectorAll("[data-np-chk]").forEach((chk) => {
+            chk.addEventListener("change", () => {
+              const i = Number(chk.getAttribute("data-np-chk"));
+              const cur = getActiveDraftItems();
+              if (!cur[i]) return;
+              cur[i].checked = chk.checked;
+              markDraftDirtyUI();
+              renderChecklistItems();
+            });
+          });
+
+          listEl.querySelectorAll("[data-np-txt]").forEach((inp) => {
+            inp.addEventListener("change", () => {
+              const i = Number(inp.getAttribute("data-np-txt"));
+              const cur = getActiveDraftItems();
+              if (!cur[i]) return;
+              const newVal = inp.value.trim();
+              if (!newVal) {
+                cur.splice(i, 1);
+              } else {
+                cur[i].text = newVal;
+              }
+              markDraftDirtyUI();
+              renderChecklistItems();
+            });
+            inp.addEventListener("keydown", (e) => {
+              if (e.key === "Enter") {
+                e.preventDefault();
+                inp.blur();
+                const qInp = document.getElementById("npQuickAddItemInput");
+                if (qInp) qInp.focus();
+              }
+            });
+          });
+
+          listEl.querySelectorAll("[data-np-del]").forEach((btn) => {
+            btn.addEventListener("click", () => {
+              const i = Number(btn.getAttribute("data-np-del"));
+              const cur = getActiveDraftItems();
+              cur.splice(i, 1);
+              markDraftDirtyUI();
+              renderChecklistItems();
+            });
+          });
+        }
+
+        function populateNotepadVendorDropdown() {
+          const sel = document.getElementById("npVendorSelect");
+          if (!sel) return;
+          const vendors = state.vendors || [];
+          const matching = vendors.filter((v) => (v.category || "").toLowerCase() === (activeNotepadCategory || "").toLowerCase());
+          const others = vendors.filter((v) => (v.category || "").toLowerCase() !== (activeNotepadCategory || "").toLowerCase());
+
+          let opts = `<option value="">Send to Vendor (Choose in WhatsApp)</option>`;
+          matching.forEach((v) => {
+            opts += `<option value="${escapeHtml(v.id)}">★ ${escapeHtml(v.name)} (${escapeHtml(v.category || "General")})</option>`;
+          });
+          others.forEach((v) => {
+            opts += `<option value="${escapeHtml(v.id)}">${escapeHtml(v.name)} (${escapeHtml(v.category || "General")})</option>`;
+          });
+          sel.innerHTML = opts;
+          if (matching.length > 0) sel.value = matching[0].id;
+        }
+
+        function selectNotepadCategory(catName) {
+          ensureCategoryNotesObj();
+          // Switching categories discards un-saved draft edits so un-saved clears revert cleanly
+          draftCatItems = null;
+          markDraftSavedUI();
+          activeNotepadCategory = state.noteCategories.includes(catName) ? catName : (state.noteCategories[0] || "");
+          renderNotepadCategoryPills();
+
+          const qInp = document.getElementById("npQuickAddItemInput");
+          if (qInp) {
+            qInp.placeholder = activeNotepadCategory === "To Do"
+              ? "Add personal task or reminder..."
+              : activeNotepadCategory ? `Add item for ${activeNotepadCategory}...` : "Create a category first...";
+          }
+
+          populateNotepadVendorDropdown();
+          renderChecklistItems();
+        }
+
+        function syncNpHeaderBeepBtn() {
+          const btn = document.getElementById("npHeaderBeepBtn");
+          if (btn) btn.textContent = calcBeepEnabled ? "🔊 BEEP ON" : "🔇 BEEP OFF";
+        }
+
+        function openStoreNotepadScreen() {
+          activeStaffId = null;
+          activeOtherShopId = null;
+          managerDashboardOpen = false;
+          storeNotepadOpen = true;
+          draftCatItems = null;
+          stopNotepadVoice();
+          syncNpHeaderBeepBtn();
+          setTopbarMode("manager");
+          document.getElementById("frontScreenSection").classList.add("hidden");
+          document.getElementById("posWorkspace").classList.add("hidden");
+          document.getElementById("otherShopWorkspace").classList.add("hidden");
+          document.getElementById("managerDashboardSection").classList.add("hidden");
+          document.getElementById("npNewCatFormBox").classList.add("hidden");
+          document.getElementById("storeNotepadSection").classList.remove("hidden");
+          ensureCategoryNotesObj();
+          const targetCat = state.noteCategories.includes(activeNotepadCategory) ? activeNotepadCategory : (state.noteCategories[0] || "");
+          selectNotepadCategory(targetCat);
         }
 
         function stopNotepadVoice() {
           isVoiceListening = false;
-          const btn = document.getElementById("notepadVoiceMicBtn");
-          const lbl = document.getElementById("notepadMicBtnText");
-          if (btn) btn.style.background = "linear-gradient(135deg, #dc2626 0%, #b91c1c 100%)";
-          if (lbl) lbl.textContent = "Tap Mic to Speak";
+          const btn = document.getElementById("npVoiceMicBtn");
+          if (btn) { btn.style.background = "#dc2626"; btn.textContent = "🎤 Mic"; }
           if (activeSpeechRec) { try { activeSpeechRec.stop(); } catch (err) {} activeSpeechRec = null; }
         }
 
-        document.getElementById("openShopNotepadBtn").addEventListener("click", () => {
-          document.getElementById("shopNotepadTextarea").value = state.shopNotepad || "";
-          document.getElementById("notepadVoiceStatus").textContent = "";
-          stopNotepadVoice();
-          document.getElementById("shopNotepadModal").classList.remove("hidden");
-          setTimeout(placeNotepadCursorOnNewLine, 50);
+        document.getElementById("openShopNotepadBtn").addEventListener("click", openStoreNotepadScreen);
+        document.getElementById("npBackHomeBtn").addEventListener("click", () => {
+          // Discard un-saved draft edits (such as CLEAR ALL without SAVE NOTE) when returning Home
+          discardUnsavedDraftIfAny();
+          showFrontScreen();
         });
-        document.getElementById("closeShopNotepadBtn").addEventListener("click", () => { stopNotepadVoice(); document.getElementById("shopNotepadModal").classList.add("hidden"); });
-        document.getElementById("notepadNewLineBtn").addEventListener("click", placeNotepadCursorOnNewLine);
-        document.getElementById("notepadClearBtn").addEventListener("click", () => { document.getElementById("shopNotepadTextarea").value = ""; state.shopNotepad = ""; saveState(); renderFrontScreen(); });
+        document.getElementById("npHeaderBeepBtn").addEventListener("click", () => {
+          calcBeepEnabled = !calcBeepEnabled;
+          try { window.localStorage.setItem(BEEP_PREF_KEY, calcBeepEnabled ? "1" : "0"); } catch (err) {}
+          updateBeepButtonUI();
+          syncNpHeaderBeepBtn();
+          if (calcBeepEnabled) playSoftCalcBeep("digit");
+          showToast(calcBeepEnabled ? "Beep sound ON" : "Beep sound OFF");
+        });
+
+        // Create New Category Button & Form
+        document.getElementById("npOpenNewCatBtn").addEventListener("click", () => {
+          const box = document.getElementById("npNewCatFormBox");
+          const inp = document.getElementById("npNewCatNameInput");
+          box.classList.toggle("hidden");
+          if (!box.classList.contains("hidden") && inp) {
+            inp.value = "";
+            setTimeout(() => inp.focus(), 30);
+          }
+        });
+        document.getElementById("npCancelNewCatBtn").addEventListener("click", () => {
+          document.getElementById("npNewCatFormBox").classList.add("hidden");
+        });
+        document.getElementById("npSaveNewCatBtn").addEventListener("click", () => {
+          const inp = document.getElementById("npNewCatNameInput");
+          const rawName = (inp ? inp.value : "").trim();
+          if (!rawName) { showToast("Enter a category name"); return; }
+          ensureCategoryNotesObj();
+          const existing = state.noteCategories.find((c) => c.toLowerCase() === rawName.toLowerCase());
+          if (existing) {
+            document.getElementById("npNewCatFormBox").classList.add("hidden");
+            selectNotepadCategory(existing);
+            showToast(`Switched to "${existing}"`);
+            return;
+          }
+          state.deletedNoteCategories = (state.deletedNoteCategories || []).filter(
+            (c) => c.toLowerCase() !== rawName.toLowerCase()
+          );
+          state.noteCategories.push(rawName);
+          state.categoryNotes[rawName] = "";
+          state.notesUpdatedAt = Date.now();
+          saveState(true);
+          if (state.cloudSyncUrl && state.cloudSyncUrl.trim()) {
+            syncWithGoogleDrive(false, true);
+          }
+          document.getElementById("npNewCatFormBox").classList.add("hidden");
+          selectNotepadCategory(rawName);
+          showToast(`Category "${rawName}" created ✓`);
+        });
+
+        // Delete ANY category with confirmation prompt and permanent removal across local & Google Drive
+        let pendingDeleteCategoryName = null;
+
+        function closeDeleteCategoryModal() {
+          pendingDeleteCategoryName = null;
+          document.getElementById("deleteCategoryConfirmModal").classList.add("hidden");
+        }
+
+        document.getElementById("npDeleteCatBtn").addEventListener("click", () => {
+          if (!activeNotepadCategory) { showToast("No category selected"); return; }
+          pendingDeleteCategoryName = activeNotepadCategory;
+          document.getElementById("deleteCategoryConfirmMsg").textContent =
+            `Are you sure you want to permanently delete the "${pendingDeleteCategoryName}" category and all its notes?`;
+          document.getElementById("deleteCategoryConfirmModal").classList.remove("hidden");
+        });
+
+        document.getElementById("cancelDeleteCatBtn").addEventListener("click", closeDeleteCategoryModal);
+
+        document.getElementById("confirmDeleteCatBtn").addEventListener("click", () => {
+          const delCat = pendingDeleteCategoryName;
+          closeDeleteCategoryModal();
+          if (!delCat) return;
+
+          ensureCategoryNotesObj();
+          if (!state.deletedNoteCategories.some((c) => c.toLowerCase() === delCat.toLowerCase())) {
+            state.deletedNoteCategories.push(delCat);
+          }
+          state.noteCategories = state.noteCategories.filter((c) => c.toLowerCase() !== delCat.toLowerCase());
+          if (state.categoryNotes && Object.prototype.hasOwnProperty.call(state.categoryNotes, delCat)) {
+            delete state.categoryNotes[delCat];
+          }
+          if (delCat === "General") state.shopNotepad = "";
+          state.notesUpdatedAt = Date.now();
+          state.settingsUpdatedAt = Date.now();
+          draftCatItems = null;
+          saveState(true);
+          if (state.cloudSyncUrl && state.cloudSyncUrl.trim()) {
+            syncWithGoogleDrive(false, true);
+          }
+          const nextCat = state.noteCategories[0] || "";
+          selectNotepadCategory(nextCat);
+          showToast(`Deleted category "${delCat}" ✓`);
+        });
+
+        // Add Item via Quick Add Input (`+` button)
+        document.getElementById("npQuickAddItemForm").addEventListener("submit", (e) => {
+          e.preventDefault();
+          if (!activeNotepadCategory) { showToast("Create a category first with + NEW"); return; }
+          const inp = document.getElementById("npQuickAddItemInput");
+          const txt = (inp ? inp.value : "").trim();
+          if (!txt) { if (inp) inp.focus(); return; }
+          const cur = getActiveDraftItems();
+          cur.push({ checked: false, text: txt });
+          markDraftDirtyUI();
+          if (inp) { inp.value = ""; inp.focus(); }
+          renderChecklistItems();
+        });
+
+        document.getElementById("notepadClearCheckedBtn").addEventListener("click", () => {
+          const cur = getActiveDraftItems();
+          const remaining = cur.filter((x) => !x.checked);
+          if (remaining.length === cur.length) {
+            showToast("No checked items to remove");
+            return;
+          }
+          draftCatItems = remaining;
+          markDraftDirtyUI();
+          renderChecklistItems();
+          showToast("Checked items removed from list (tap SAVE NOTE to save)");
+        });
+
+        // CLEAR ALL updates the draft on screen only; if you leave or reload WITHOUT clicking SAVE NOTE, original notes come back!
+        document.getElementById("notepadClearBtn").addEventListener("click", () => {
+          draftCatItems = [];
+          markDraftDirtyUI();
+          renderChecklistItems();
+          showToast("Cleared on screen — tap SAVE NOTE to confirm");
+        });
+
         document.getElementById("notepadSaveBtn").addEventListener("click", () => {
           stopNotepadVoice();
-          state.shopNotepad = document.getElementById("shopNotepadTextarea").value;
-          saveState(); renderFrontScreen();
-          document.getElementById("shopNotepadModal").classList.add("hidden");
-          showToast("Notes saved ✓");
+          commitDraftToStorage(true);
+          showToast(`${activeNotepadCategory} notes saved ✓`);
         });
-        document.getElementById("notepadVoiceMicBtn").addEventListener("click", () => {
+
+        const manualPhoneEl = document.getElementById("npManualPhoneInput");
+        if (manualPhoneEl) {
+          manualPhoneEl.addEventListener("input", () => {
+            manualPhoneEl.value = manualPhoneEl.value.replace(/\D/g, "").slice(0, 10);
+            if (manualPhoneEl.value.length > 0) {
+              const vSel = document.getElementById("npVendorSelect");
+              if (vSel) vSel.value = "";
+            }
+          });
+        }
+        document.getElementById("npVendorSelect").addEventListener("change", (e) => {
+          if (e.target.value && manualPhoneEl) manualPhoneEl.value = "";
+        });
+
+        document.getElementById("npWhatsAppShareBtn").addEventListener("click", () => {
+          commitDraftToStorage(true);
+          const activeItems = getActiveDraftItems().filter((x) => !x.checked);
+          if (activeItems.length === 0) {
+            showToast(`No unchecked items in ${activeNotepadCategory} to share`);
+            return;
+          }
+          const formattedList = activeItems.map((x) => `• ${x.text}`).join("\n");
+          const selVendorId = document.getElementById("npVendorSelect").value;
+          const vendorObj = (state.vendors || []).find((v) => v.id === selVendorId);
+          const manualDigits = manualPhoneEl ? manualPhoneEl.value.replace(/\D/g, "") : "";
+
+          if (manualDigits.length > 0 && manualDigits.length !== 10) {
+            showToast("Enter a valid 10-digit mobile number");
+            return;
+          }
+
+          const todayStr = formatDisplayDate(new Date());
+          const msgLines = [
+            `*Purchase Order List — ${state.businessName}*`,
+            `Category: *${activeNotepadCategory.toUpperCase()}*`,
+            `Date: ${todayStr}`,
+            vendorObj ? `To: *${vendorObj.name}*` : "",
+            `------------------------`,
+            formattedList,
+            `------------------------`,
+            `Please confirm availability & rate.`
+          ].filter(Boolean).join("\n");
+
+          const targetPhone = manualDigits.length === 10
+            ? manualDigits
+            : (vendorObj ? (vendorObj.phone || "").replace(/\D/g, "") : "");
+
+          const waUrl = targetPhone.length === 10
+            ? `https://wa.me/91${targetPhone}?text=${encodeURIComponent(msgLines)}`
+            : `https://wa.me/?text=${encodeURIComponent(msgLines)}`;
+
+          showToast(`Opening WhatsApp for ${activeNotepadCategory} list...`);
+          try { window.open(waUrl, "_blank"); } catch (err) {}
+        });
+
+        document.getElementById("npVoiceMicBtn").addEventListener("click", () => {
+          if (!activeNotepadCategory) { showToast("Create a category first with + NEW"); return; }
           if (isVoiceListening) { stopNotepadVoice(); return; }
           const SpeechRec = window.SpeechRecognition || window.webkitSpeechRecognition;
           const stEl = document.getElementById("notepadVoiceStatus");
           if (!SpeechRec) {
-            stEl.textContent = "Voice typing not supported in this browser — type directly below.";
-            placeNotepadCursorOnNewLine();
+            stEl.textContent = "Voice typing not supported in this browser — type directly above.";
             return;
           }
-          placeNotepadCursorOnNewLine();
           const rec = new SpeechRec();
           rec.lang = "en-IN";
           rec.interimResults = false;
           rec.maxAlternatives = 1;
           activeSpeechRec = rec;
           isVoiceListening = true;
-          document.getElementById("notepadVoiceMicBtn").style.background = "linear-gradient(135deg, #16a34a 0%, #15803d 100%)";
-          document.getElementById("notepadMicBtnText").textContent = "Listening... Speak Now";
-          stEl.textContent = "🎙 Listening... Speak item & price";
+          const btn = document.getElementById("npVoiceMicBtn");
+          if (btn) { btn.style.background = "#16a34a"; btn.textContent = "🎙 Listening..."; }
+          stEl.textContent = `🎙 Speak item for ${activeNotepadCategory}...`;
 
           rec.onresult = (ev) => {
             const transcript = (ev && ev.results && ev.results[0] && ev.results[0][0]) ? String(ev.results[0][0].transcript || "").trim() : "";
             if (transcript) {
-              const ta = document.getElementById("shopNotepadTextarea");
-              const prefix = ta.value.length > 0 && !ta.value.endsWith("\n") ? "\n" : "";
-              ta.value = ta.value + prefix + transcript + "\n";
-              state.shopNotepad = ta.value;
-              saveState(); renderFrontScreen();
-              placeNotepadCursorOnNewLine();
-              stEl.textContent = `✓ Added: "${transcript}"`;
+              const cur = getActiveDraftItems();
+              cur.push({ checked: false, text: transcript });
+              markDraftDirtyUI();
+              renderChecklistItems();
+              stEl.textContent = `✓ Added to ${activeNotepadCategory}: "${transcript}" (tap SAVE NOTE to save)`;
             }
           };
-          rec.onerror = () => { stEl.textContent = "Mic stopped — tap Mic to speak again."; stopNotepadVoice(); };
-          rec.onend = () => { stopNotepadVoice(); placeNotepadCursorOnNewLine(); };
+          rec.onerror = () => { stEl.textContent = ""; stopNotepadVoice(); };
+          rec.onend = () => { stopNotepadVoice(); };
           try { rec.start(); } catch (err) { stopNotepadVoice(); }
         });
 
@@ -4430,6 +5331,24 @@
           saveState(true);
           showToast("Offline mode active — saved locally");
         });
+
+        // Global Beep Sound for EVERY button/interactive element across the entire app
+        document.addEventListener("click", (e) => {
+          const target = e.target && e.target.closest ? e.target.closest("button, .staff-btn, .mgr-nav-pill, .np-cat-pill, .home-tab-btn, .mgr-pin-key, .key-btn") : null;
+          if (!target) return;
+          if (target.tagName === "BUTTON" && target.disabled) return;
+          if (target.id === "npHeaderBeepBtn" && calcBeepEnabled) return;
+          if (target.id === "toggleBeepSoundBtn" && calcBeepEnabled) return;
+
+          const txt = (target.textContent || "").toLowerCase();
+          if (txt.includes("clear") || txt.includes("delete") || txt.includes("cancel") || txt.includes("✕") || txt.includes("⌫")) {
+            playSoftCalcBeep("clear");
+          } else if (txt.includes("save") || txt.includes("add") || txt.includes("new") || txt.includes("unlock") || txt.includes("share")) {
+            playSoftCalcBeep("add");
+          } else {
+            playSoftCalcBeep("digit");
+          }
+        }, true);
       }
 
       function init() {
@@ -4479,5 +5398,21 @@
       }
     })();
   </script>
+  <!-- Delete Category Confirmation Modal -->
+  <div class="modal-backdrop hidden" id="deleteCategoryConfirmModal">
+    <div class="modal-box" style="max-width:360px; text-align:center;">
+      <div class="modal-header" style="justify-content:center; margin-bottom:8px;">
+        <div class="modal-title" style="color:var(--danger);">Delete Category?</div>
+      </div>
+      <p id="deleteCategoryConfirmMsg" style="font-size:0.9rem; color:#334155; font-weight:700; margin-bottom:16px;">
+        Are you sure you want to delete this category and all its saved notes?
+      </p>
+      <div style="display:flex; gap:10px;">
+        <button type="button" class="btn-secondary" id="cancelDeleteCatBtn" style="flex:1; padding:11px;">Cancel</button>
+        <button type="button" class="btn-primary" id="confirmDeleteCatBtn" style="flex:1; padding:11px; background:var(--danger);">Yes, Delete</button>
+      </div>
+    </div>
+  </div>
+
 </body>
 </html>
