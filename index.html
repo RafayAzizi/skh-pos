@@ -897,6 +897,214 @@
 
     .np-wa-btn:hover { background: #166534; }
 
+    /* Corporate Staff Performance Leaderboard & Analytics */
+    .perf-corp-wrap {
+      background: linear-gradient(180deg, #0f172a 0%, #1e293b 100%);
+      border: 1px solid #334155;
+      border-radius: 16px;
+      padding: 16px;
+      color: #f8fafc;
+      box-shadow: 0 12px 28px rgba(15, 23, 42, 0.18);
+    }
+    .perf-corp-header {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      gap: 10px;
+      padding-bottom: 12px;
+      border-bottom: 1px solid rgba(148, 163, 184, 0.2);
+      margin-bottom: 12px;
+    }
+    .perf-corp-title {
+      font-size: 0.96rem;
+      font-weight: 900;
+      letter-spacing: 0.6px;
+      color: #ffffff;
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+    .perf-corp-sub {
+      font-size: 0.74rem;
+      font-weight: 600;
+      color: #94a3b8;
+      margin-top: 2px;
+    }
+    .perf-corp-range-pill {
+      background: rgba(245, 158, 11, 0.16);
+      color: #fcd34d;
+      border: 1px solid rgba(251, 191, 36, 0.4);
+      font-size: 0.74rem;
+      font-weight: 800;
+      padding: 4px 11px;
+      border-radius: 999px;
+    }
+    .perf-corp-filterbar {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 7px;
+      align-items: center;
+      background: rgba(15, 23, 42, 0.55);
+      border: 1px solid rgba(148, 163, 184, 0.22);
+      border-radius: 12px;
+      padding: 9px 11px;
+      margin-bottom: 14px;
+    }
+    .perf-corp-filterbar label {
+      font-size: 0.76rem;
+      font-weight: 800;
+      color: #cbd5e1;
+    }
+    .perf-corp-filterbar input {
+      width: 104px;
+      padding: 6px 8px;
+      border-radius: 8px;
+      border: 1px solid #475569;
+      background: #0f172a;
+      color: #f8fafc;
+      font-size: 0.8rem;
+      font-weight: 800;
+      text-align: center;
+    }
+    .perf-corp-preset-btn {
+      background: #1e293b;
+      color: #e2e8f0;
+      border: 1px solid #475569;
+      border-radius: 8px;
+      padding: 6px 10px;
+      font-size: 0.76rem;
+      font-weight: 800;
+      cursor: pointer;
+    }
+    .perf-corp-preset-btn:hover {
+      background: #334155;
+      color: #ffffff;
+    }
+    .perf-podium-grid {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 10px;
+      margin-bottom: 14px;
+    }
+    @media (max-width: 640px) {
+      .perf-podium-grid { grid-template-columns: 1fr; }
+    }
+    .perf-podium-card {
+      background: rgba(30, 41, 59, 0.85);
+      border: 1px solid rgba(148, 163, 184, 0.24);
+      border-radius: 13px;
+      padding: 11px 12px;
+      position: relative;
+      overflow: hidden;
+    }
+    .perf-podium-card.gold { border-top: 3px solid #f59e0b; }
+    .perf-podium-card.silver { border-top: 3px solid #cbd5e1; }
+    .perf-podium-card.bronze { border-top: 3px solid #d97706; }
+    .perf-podium-rank {
+      font-size: 0.7rem;
+      font-weight: 900;
+      letter-spacing: 0.5px;
+      text-transform: uppercase;
+      color: #fcd34d;
+      margin-bottom: 4px;
+    }
+    .perf-podium-card.silver .perf-podium-rank { color: #e2e8f0; }
+    .perf-podium-card.bronze .perf-podium-rank { color: #fdba74; }
+    .perf-podium-name {
+      font-size: 0.98rem;
+      font-weight: 900;
+      color: #ffffff;
+      margin-bottom: 3px;
+    }
+    .perf-podium-stat {
+      font-size: 0.76rem;
+      font-weight: 700;
+      color: #94a3b8;
+    }
+    .perf-board-table-wrap {
+      background: #ffffff;
+      border-radius: 12px;
+      overflow-x: auto;
+      border: 1px solid #cbd5e1;
+    }
+    .perf-board-table {
+      width: 100%;
+      border-collapse: collapse;
+      min-width: 580px;
+      color: #0f172a;
+      font-size: 0.84rem;
+    }
+    .perf-board-table th {
+      background: #f1f5f9;
+      color: #475569;
+      font-size: 0.72rem;
+      font-weight: 900;
+      text-transform: uppercase;
+      letter-spacing: 0.4px;
+      padding: 10px 11px;
+      border-bottom: 1.5px solid #e2e8f0;
+      text-align: left;
+    }
+    .perf-board-table td {
+      padding: 11px 11px;
+      border-bottom: 1px solid #f1f5f9;
+      vertical-align: middle;
+    }
+    .perf-board-table tr:last-child td { border-bottom: none; }
+    .perf-board-table tr:hover td { background: #f8fafc; }
+    .perf-rank-pill {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      min-width: 28px;
+      height: 26px;
+      padding: 0 7px;
+      border-radius: 8px;
+      font-size: 0.78rem;
+      font-weight: 900;
+      background: #f1f5f9;
+      color: #475569;
+    }
+    .perf-rank-pill.r1 { background: #fef3c7; color: #b45309; border: 1px solid #fcd34d; }
+    .perf-rank-pill.r2 { background: #f1f5f9; color: #334155; border: 1px solid #cbd5e1; }
+    .perf-rank-pill.r3 { background: #ffedd5; color: #9a3412; border: 1px solid #fdba74; }
+    .perf-share-track {
+      height: 7px;
+      background: #e2e8f0;
+      border-radius: 999px;
+      overflow: hidden;
+      margin-top: 5px;
+      width: 100%;
+    }
+    .perf-share-fill {
+      height: 100%;
+      background: linear-gradient(90deg, #1d4ed8 0%, #0d9488 100%);
+      border-radius: 999px;
+    }
+    .perf-score-badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 4px;
+      padding: 4px 9px;
+      border-radius: 999px;
+      font-size: 0.76rem;
+      font-weight: 900;
+      background: #ecfdf5;
+      color: #065f46;
+      border: 1px solid #a7f3d0;
+    }
+    .perf-reward-tag {
+      display: inline-block;
+      margin-top: 3px;
+      font-size: 0.68rem;
+      font-weight: 800;
+      padding: 2px 7px;
+      border-radius: 6px;
+      background: #fef3c7;
+      color: #92400e;
+    }
+
     /* Staff Attendance Month-Wise Visual Calendar */
     .att-cal-box {
       background: #ffffff;
@@ -1898,26 +2106,31 @@
         </div>
         <button type="button" class="btn-primary" id="mgrSaveStaffMgmtBtn" style="width:100%; background:#7c3aed; margin-bottom:14px;">💾 Save Staff Details</button>
 
-        <!-- Staff Performance Visual Comparison Graph with From/To Date Filter -->
-        <div style="background:#ffffff; border:1.5px solid #ddd6fe; border-radius:13px; padding:13px;">
-          <div style="display:flex; align-items:center; justify-content:space-between; flex-wrap:wrap; gap:6px; margin-bottom:8px;">
-            <span style="font-size:0.9rem; font-weight:900; color:#4c1d95;">📊 STAFF PERFORMANCE GRAPH (SALES, COMMISSION &amp; ATTENDANCE)</span>
-            <span id="staffGraphRangeBadge" style="font-size:0.73rem; font-weight:800; color:#6d28d9; background:#f5f3ff; padding:3px 8px; border-radius:999px;">All Time</span>
-          </div>
-          <div class="mgr-filter-bar" style="background:#f5f3ff; border-color:#ddd6fe; margin-bottom:10px;">
-            <div class="mgr-filter-group" style="color:#5b21b6;">
-              <label for="staffGraphFromInput">From:</label>
-              <input type="text" id="staffGraphFromInput" placeholder="dd-mm-yyyy" maxlength="10" inputmode="numeric" style="width:104px; border-color:#c4b5fd; text-align:center;" />
+        <!-- Executive Staff Performance Leaderboard & Rewarding Analytics -->
+        <div class="perf-corp-wrap">
+          <div class="perf-corp-header">
+            <div>
+              <div class="perf-corp-title">🏆 EXECUTIVE PERFORMANCE &amp; REWARDS LEADERBOARD</div>
+              <div class="perf-corp-sub">Ranked by Composite Score (60% Revenue Share + 40% Attendance) • Avg Ticket &amp; Reward Tiers</div>
             </div>
-            <div class="mgr-filter-group" style="color:#5b21b6;">
-              <label for="staffGraphToInput">To:</label>
-              <input type="text" id="staffGraphToInput" placeholder="dd-mm-yyyy" maxlength="10" inputmode="numeric" style="width:104px; border-color:#c4b5fd; text-align:center;" />
-            </div>
-            <button type="button" class="mini-btn" id="staffGraphTodayBtn" style="background:#ffffff; border-color:#c4b5fd; color:#5b21b6;">Today</button>
-            <button type="button" class="mini-btn" id="staffGraphMonthBtn" style="background:#ffffff; border-color:#c4b5fd; color:#5b21b6;">This Month</button>
-            <button type="button" class="mini-btn" id="staffGraphAllBtn" style="background:#ffffff; border-color:#c4b5fd; color:#5b21b6;">All Time</button>
+            <span id="staffGraphRangeBadge" class="perf-corp-range-pill">All Time</span>
           </div>
-          <div id="staffPerformanceGraphContainer" style="display:flex; flex-direction:column; gap:10px;"></div>
+
+          <div class="perf-corp-filterbar">
+            <label for="staffGraphFromInput">From:</label>
+            <input type="text" id="staffGraphFromInput" placeholder="dd-mm-yyyy" maxlength="10" inputmode="numeric" />
+            <label for="staffGraphToInput">To:</label>
+            <input type="text" id="staffGraphToInput" placeholder="dd-mm-yyyy" maxlength="10" inputmode="numeric" />
+            <button type="button" class="perf-corp-preset-btn" id="staffGraphTodayBtn">Today</button>
+            <button type="button" class="perf-corp-preset-btn" id="staffGraphMonthBtn">This Month</button>
+            <button type="button" class="perf-corp-preset-btn" id="staffGraphAllBtn">All Time</button>
+          </div>
+
+          <!-- Top 3 Champions Podium -->
+          <div id="staffPodiumContainer" class="perf-podium-grid"></div>
+
+          <!-- Clean Corporate Ranking Matrix -->
+          <div id="staffPerformanceGraphContainer" class="perf-board-table-wrap"></div>
         </div>
 
 
@@ -2043,7 +2256,7 @@
             <div style="display:flex; align-items:center; gap:8px; flex-wrap:wrap;">
               <div class="np-cat-heading" id="npActiveCatTitle">GENERAL NOTES</div>
             </div>
-            <div class="np-cat-sub" id="npSavedSubHint">Check off items you don't need • Tap SAVE NOTE to commit</div>
+            <div class="np-cat-sub" id="npSavedSubHint">Auto-saves as you type or speak • Tap SAVE NOTE anytime</div>
           </div>
         </div>
 
@@ -2280,14 +2493,14 @@
       ];
 
       const DEFAULT_STAFF = [
-        { id: "s1", name: "Sagar", code: "SG", loginId: "SG", password: "", commissionRate: 1, dailyWage: 0, billSeq: 1, daysPresent: 0, lastPresentDate: "", manualAbsentDate: "", attendanceUpdatedAt: 0 },
-        { id: "s2", name: "Rani", code: "RN", loginId: "RN", password: "", commissionRate: 1, dailyWage: 0, billSeq: 1, daysPresent: 0, lastPresentDate: "", manualAbsentDate: "", attendanceUpdatedAt: 0 },
-        { id: "s3", name: "Ramya", code: "RM", loginId: "RM", password: "", commissionRate: 1, dailyWage: 0, billSeq: 1, daysPresent: 0, lastPresentDate: "", manualAbsentDate: "", attendanceUpdatedAt: 0 },
-        { id: "s4", name: "Latha", code: "LT", loginId: "LT", password: "", commissionRate: 1, dailyWage: 0, billSeq: 1, daysPresent: 0, lastPresentDate: "", manualAbsentDate: "", attendanceUpdatedAt: 0 },
-        { id: "s5", name: "Srinivas", code: "SR", loginId: "SR", password: "", commissionRate: 50, dailyWage: 0, billSeq: 1, daysPresent: 0, lastPresentDate: "", manualAbsentDate: "", attendanceUpdatedAt: 0 },
-        { id: "s6", name: "Taj", code: "TJ", loginId: "TJ", password: "", commissionRate: 1, dailyWage: 0, billSeq: 1, daysPresent: 0, lastPresentDate: "", manualAbsentDate: "", attendanceUpdatedAt: 0 },
-        { id: "s7", name: "Parmeshwari", code: "PM", loginId: "PM", password: "", commissionRate: 1, dailyWage: 0, billSeq: 1, daysPresent: 0, lastPresentDate: "", manualAbsentDate: "", attendanceUpdatedAt: 0 },
-        { id: "s8", name: "Shashvita", code: "SV", loginId: "SV", password: "", commissionRate: 1, dailyWage: 0, billSeq: 1, daysPresent: 0, lastPresentDate: "", manualAbsentDate: "", attendanceUpdatedAt: 0 }
+        { id: "s1", name: "Sagar", code: "SG", loginId: "SG", password: "", commissionRate: 1, dailyWage: 0, billSeq: 1, daysPresent: 0, lastPresentDate: "", manualAbsentDate: "", manualAbsentDates: [], attendanceUpdatedAt: 0 },
+        { id: "s2", name: "Rani", code: "RN", loginId: "RN", password: "", commissionRate: 1, dailyWage: 0, billSeq: 1, daysPresent: 0, lastPresentDate: "", manualAbsentDate: "", manualAbsentDates: [], attendanceUpdatedAt: 0 },
+        { id: "s3", name: "Ramya", code: "RM", loginId: "RM", password: "", commissionRate: 1, dailyWage: 0, billSeq: 1, daysPresent: 0, lastPresentDate: "", manualAbsentDate: "", manualAbsentDates: [], attendanceUpdatedAt: 0 },
+        { id: "s4", name: "Latha", code: "LT", loginId: "LT", password: "", commissionRate: 1, dailyWage: 0, billSeq: 1, daysPresent: 0, lastPresentDate: "", manualAbsentDate: "", manualAbsentDates: [], attendanceUpdatedAt: 0 },
+        { id: "s5", name: "Srinivas", code: "SR", loginId: "SR", password: "", commissionRate: 50, dailyWage: 0, billSeq: 1, daysPresent: 0, lastPresentDate: "", manualAbsentDate: "", manualAbsentDates: [], attendanceUpdatedAt: 0 },
+        { id: "s6", name: "Taj", code: "TJ", loginId: "TJ", password: "", commissionRate: 1, dailyWage: 0, billSeq: 1, daysPresent: 0, lastPresentDate: "", manualAbsentDate: "", manualAbsentDates: [], attendanceUpdatedAt: 0 },
+        { id: "s7", name: "Parmeshwari", code: "PM", loginId: "PM", password: "", commissionRate: 1, dailyWage: 0, billSeq: 1, daysPresent: 0, lastPresentDate: "", manualAbsentDate: "", manualAbsentDates: [], attendanceUpdatedAt: 0 },
+        { id: "s8", name: "Shashvita", code: "SV", loginId: "SV", password: "", commissionRate: 1, dailyWage: 0, billSeq: 1, daysPresent: 0, lastPresentDate: "", manualAbsentDate: "", manualAbsentDates: [], attendanceUpdatedAt: 0 }
       ];
 
       const DEFAULT_OTHER_SHOPS = [
@@ -2566,6 +2779,12 @@
           fresh.staff = rawObj.staff.map((it, idx) => {
             const fb = fresh.staff[idx] || fresh.staff[0];
             const code = ((it.code || fb.code).trim().toUpperCase().slice(0, 4)) || fb.code;
+            const manAbsList = Array.isArray(it.manualAbsentDates)
+              ? it.manualAbsentDates.filter((d) => typeof d === "string" && d.trim() !== "")
+              : [];
+            if (it.manualAbsentDate && !manAbsList.includes(it.manualAbsentDate)) {
+              manAbsList.push(it.manualAbsentDate);
+            }
             return {
               id: it.id || fb.id,
               name: (it.name || fb.name).trim() || fb.name,
@@ -2578,6 +2797,7 @@
               daysPresent: Number.isInteger(Number(it.daysPresent)) && Number(it.daysPresent) >= 0 ? Number(it.daysPresent) : 0,
               lastPresentDate: it.lastPresentDate || "",
               manualAbsentDate: it.manualAbsentDate || "",
+              manualAbsentDates: Array.from(new Set(manAbsList)).sort(),
               attendanceUpdatedAt: Number(it.attendanceUpdatedAt || 0)
             };
           });
@@ -2641,10 +2861,13 @@
         pruneExpiredThreeYearData(fresh);
         rebuildAggregatesFromBills(fresh);
 
-        // Ensure every staff member has an attendanceLog array and auto-sync dates from savedBills (unless manually marked absent)
+        // Ensure every staff member has an attendanceLog array and auto-sync dates from savedBills (respecting manualAbsentDates)
         fresh.staff.forEach((s) => {
           if (!Array.isArray(fresh.attendanceLog[s.id])) fresh.attendanceLog[s.id] = [];
-          if (s.lastPresentDate && s.manualAbsentDate !== s.lastPresentDate && !fresh.attendanceLog[s.id].includes(s.lastPresentDate)) {
+          const absSet = new Set(s.manualAbsentDates || []);
+          if (s.manualAbsentDate) absSet.add(s.manualAbsentDate);
+          fresh.attendanceLog[s.id] = fresh.attendanceLog[s.id].filter((d) => !absSet.has(d));
+          if (s.lastPresentDate && !absSet.has(s.lastPresentDate) && !fresh.attendanceLog[s.id].includes(s.lastPresentDate)) {
             fresh.attendanceLog[s.id].push(s.lastPresentDate);
           }
         });
@@ -2652,7 +2875,7 @@
           if (!b || !b.staffId || !b.dateKey) return;
           const sObj = fresh.staff.find((x) => x.id === b.staffId);
           if (!sObj) return;
-          if (sObj.manualAbsentDate === b.dateKey) return;
+          if (sObj.manualAbsentDate === b.dateKey || (Array.isArray(sObj.manualAbsentDates) && sObj.manualAbsentDates.includes(b.dateKey))) return;
           if (!Array.isArray(fresh.attendanceLog[sObj.id])) fresh.attendanceLog[sObj.id] = [];
           if (!fresh.attendanceLog[sObj.id].includes(b.dateKey)) {
             fresh.attendanceLog[sObj.id].push(b.dateKey);
@@ -2660,7 +2883,7 @@
         });
         fresh.staff.forEach((s) => {
           fresh.attendanceLog[s.id] = Array.from(new Set(fresh.attendanceLog[s.id])).sort();
-          s.daysPresent = Math.max(Number(s.daysPresent || 0), fresh.attendanceLog[s.id].length);
+          s.daysPresent = fresh.attendanceLog[s.id].length;
         });
 
         return fresh;
@@ -2757,7 +2980,16 @@
             }
           });
           const attSrc = Number(ls.attendanceUpdatedAt || 0) >= Number(cs.attendanceUpdatedAt || 0) ? ls : cs;
-          staffMap.set(bs.id, { ...bs, billSeq: maxSeq, daysPresent: Number(attSrc.daysPresent || 0), lastPresentDate: attSrc.lastPresentDate || "", manualAbsentDate: attSrc.manualAbsentDate || "" });
+          const mergedManAbs = Array.from(new Set([...(attSrc.manualAbsentDates || []), ...(attSrc.manualAbsentDate ? [attSrc.manualAbsentDate] : [])])).sort();
+          staffMap.set(bs.id, {
+            ...bs,
+            billSeq: maxSeq,
+            daysPresent: Number(attSrc.daysPresent || 0),
+            lastPresentDate: attSrc.lastPresentDate || "",
+            manualAbsentDate: attSrc.manualAbsentDate || "",
+            manualAbsentDates: mergedManAbs,
+            attendanceUpdatedAt: Number(attSrc.attendanceUpdatedAt || 0)
+          });
         });
         // If cloud had s9 (FKH) or s10 (KKH) with historical bills, migrate those bills to Other Shops or keep staff mapping safe
         merged.staff = Array.from(staffMap.values());
@@ -2807,9 +3039,16 @@
         const mergedAttLog = {};
         const allStaffIds = new Set([...Object.keys((cloudSt && cloudSt.attendanceLog) || {}), ...Object.keys((localSt && localSt.attendanceLog) || {})]);
         allStaffIds.forEach((sid) => {
+          const ls = localSt.staff.find((x) => x.id === sid);
+          const cs = cloudSt.staff.find((x) => x.id === sid);
+          const useLocalAtt = Number((ls && ls.attendanceUpdatedAt) || 0) >= Number((cs && cs.attendanceUpdatedAt) || 0);
           const cArr = (cloudSt && cloudSt.attendanceLog && Array.isArray(cloudSt.attendanceLog[sid])) ? cloudSt.attendanceLog[sid] : [];
           const lArr = (localSt && localSt.attendanceLog && Array.isArray(localSt.attendanceLog[sid])) ? localSt.attendanceLog[sid] : [];
-          mergedAttLog[sid] = Array.from(new Set([...cArr, ...lArr])).sort();
+          const mStaff = staffMap.get(sid);
+          const absSet = new Set((mStaff && mStaff.manualAbsentDates) || []);
+          const baseArr = useLocalAtt ? [...cArr, ...lArr] : [...lArr, ...cArr];
+          mergedAttLog[sid] = Array.from(new Set(baseArr.filter((d) => !absSet.has(d)))).sort();
+          if (mStaff) mStaff.daysPresent = mergedAttLog[sid].length;
         });
         merged.attendanceLog = mergedAttLog;
 
@@ -3772,10 +4011,11 @@
           if (!state.attendanceLog[staff.id].includes(dKey)) state.attendanceLog[staff.id].push(dKey);
         }
 
-        // Auto-add Daily Wage Expense once per day when staff completes their first bill (if dailyWage > 0)
+        // Auto-add Daily Wage Expense once per day when staff completes their first bill (if dailyWage > 0 and not manually marked absent)
         const wageAmt = Number(staff.dailyWage || 0);
         const wageEntryId = `wage_${staff.id}_${dKey}`;
-        if (wageAmt > 0 && Array.isArray(state.accountsLedger)) {
+        const isManuallyAbsentToday = staff.manualAbsentDate === dKey || (Array.isArray(staff.manualAbsentDates) && staff.manualAbsentDates.includes(dKey));
+        if (wageAmt > 0 && !isManuallyAbsentToday && Array.isArray(state.accountsLedger)) {
           const alreadyLogged = state.accountsLedger.some((x) => x && x.id === wageEntryId);
           const wasDeleted = Array.isArray(state.deletedBillIds) && state.deletedBillIds.includes(wageEntryId);
           if (!alreadyLogged && !wasDeleted) {
@@ -4022,7 +4262,7 @@
         const tbody = document.getElementById("mgrStaffTableBody");
         tbody.innerHTML = state.staff.map((s) => {
           const agg = staffAgg[s.id] || { bills: 0, sales: 0, com: 0 };
-          const isPres = s.lastPresentDate === todayKey;
+          const isPres = isStaffPresentOnDate(s.id, todayKey);
           if (isPres) presentCount += 1;
           return `
             <tr>
@@ -4038,23 +4278,10 @@
         document.getElementById("mgrPresentBadge").textContent = `Present: ${presentCount}/${state.staff.length}`;
         tbody.querySelectorAll("[data-ov-att]").forEach((btn) => {
           btn.addEventListener("click", () => {
-            const s = getStaffById(btn.getAttribute("data-ov-att"));
-            if (!s) return;
-            if (!Array.isArray(state.attendanceLog[s.id])) state.attendanceLog[s.id] = [];
-            if (s.lastPresentDate === todayKey) {
-              s.lastPresentDate = "";
-              s.manualAbsentDate = todayKey;
-              state.attendanceLog[s.id] = state.attendanceLog[s.id].filter((d) => d !== todayKey);
-              s.daysPresent = state.attendanceLog[s.id].length;
-            } else {
-              s.lastPresentDate = todayKey;
-              s.manualAbsentDate = "";
-              if (!state.attendanceLog[s.id].includes(todayKey)) state.attendanceLog[s.id].push(todayKey);
-              state.attendanceLog[s.id].sort();
-              s.daysPresent = state.attendanceLog[s.id].length;
-            }
-            s.attendanceUpdatedAt = Date.now();
-            saveState(); renderManagerOverview();
+            const sid = btn.getAttribute("data-ov-att");
+            const curPres = isStaffPresentOnDate(sid, todayKey);
+            setStaffAttendanceForDate(sid, todayKey, !curPres);
+            renderManagerOverview();
           });
         });
       }
@@ -4469,10 +4696,13 @@
       }
 
       function isStaffPresentOnDate(staffId, dateKey) {
+        const staff = getStaffById(staffId);
+        if (staff && (staff.manualAbsentDate === dateKey || (Array.isArray(staff.manualAbsentDates) && staff.manualAbsentDates.includes(dateKey)))) {
+          return false;
+        }
         const logArr = (state.attendanceLog && Array.isArray(state.attendanceLog[staffId])) ? state.attendanceLog[staffId] : [];
         if (logArr.includes(dateKey)) return true;
-        const staff = getStaffById(staffId);
-        if (staff && staff.lastPresentDate === dateKey && staff.manualAbsentDate !== dateKey) return true;
+        if (staff && staff.lastPresentDate === dateKey) return true;
         return false;
       }
 
@@ -4481,6 +4711,7 @@
         if (!staff || !dateKey) return;
         if (!state.attendanceLog) state.attendanceLog = {};
         if (!Array.isArray(state.attendanceLog[staff.id])) state.attendanceLog[staff.id] = [];
+        if (!Array.isArray(staff.manualAbsentDates)) staff.manualAbsentDates = [];
 
         const todayKey = getTodayKey();
         if (makePresent) {
@@ -4488,23 +4719,29 @@
             state.attendanceLog[staff.id].push(dateKey);
             state.attendanceLog[staff.id].sort();
           }
+          staff.manualAbsentDates = staff.manualAbsentDates.filter((d) => d !== dateKey);
+          if (staff.manualAbsentDate === dateKey) {
+            staff.manualAbsentDate = staff.manualAbsentDates[staff.manualAbsentDates.length - 1] || "";
+          }
           if (dateKey === todayKey) {
             staff.lastPresentDate = todayKey;
-            staff.manualAbsentDate = "";
-          } else if (staff.manualAbsentDate === dateKey) {
-            staff.manualAbsentDate = "";
           }
         } else {
           state.attendanceLog[staff.id] = state.attendanceLog[staff.id].filter((d) => d !== dateKey);
-          if (dateKey === todayKey) {
-            staff.lastPresentDate = "";
-            staff.manualAbsentDate = todayKey;
-          } else {
-            staff.manualAbsentDate = dateKey;
+          if (!staff.manualAbsentDates.includes(dateKey)) {
+            staff.manualAbsentDates.push(dateKey);
+            staff.manualAbsentDates.sort();
+          }
+          staff.manualAbsentDate = dateKey;
+          if (dateKey === todayKey && staff.lastPresentDate === todayKey) {
+            staff.lastPresentDate = state.attendanceLog[staff.id][state.attendanceLog[staff.id].length - 1] || "";
           }
         }
         staff.daysPresent = state.attendanceLog[staff.id].length;
         staff.attendanceUpdatedAt = Date.now();
+        if (dateKey === todayKey) {
+          syncTodayStaffDailyWagesToExpenses();
+        }
         saveState();
       }
 
@@ -4758,8 +4995,9 @@
         (state.staff || []).forEach((s) => {
           const wageAmt = Number(s.dailyWage || 0);
           const wageEntryId = `wage_${s.id}_${dKey}`;
+          const isManuallyAbsentToday = s.manualAbsentDate === dKey || (Array.isArray(s.manualAbsentDates) && s.manualAbsentDates.includes(dKey));
           const hasBillToday = (state.savedBills || []).some((b) => b && b.staffId === s.id && b.dateKey === dKey);
-          const isPresentToday = hasBillToday || (s.lastPresentDate === dKey && s.manualAbsentDate !== dKey);
+          const isPresentToday = !isManuallyAbsentToday && (hasBillToday || s.lastPresentDate === dKey || (state.attendanceLog && Array.isArray(state.attendanceLog[s.id]) && state.attendanceLog[s.id].includes(dKey)));
 
           const existingIdx = (state.accountsLedger || []).findIndex((x) => x && x.id === wageEntryId);
           const wasDeleted = Array.isArray(state.deletedBillIds) && state.deletedBillIds.includes(wageEntryId);
@@ -4780,6 +5018,9 @@
               });
               changed = true;
             }
+          } else if (!isPresentToday && existingIdx !== -1) {
+            state.accountsLedger.splice(existingIdx, 1);
+            changed = true;
           }
         });
         return changed;
@@ -4844,51 +5085,99 @@
           });
         });
 
-        // Render Staff Performance Graph (Sales, Commission & Days Present horizontal bars)
+        // Render Executive Staff Performance Podium & Ranked Corporate Matrix
+        const podiumEl = document.getElementById("staffPodiumContainer");
         const graphEl = document.getElementById("staffPerformanceGraphContainer");
         if (graphEl) {
+          const totalStoreSales = staffMetrics.reduce((s, m) => s + m.billsAmt, 0);
           const maxSales = Math.max(1, ...staffMetrics.map((m) => m.billsAmt));
-          const maxCom = Math.max(1, ...staffMetrics.map((m) => m.comAmt));
           const maxDays = Math.max(1, ...staffMetrics.map((m) => m.presDays));
 
-          graphEl.innerHTML = staffMetrics.map((m) => {
-            const salesPct = Math.round((m.billsAmt / maxSales) * 100);
-            const comPct = Math.round((m.comAmt / maxCom) * 100);
-            const daysPct = Math.round((m.presDays / maxDays) * 100);
-            return `
-              <div style="background:#f8fafc; border:1px solid #e2e8f0; border-radius:10px; padding:9px 11px;">
-                <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:6px; font-size:0.84rem;">
-                  <strong style="color:#0f172a;">${escapeHtml(m.staff.name.toUpperCase())} (${escapeHtml(m.staff.code)})</strong>
-                  <span style="font-size:0.75rem; font-weight:800; color:#475569;">${m.billsCnt} Bills • Wage: ${formatMoney(m.staff.dailyWage || 0)}/day</span>
-                </div>
-                <div style="display:flex; flex-direction:column; gap:5px; font-size:0.74rem; font-weight:800;">
-                  <div>
-                    <div style="display:flex; justify-content:space-between; color:#1e3a8a; margin-bottom:2px;">
-                      <span>Sales</span><span>${formatMoney(m.billsAmt)}</span>
-                    </div>
-                    <div style="height:8px; background:#dbeafe; border-radius:999px; overflow:hidden;">
-                      <div style="width:${salesPct}%; height:100%; background:#1d4ed8; border-radius:999px;"></div>
-                    </div>
-                  </div>
-                  <div>
-                    <div style="display:flex; justify-content:space-between; color:#6d28d9; margin-bottom:2px;">
-                      <span>Commission (${m.staff.commissionRate}%)</span><span>${formatMoney(m.comAmt)}</span>
-                    </div>
-                    <div style="height:8px; background:#ede9fe; border-radius:999px; overflow:hidden;">
-                      <div style="width:${comPct}%; height:100%; background:#7c3aed; border-radius:999px;"></div>
-                    </div>
-                  </div>
-                  <div>
-                    <div style="display:flex; justify-content:space-between; color:#15803d; margin-bottom:2px;">
-                      <span>Attendance</span><span>${m.presDays} Days Present</span>
-                    </div>
-                    <div style="height:8px; background:#dcfce7; border-radius:999px; overflow:hidden;">
-                      <div style="width:${daysPct}%; height:100%; background:#16a34a; border-radius:999px;"></div>
-                    </div>
-                  </div>
-                </div>
-              </div>`;
-          }).join("");
+          const ranked = staffMetrics
+            .map((m) => {
+              const salesRatio = m.billsAmt / maxSales;
+              const attRatio = m.presDays / maxDays;
+              const score = Math.round((salesRatio * 60 + attRatio * 40) * 10) / 10;
+              const sharePct = totalStoreSales > 0 ? Math.round((m.billsAmt / totalStoreSales) * 100) : 0;
+              const avgTicket = m.billsCnt > 0 ? m.billsAmt / m.billsCnt : 0;
+              const salesPerDay = m.presDays > 0 ? m.billsAmt / m.presDays : m.billsAmt;
+              return { ...m, score, sharePct, avgTicket, salesPerDay };
+            })
+            .sort((a, b) => (b.score - a.score) || (b.billsAmt - a.billsAmt));
+
+          if (podiumEl) {
+            const podiumStyles = [
+              { cls: "gold", medal: "🥇 #1 STAR PERFORMER", tag: "Eligible: Gold Bonus" },
+              { cls: "silver", medal: "🥈 #2 RUNNER-UP", tag: "Eligible: Silver Bonus" },
+              { cls: "bronze", medal: "🥉 #3 TOP ACHIEVER", tag: "Eligible: Merit Award" }
+            ];
+            podiumEl.innerHTML = ranked.slice(0, 3).map((m, idx) => {
+              const st = podiumStyles[idx];
+              return `
+                <div class="perf-podium-card ${st.cls}">
+                  <div class="perf-podium-rank">${st.medal}</div>
+                  <div class="perf-podium-name">${escapeHtml(m.staff.name.toUpperCase())} (${escapeHtml(m.staff.code)})</div>
+                  <div class="perf-podium-stat">Sales: <strong style="color:#ffffff;">${formatMoney(m.billsAmt)}</strong> (${m.sharePct}% share)</div>
+                  <div class="perf-podium-stat">${m.presDays}d Present • Avg/Bill: ${formatMoney(m.avgTicket)} • Score: <strong style="color:#6ee7b7;">${m.score}/100</strong></div>
+                </div>`;
+            }).join("");
+          }
+
+          graphEl.innerHTML = `
+            <table class="perf-board-table">
+              <thead>
+                <tr>
+                  <th style="width:58px;">Rank</th>
+                  <th>Staff Member</th>
+                  <th>Sales &amp; Store Share</th>
+                  <th>Bills / Avg Bill</th>
+                  <th>Commission</th>
+                  <th>Attendance</th>
+                  <th>Score</th>
+                </tr>
+              </thead>
+              <tbody>
+                ${ranked.map((m, idx) => {
+                  const rankNum = idx + 1;
+                  const rCls = rankNum === 1 ? "r1" : rankNum === 2 ? "r2" : rankNum === 3 ? "r3" : "";
+                  const rewardBadge = rankNum === 1
+                    ? `<span class="perf-reward-tag">🏆 Star Performer</span>`
+                    : rankNum === 2
+                      ? `<span class="perf-reward-tag" style="background:#e2e8f0; color:#334155;">⭐ Silver Tier</span>`
+                      : rankNum === 3
+                        ? `<span class="perf-reward-tag" style="background:#ffedd5; color:#9a3412;">🎖 Bronze Tier</span>`
+                        : "";
+                  return `
+                    <tr>
+                      <td><span class="perf-rank-pill ${rCls}">#${rankNum}</span></td>
+                      <td>
+                        <div style="font-weight:900; color:#0f172a;">${escapeHtml(m.staff.name.toUpperCase())} <span style="color:#64748b; font-weight:800;">(${escapeHtml(m.staff.code)})</span></div>
+                        ${rewardBadge}
+                      </td>
+                      <td style="min-width:155px;">
+                        <div style="display:flex; justify-content:space-between; font-weight:900; color:#1e3a8a;">
+                          <span>${formatMoney(m.billsAmt)}</span>
+                          <span style="color:#0f766e;">${m.sharePct}%</span>
+                        </div>
+                        <div class="perf-share-track"><div class="perf-share-fill" style="width:${m.sharePct}%;"></div></div>
+                      </td>
+                      <td>
+                        <div style="font-weight:800; color:#0f172a;">${m.billsCnt} Bills</div>
+                        <div style="font-size:0.73rem; color:#64748b; font-weight:700;">Avg: ${formatMoney(m.avgTicket)}</div>
+                      </td>
+                      <td>
+                        <div style="font-weight:900; color:#6d28d9;">${formatMoney(m.comAmt)}</div>
+                        <div style="font-size:0.73rem; color:#64748b; font-weight:700;">Rate: ${m.staff.commissionRate}%</div>
+                      </td>
+                      <td>
+                        <div style="font-weight:900; color:#15803d;">${m.presDays} Days</div>
+                        <div style="font-size:0.73rem; color:#64748b; font-weight:700;">${formatMoney(m.salesPerDay)}/day</div>
+                      </td>
+                      <td><span class="perf-score-badge">${m.score}/100</span></td>
+                    </tr>`;
+                }).join("")}
+              </tbody>
+            </table>`;
         }
       }
 
@@ -5269,19 +5558,14 @@
         }
 
         function markDraftDirtyUI() {
-          hasUnsavedNoteDraft = true;
-          const savedEl = document.getElementById("npSavedIndicator");
-          if (savedEl) {
-            savedEl.textContent = "Unsaved (Tap SAVE NOTE)";
-            savedEl.style.color = "#b45309";
-          }
+          commitDraftToStorage(false);
         }
 
         function markDraftSavedUI() {
           hasUnsavedNoteDraft = false;
           const savedEl = document.getElementById("npSavedIndicator");
           if (savedEl) {
-            savedEl.textContent = "✓ Saved";
+            savedEl.textContent = "✓ Auto-Saved";
             savedEl.style.color = "#15803d";
           }
         }
@@ -5383,6 +5667,13 @@
           });
 
           listEl.querySelectorAll("[data-np-txt]").forEach((inp) => {
+            inp.addEventListener("input", () => {
+              const i = Number(inp.getAttribute("data-np-txt"));
+              const cur = getActiveDraftItems();
+              if (!cur[i]) return;
+              cur[i].text = inp.value;
+              commitDraftToStorage(false);
+            });
             inp.addEventListener("change", () => {
               const i = Number(inp.getAttribute("data-np-txt"));
               const cur = getActiveDraftItems();
@@ -5488,8 +5779,14 @@
 
         document.getElementById("openShopNotepadBtn").addEventListener("click", openStoreNotepadScreen);
         document.getElementById("npBackHomeBtn").addEventListener("click", () => {
-          // Discard un-saved draft edits (such as CLEAR ALL without SAVE NOTE) when returning Home
-          discardUnsavedDraftIfAny();
+          const qInp = document.getElementById("npQuickAddItemInput");
+          const pendingTxt = (qInp ? qInp.value : "").trim();
+          if (pendingTxt && activeNotepadCategory) {
+            const cur = getActiveDraftItems();
+            cur.push({ checked: false, text: pendingTxt });
+            qInp.value = "";
+          }
+          if (activeNotepadCategory) commitDraftToStorage(false);
           showFrontScreen();
         });
         document.getElementById("npHeaderBeepBtn").addEventListener("click", () => {
@@ -5585,18 +5882,28 @@
           showToast(`Deleted category "${delCat}" ✓`);
         });
 
-        // Add Item via Quick Add Input (`+` button)
+        // Add Item via Quick Add Input (`+` button) — auto-saves immediately
+        function commitQuickAddInputIfAny() {
+          if (!activeNotepadCategory) return false;
+          const inp = document.getElementById("npQuickAddItemInput");
+          const txt = (inp ? inp.value : "").trim();
+          if (!txt) return false;
+          const cur = getActiveDraftItems();
+          cur.push({ checked: false, text: txt });
+          commitDraftToStorage(false);
+          inp.value = "";
+          renderChecklistItems();
+          return true;
+        }
         document.getElementById("npQuickAddItemForm").addEventListener("submit", (e) => {
           e.preventDefault();
           if (!activeNotepadCategory) { showToast("Create a category first with + NEW"); return; }
           const inp = document.getElementById("npQuickAddItemInput");
-          const txt = (inp ? inp.value : "").trim();
-          if (!txt) { if (inp) inp.focus(); return; }
-          const cur = getActiveDraftItems();
-          cur.push({ checked: false, text: txt });
-          markDraftDirtyUI();
-          if (inp) { inp.value = ""; inp.focus(); }
-          renderChecklistItems();
+          if (!commitQuickAddInputIfAny()) { if (inp) inp.focus(); return; }
+          if (inp) inp.focus();
+        });
+        document.getElementById("npQuickAddItemInput").addEventListener("blur", () => {
+          commitQuickAddInputIfAny();
         });
 
         document.getElementById("notepadClearCheckedBtn").addEventListener("click", () => {
@@ -5609,7 +5916,7 @@
           draftCatItems = remaining;
           markDraftDirtyUI();
           renderChecklistItems();
-          showToast("Checked items removed from list (tap SAVE NOTE to save)");
+          showToast("Checked items deleted & auto-saved ✓");
         });
 
         // CLEAR ALL updates the draft on screen only; if you leave or reload WITHOUT clicking SAVE NOTE, original notes come back!
@@ -5617,7 +5924,7 @@
           draftCatItems = [];
           markDraftDirtyUI();
           renderChecklistItems();
-          showToast("Cleared on screen — tap SAVE NOTE to confirm");
+          showToast(`${activeNotepadCategory} notes cleared & auto-saved ✓`);
         });
 
         document.getElementById("notepadSaveBtn").addEventListener("click", () => {
@@ -5707,7 +6014,7 @@
               cur.push({ checked: false, text: transcript });
               markDraftDirtyUI();
               renderChecklistItems();
-              stEl.textContent = `✓ Added to ${activeNotepadCategory}: "${transcript}" (tap SAVE NOTE to save)`;
+              stEl.textContent = `✓ Auto-saved to ${activeNotepadCategory}: "${transcript}"`;
             }
           };
           rec.onerror = () => { stEl.textContent = ""; stopNotepadVoice(); };
