@@ -983,11 +983,14 @@
     }
     .perf-podium-grid {
       display: grid;
-      grid-template-columns: repeat(3, minmax(0, 1fr));
+      grid-template-columns: repeat(2, minmax(0, 1fr));
       gap: 10px;
       margin-bottom: 14px;
     }
-    @media (max-width: 640px) {
+    @media (min-width: 780px) {
+      .perf-podium-grid { grid-template-columns: repeat(4, minmax(0, 1fr)); }
+    }
+    @media (max-width: 520px) {
       .perf-podium-grid { grid-template-columns: 1fr; }
     }
     .perf-podium-card {
@@ -1001,6 +1004,7 @@
     .perf-podium-card.gold { border-top: 3px solid #f59e0b; }
     .perf-podium-card.silver { border-top: 3px solid #cbd5e1; }
     .perf-podium-card.bronze { border-top: 3px solid #d97706; }
+    .perf-podium-card.legend { border-top: 3px solid #14b8a6; background: linear-gradient(180deg, rgba(13, 148, 136, 0.22) 0%, rgba(30, 41, 59, 0.9) 100%); }
     .perf-podium-rank {
       font-size: 0.7rem;
       font-weight: 900;
@@ -1011,6 +1015,7 @@
     }
     .perf-podium-card.silver .perf-podium-rank { color: #e2e8f0; }
     .perf-podium-card.bronze .perf-podium-rank { color: #fdba74; }
+    .perf-podium-card.legend .perf-podium-rank { color: #5eead4; }
     .perf-podium-name {
       font-size: 0.98rem;
       font-weight: 900;
@@ -1103,6 +1108,127 @@
       border-radius: 6px;
       background: #fef3c7;
       color: #92400e;
+    }
+
+    /* Modern Corporate Vendor Hub */
+    .vnd-hub-header {
+      background: linear-gradient(135deg, #312e81 0%, #4338ca 100%);
+      color: #ffffff;
+      border-radius: 14px;
+      padding: 13px 15px;
+      margin-bottom: 12px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      gap: 8px;
+      box-shadow: 0 8px 20px rgba(49, 46, 129, 0.22);
+    }
+    .vnd-hub-title {
+      font-size: 1rem;
+      font-weight: 900;
+      letter-spacing: 0.4px;
+      text-transform: uppercase;
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+    .vnd-hub-sub {
+      font-size: 0.74rem;
+      font-weight: 600;
+      color: #c7d2fe;
+      margin-top: 2px;
+    }
+    .vnd-seg-bar {
+      display: grid;
+      grid-template-columns: repeat(4, minmax(0, 1fr));
+      gap: 6px;
+      background: #e0e7ff;
+      padding: 6px;
+      border-radius: 13px;
+      border: 1px solid #c7d2fe;
+      margin-bottom: 14px;
+    }
+    @media (max-width: 640px) {
+      .vnd-seg-bar { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+    }
+    .vnd-seg-btn {
+      border: none;
+      border-radius: 9px;
+      padding: 10px 8px;
+      font-size: 0.78rem;
+      font-weight: 900;
+      letter-spacing: 0.2px;
+      cursor: pointer;
+      background: transparent;
+      color: #312e81;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 6px;
+      transition: background 0.15s ease, color 0.15s ease, box-shadow 0.15s ease;
+    }
+    .vnd-seg-btn:hover { background: rgba(255, 255, 255, 0.65); }
+    .vnd-seg-btn.active {
+      background: #312e81;
+      color: #ffffff;
+      box-shadow: 0 4px 12px rgba(49, 46, 129, 0.28);
+    }
+    .vnd-section-box {
+      background: #ffffff;
+      border: 1px solid #e2e8f0;
+      border-radius: 13px;
+      padding: 13px;
+      margin-bottom: 14px;
+      box-shadow: 0 2px 8px rgba(15, 23, 42, 0.04);
+    }
+    .vnd-section-head {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      gap: 8px;
+      margin-bottom: 10px;
+      padding-bottom: 8px;
+      border-bottom: 1px solid #f1f5f9;
+    }
+    .vnd-section-title {
+      font-size: 0.9rem;
+      font-weight: 900;
+      color: #1e1b4b;
+      text-transform: uppercase;
+      letter-spacing: 0.3px;
+    }
+    .vnd-ledger-card {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      padding: 10px 12px;
+      border-radius: 10px;
+      border: 1px solid #e2e8f0;
+      border-left: 4px solid #4338ca;
+      background: #ffffff;
+      margin-bottom: 7px;
+    }
+    .vnd-ledger-card.payment {
+      border-left-color: #16a34a;
+      background: #f0fdf4;
+    }
+    .vnd-type-pill {
+      display: inline-block;
+      font-size: 0.68rem;
+      font-weight: 900;
+      text-transform: uppercase;
+      padding: 2px 7px;
+      border-radius: 6px;
+      background: #e0e7ff;
+      color: #3730a3;
+      margin-left: 5px;
+    }
+    .vnd-ledger-card.payment .vnd-type-pill {
+      background: #dcfce7;
+      color: #15803d;
     }
 
     /* Staff Attendance Month-Wise Visual Calendar */
@@ -1569,6 +1695,27 @@
       <div id="mgrTabCashOnline" class="card hidden" style="border-top:4px solid #0284c7;">
         <div class="card-title" style="color:#0369a1;">
           <span>💵 Cash &amp; 📱 Online A/C Ledger</span>
+          <span id="coPeriodBadge" style="font-size:0.75rem; color:#0369a1; background:#e0f2fe; padding:3px 9px; border-radius:999px;">All Time</span>
+        </div>
+        <div class="mgr-filter-bar" style="background:#f0f9ff; border-color:#bae6fd; flex-direction:column; align-items:stretch; gap:8px;">
+          <div style="display:flex; flex-wrap:wrap; gap:6px; align-items:center;">
+            <span style="font-size:0.76rem; font-weight:900; color:#0369a1;">QUICK RANGE:</span>
+            <button type="button" class="mini-btn" data-co-preset="daily" style="background:#ffffff; border-color:#7dd3fc; color:#0369a1;">Daily</button>
+            <button type="button" class="mini-btn" data-co-preset="weekly" style="background:#ffffff; border-color:#7dd3fc; color:#0369a1;">Weekly</button>
+            <button type="button" class="mini-btn" data-co-preset="monthly" style="background:#ffffff; border-color:#7dd3fc; color:#0369a1;">Monthly</button>
+            <button type="button" class="mini-btn" data-co-preset="quarterly" style="background:#ffffff; border-color:#7dd3fc; color:#0369a1;">Quarterly</button>
+            <button type="button" class="mini-btn" data-co-preset="all" style="background:#ffffff; border-color:#7dd3fc; color:#0369a1;">All Time</button>
+          </div>
+          <div style="display:flex; flex-wrap:wrap; gap:8px; align-items:center;">
+            <div class="mgr-filter-group" style="color:#0369a1;">
+              <label for="coFromDateInput">From Date:</label>
+              <input type="text" id="coFromDateInput" placeholder="dd-mm-yyyy" maxlength="10" inputmode="numeric" style="width:108px; border-color:#7dd3fc; text-align:center;" />
+            </div>
+            <div class="mgr-filter-group" style="color:#0369a1;">
+              <label for="coToDateInput">To Date:</label>
+              <input type="text" id="coToDateInput" placeholder="dd-mm-yyyy" maxlength="10" inputmode="numeric" style="width:108px; border-color:#7dd3fc; text-align:center;" />
+            </div>
+          </div>
         </div>
         <div class="mgr-8kpi-grid" style="grid-template-columns:repeat(3, minmax(0, 1fr));">
           <div class="kpi-tile tile-emerald" style="min-height:86px;">
@@ -1621,242 +1768,314 @@
         <div class="mgr-bills-list" id="mgrBillsList"></div>
       </div>
 
-      <!-- TAB 4: VENDORS (4 Pages: Vendor Dashboard | Page 1: Vendor Entry | Page 2: Purchase Entry | Page 3: Payment Details) -->
-      <div id="mgrTabVendors" class="card hidden" style="border-top:4px solid #4338ca;">
-        <div style="display:grid; grid-template-columns:repeat(2, minmax(0, 1fr)); gap:7px; margin-bottom:14px; background:#eef2ff; padding:6px; border-radius:12px; border:1px solid #c7d2fe;">
-          <button type="button" class="btn-resume" data-vnd-page="dashboard" style="padding:9px 6px; font-size:0.8rem; background:#3730a3;">📊 Vendor Dashboard</button>
-          <button type="button" class="btn-secondary" data-vnd-page="page1" style="padding:9px 6px; font-size:0.8rem;">1️⃣ Vendor Entry Details</button>
-          <button type="button" class="btn-secondary" data-vnd-page="page2" style="padding:9px 6px; font-size:0.8rem;">2️⃣ Purchase Entry</button>
-          <button type="button" class="btn-secondary" data-vnd-page="page3" style="padding:9px 6px; font-size:0.8rem;">3️⃣ Payment Details</button>
+      <!-- TAB 4: VENDORS (Executive Vendor Hub: Overview | + Purchase | Record Payment | Vendors Directory) -->
+      <div id="mgrTabVendors" class="card hidden" style="border-top:4px solid #312e81; background:#f8fafc;">
+        <div class="vnd-hub-header">
+          <div>
+            <div class="vnd-hub-title">🏢 VENDOR &amp; PURCHASE MANAGEMENT</div>
+            <div class="vnd-hub-sub">Track supplier bills, 15-day due alerts, payments &amp; WhatsApp receipts</div>
+          </div>
+          <span id="vndPeriodBadge" style="background:rgba(255,255,255,0.16); color:#ffffff; border:1px solid rgba(255,255,255,0.3); font-size:0.75rem; font-weight:800; padding:4px 10px; border-radius:999px;">All Time</span>
         </div>
 
-        <!-- VENDOR DASHBOARD -->
+        <div class="vnd-seg-bar" role="tablist">
+          <button type="button" class="vnd-seg-btn active" data-vnd-page="dashboard">📊 Overview</button>
+          <button type="button" class="vnd-seg-btn" data-vnd-page="page2">🛒 + Purchase</button>
+          <button type="button" class="vnd-seg-btn" data-vnd-page="page3">💸 Pay Vendor</button>
+          <button type="button" class="vnd-seg-btn" data-vnd-page="page1">🏪 Vendors List</button>
+        </div>
+
+        <!-- VENDOR OVERVIEW DASHBOARD -->
         <div id="vndPageDashboard">
-          <div class="mgr-8kpi-grid" style="margin-bottom:12px;">
-            <div class="kpi-tile tile-purple" style="min-height:84px;">
-              <div class="kpi-tile-title">Total Vendors</div>
-              <div class="kpi-tile-val" id="vndDashKpiCount" style="font-size:1.15rem;">0</div>
+          <!-- Period Filter Bar: Daily / Weekly / Monthly / Quarterly / All Time + From Date / To Date -->
+          <div class="mgr-filter-bar" style="background:#eef2ff; border-color:#c7d2fe; flex-direction:column; align-items:stretch; gap:8px; margin-bottom:14px;">
+            <div style="display:flex; flex-wrap:wrap; gap:6px; align-items:center; justify-content:space-between;">
+              <div style="display:flex; flex-wrap:wrap; gap:6px; align-items:center;">
+                <span style="font-size:0.76rem; font-weight:900; color:#312e81;">QUICK RANGE:</span>
+                <button type="button" class="mini-btn" data-vnd-preset="daily" style="background:#ffffff; border-color:#a5b4fc; color:#312e81;">Daily</button>
+                <button type="button" class="mini-btn" data-vnd-preset="weekly" style="background:#ffffff; border-color:#a5b4fc; color:#312e81;">Weekly</button>
+                <button type="button" class="mini-btn" data-vnd-preset="monthly" style="background:#ffffff; border-color:#a5b4fc; color:#312e81;">Monthly</button>
+                <button type="button" class="mini-btn" data-vnd-preset="quarterly" style="background:#ffffff; border-color:#a5b4fc; color:#312e81;">Quarterly</button>
+                <button type="button" class="mini-btn" data-vnd-preset="all" style="background:#ffffff; border-color:#a5b4fc; color:#312e81;">All Time</button>
+              </div>
+              <button type="button" class="mini-btn" id="vndExportCsvBtn" style="background:#dcfce7; color:#15803d; border-color:#86efac;">⬇ Export CSV</button>
             </div>
-            <div class="kpi-tile tile-navy" style="min-height:84px;">
-              <div class="kpi-tile-title">Total Purchased</div>
-              <div class="kpi-tile-val" id="vndDashKpiPurchased" style="font-size:1.15rem;">₹0.00</div>
-            </div>
-            <div class="kpi-tile tile-teal" style="min-height:84px;">
-              <div class="kpi-tile-title">Total Paid</div>
-              <div class="kpi-tile-val" id="vndDashKpiPaid" style="font-size:1.15rem;">₹0.00</div>
-            </div>
-            <div class="kpi-tile tile-orange" style="min-height:84px;">
-              <div class="kpi-tile-title">Balance Due</div>
-              <div class="kpi-tile-val" id="vndDashKpiDue" style="font-size:1.15rem;">₹0.00</div>
+            <div style="display:flex; flex-wrap:wrap; gap:8px; align-items:center;">
+              <div class="mgr-filter-group" style="color:#312e81;">
+                <label for="vndFromDateInput">From Date:</label>
+                <input type="text" id="vndFromDateInput" placeholder="dd-mm-yyyy" maxlength="10" inputmode="numeric" style="width:108px; border-color:#a5b4fc; text-align:center;" />
+              </div>
+              <div class="mgr-filter-group" style="color:#312e81;">
+                <label for="vndToDateInput">To Date:</label>
+                <input type="text" id="vndToDateInput" placeholder="dd-mm-yyyy" maxlength="10" inputmode="numeric" style="width:108px; border-color:#a5b4fc; text-align:center;" />
+              </div>
+              <div class="mgr-filter-group" style="color:#312e81; flex:1; min-width:130px;">
+                <label for="vndShopFilterSelect">Vendor:</label>
+                <select id="vndShopFilterSelect" style="flex:1; border-color:#a5b4fc;"><option value="ALL">All Vendors</option></select>
+              </div>
             </div>
           </div>
 
-          <div id="vndDueAlertBox" class="hidden" style="background:#fef2f2; border:1.5px solid #fca5a5; border-radius:12px; padding:11px; margin-bottom:12px;">
+          <!-- 4 KPI Summary Cards -->
+          <div class="mgr-8kpi-grid" style="margin-bottom:14px;">
+            <div class="kpi-tile tile-purple" style="min-height:84px;">
+              <div class="kpi-tile-title">Total Vendors</div>
+              <div class="kpi-tile-val" id="vndDashKpiCount" style="font-size:1.2rem;">0</div>
+              <div class="kpi-tile-sub">Registered Suppliers</div>
+            </div>
+            <div class="kpi-tile tile-navy" style="min-height:84px;">
+              <div class="kpi-tile-title">Period Purchased</div>
+              <div class="kpi-tile-val" id="vndDashKpiPurchased" style="font-size:1.2rem;">₹0.00</div>
+              <div class="kpi-tile-sub">Total Bill Value</div>
+            </div>
+            <div class="kpi-tile tile-teal" style="min-height:84px;">
+              <div class="kpi-tile-title">Period Paid</div>
+              <div class="kpi-tile-val" id="vndDashKpiPaid" style="font-size:1.2rem;">₹0.00</div>
+              <div class="kpi-tile-sub">Settled Amount</div>
+            </div>
+            <div class="kpi-tile tile-orange" style="min-height:84px;">
+              <div class="kpi-tile-title">Balance Due</div>
+              <div class="kpi-tile-val" id="vndDashKpiDue" style="font-size:1.2rem;">₹0.00</div>
+              <div class="kpi-tile-sub">Pending Payable</div>
+            </div>
+          </div>
+
+          <div id="vndDueAlertBox" class="hidden" style="background:#fef2f2; border:1.5px solid #fca5a5; border-radius:12px; padding:11px; margin-bottom:14px;">
             <div style="font-size:0.84rem; font-weight:900; color:#b91c1c; margin-bottom:6px;">🚨 DUE DATE ALERTS (15-Day Payment Cycle)</div>
             <div id="vndDueAlertList" style="display:flex; flex-direction:column; gap:6px; font-size:0.8rem;"></div>
           </div>
 
-          <div class="card-title" style="font-size:0.92rem;">
-            <span>Vendor-Wise Summary</span>
-            <button type="button" class="mini-btn" id="vndExportCsvBtn" style="background:#dcfce7; color:#15803d; border-color:#86efac;">⬇ CSV</button>
-          </div>
-          <div class="mgr-table-wrap" style="margin-bottom:14px;">
-            <table class="mgr-table">
-              <thead><tr><th>Shop Name</th><th>Person</th><th>Phone</th><th>Category</th><th>Purchased</th><th>Paid</th><th>Due</th></tr></thead>
-              <tbody id="vndDashSummaryBody"></tbody>
-            </table>
+          <!-- Vendor-Wise Account Summary -->
+          <div class="vnd-section-box">
+            <div class="vnd-section-head">
+              <span class="vnd-section-title">📋 Vendor-Wise Account Summary</span>
+              <div style="display:flex; gap:6px;">
+                <button type="button" class="mini-btn" data-vnd-jump="page2" style="background:#eef2ff; color:#312e81; border-color:#c7d2fe;">+ New Purchase</button>
+                <button type="button" class="mini-btn" data-vnd-jump="page3" style="background:#ecfdf5; color:#065f46; border-color:#6ee7b7;">+ Pay Vendor</button>
+              </div>
+            </div>
+            <div class="mgr-table-wrap">
+              <table class="mgr-table">
+                <thead><tr><th>Shop Name</th><th>Contact &amp; Phone</th><th>Category</th><th>Purchased</th><th>Paid</th><th>Balance Due</th></tr></thead>
+                <tbody id="vndDashSummaryBody"></tbody>
+              </table>
+            </div>
           </div>
 
-          <div class="card-title" style="font-size:0.92rem;"><span>Purchase &amp; Payment History</span></div>
-          <div class="items-list" id="vndDashLedgerList" style="max-height:300px;"></div>
+          <!-- Purchase & Payment Ledger History -->
+          <div class="vnd-section-box" style="margin-bottom:0;">
+            <div class="vnd-section-head">
+              <span class="vnd-section-title">🧾 Purchase &amp; Payment History</span>
+              <span id="vndLedgerCountBadge" style="font-size:0.76rem; font-weight:800; color:#64748b;">0 entries</span>
+            </div>
+            <div id="vndDashLedgerList" style="max-height:340px; overflow-y:auto;"></div>
+          </div>
         </div>
 
-        <!-- PAGE 1: Vendor Entry Details -->
+        <!-- PAGE 1: Vendors Directory & New Vendor Entry -->
         <div id="vndPage1" class="hidden">
-          <div class="card-title" style="color:#3730a3;"><span>1️⃣ Vendor Entry Details</span></div>
-          <form id="vndPage1Form" style="background:#eef2ff; border:1.5px solid #c7d2fe; border-radius:12px; padding:14px; margin-bottom:14px;">
-            <div style="display:grid; grid-template-columns:1fr 1fr; gap:10px; margin-bottom:10px;">
-              <div>
-                <label for="v1ShopNameInput" style="display:block; font-size:0.78rem; font-weight:800; margin-bottom:4px;">Shop Name *</label>
-                <input type="text" id="v1ShopNameInput" class="form-control" placeholder="e.g. Sri Laxmi Bangles" required />
-              </div>
-              <div>
-                <label for="v1PersonNameInput" style="display:block; font-size:0.78rem; font-weight:800; margin-bottom:4px;">Person Name</label>
-                <input type="text" id="v1PersonNameInput" class="form-control" placeholder="Contact Person" />
-              </div>
+          <div class="vnd-section-box">
+            <div class="vnd-section-head">
+              <span class="vnd-section-title" style="color:#312e81;">🏪 Add New Vendor / Supplier</span>
             </div>
-            <div style="display:grid; grid-template-columns:1fr 1fr; gap:10px; margin-bottom:10px;">
-              <div>
-                <label for="v1PhoneInput" style="display:block; font-size:0.78rem; font-weight:800; margin-bottom:4px;">Phone Number (10 Digits)</label>
-                <input type="tel" id="v1PhoneInput" class="form-control" maxlength="10" inputmode="numeric" placeholder="10-digit mobile" />
+            <form id="vndPage1Form">
+              <div style="display:grid; grid-template-columns:1fr 1fr; gap:10px; margin-bottom:10px;">
+                <div>
+                  <label for="v1ShopNameInput" style="display:block; font-size:0.78rem; font-weight:800; margin-bottom:4px;">Shop Name *</label>
+                  <input type="text" id="v1ShopNameInput" class="form-control" placeholder="e.g. Sri Laxmi Bangles" required />
+                </div>
+                <div>
+                  <label for="v1PersonNameInput" style="display:block; font-size:0.78rem; font-weight:800; margin-bottom:4px;">Contact Person</label>
+                  <input type="text" id="v1PersonNameInput" class="form-control" placeholder="Owner / Manager Name" />
+                </div>
               </div>
-              <div>
-                <label for="v1CategorySelect" style="display:block; font-size:0.78rem; font-weight:800; margin-bottom:4px;">Category</label>
-                <select id="v1CategorySelect" class="form-control">
-                  <option value="General">General</option>
-                  <option value="Jewellery">Jewellery</option>
-                  <option value="Bangles">Bangles</option>
-                  <option value="Decoration">Decoration</option>
-                  <option value="Watches">Watches</option>
-                  <option value="Other">Other</option>
-                </select>
+              <div style="display:grid; grid-template-columns:1fr 1fr; gap:10px; margin-bottom:10px;">
+                <div>
+                  <label for="v1PhoneInput" style="display:block; font-size:0.78rem; font-weight:800; margin-bottom:4px;">Phone Number (10 Digits)</label>
+                  <input type="tel" id="v1PhoneInput" class="form-control" maxlength="10" inputmode="numeric" placeholder="10-digit WhatsApp mobile" />
+                </div>
+                <div>
+                  <label for="v1CategorySelect" style="display:block; font-size:0.78rem; font-weight:800; margin-bottom:4px;">Category</label>
+                  <select id="v1CategorySelect" class="form-control">
+                    <option value="General">General</option>
+                    <option value="Jewellery">Jewellery</option>
+                    <option value="Bangles">Bangles</option>
+                    <option value="Decoration">Decoration</option>
+                    <option value="Watches">Watches</option>
+                    <option value="Other">Other</option>
+                  </select>
+                </div>
               </div>
+              <div class="form-group">
+                <label for="v1AddressInput">Shop Address / City</label>
+                <input type="text" id="v1AddressInput" class="form-control" placeholder="Market / City" />
+              </div>
+              <button type="submit" class="btn-primary" style="width:100%; background:#312e81;">💾 Save Vendor Details</button>
+            </form>
+          </div>
+
+          <div class="vnd-section-box" style="margin-bottom:0;">
+            <div class="vnd-section-head">
+              <span class="vnd-section-title">Registered Vendors Directory</span>
             </div>
-            <div class="form-group">
-              <label for="v1AddressInput">Address</label>
-              <input type="text" id="v1AddressInput" class="form-control" placeholder="Shop Address / City" />
+            <div class="mgr-table-wrap">
+              <table class="mgr-table">
+                <thead><tr><th>Shop Name</th><th>Person</th><th>Phone</th><th>Category</th><th>Address</th><th>Del</th></tr></thead>
+                <tbody id="v1VendorsListBody"></tbody>
+              </table>
             </div>
-            <button type="submit" class="btn-primary" style="width:100%; background:#3730a3;">💾 Save Vendor Details</button>
-          </form>
-          <div class="mgr-table-wrap">
-            <table class="mgr-table">
-              <thead><tr><th>Shop Name</th><th>Person</th><th>Phone</th><th>Category</th><th>Address</th><th>Del</th></tr></thead>
-              <tbody id="v1VendorsListBody"></tbody>
-            </table>
           </div>
         </div>
 
         <!-- PAGE 2: Purchase Entry -->
         <div id="vndPage2" class="hidden">
-          <div class="card-title" style="color:#3730a3;"><span>2️⃣ Purchase Entry</span></div>
-          <form id="vndPage2Form" style="background:#f5f3ff; border:1.5px solid #ddd6fe; border-radius:12px; padding:14px;">
-            <div style="display:grid; grid-template-columns:1.2fr 0.8fr; gap:10px; margin-bottom:10px;">
-              <div>
-                <label for="v2ShopNameInput" style="display:block; font-size:0.78rem; font-weight:800; margin-bottom:4px;">Select or Type Shop Name (or New) *</label>
-                <input type="text" id="v2ShopNameInput" list="v2VendorShopDatalist" class="form-control" placeholder="Select or type shop..." required />
-                <datalist id="v2VendorShopDatalist"></datalist>
-              </div>
-              <div>
-                <label for="v2CategorySelect" style="display:block; font-size:0.78rem; font-weight:800; margin-bottom:4px;">Category</label>
-                <select id="v2CategorySelect" class="form-control">
-                  <option value="Default">Default (Vendor Category)</option>
-                  <option value="General">General</option>
-                  <option value="Jewellery">Jewellery</option>
-                  <option value="Bangles">Bangles</option>
-                  <option value="Decoration">Decoration</option>
-                  <option value="Watches">Watches</option>
-                  <option value="Other">Other</option>
-                </select>
-              </div>
+          <div class="vnd-section-box" style="margin-bottom:0;">
+            <div class="vnd-section-head">
+              <span class="vnd-section-title" style="color:#4338ca;">🛒 Record Supplier Purchase Bill</span>
             </div>
-            <div style="display:grid; grid-template-columns:1fr 1fr; gap:10px; margin-bottom:10px;">
-              <div>
-                <label for="v2PurchasedBySelect" style="display:block; font-size:0.78rem; font-weight:800; margin-bottom:4px;">Purchased By</label>
-                <select id="v2PurchasedBySelect" class="form-control">
-                  <option value="Rauf Azizi">Rauf Azizi</option>
-                  <option value="Rafeeq Azizi">Rafeeq Azizi</option>
-                  <option value="Rafay Azizi">Rafay Azizi</option>
-                </select>
+            <form id="vndPage2Form">
+              <div style="display:grid; grid-template-columns:1.2fr 0.8fr; gap:10px; margin-bottom:10px;">
+                <div>
+                  <label for="v2ShopNameInput" style="display:block; font-size:0.78rem; font-weight:800; margin-bottom:4px;">Select or Type Shop Name (or New) *</label>
+                  <input type="text" id="v2ShopNameInput" list="v2VendorShopDatalist" class="form-control" placeholder="Select or type shop..." required />
+                  <datalist id="v2VendorShopDatalist"></datalist>
+                </div>
+                <div>
+                  <label for="v2CategorySelect" style="display:block; font-size:0.78rem; font-weight:800; margin-bottom:4px;">Category</label>
+                  <select id="v2CategorySelect" class="form-control">
+                    <option value="Default">Default (Vendor Category)</option>
+                    <option value="General">General</option>
+                    <option value="Jewellery">Jewellery</option>
+                    <option value="Bangles">Bangles</option>
+                    <option value="Decoration">Decoration</option>
+                    <option value="Watches">Watches</option>
+                    <option value="Other">Other</option>
+                  </select>
+                </div>
               </div>
-              <div>
-                <label for="v2PayModeSelect" style="display:block; font-size:0.78rem; font-weight:800; margin-bottom:4px;">Payment Status / Mode</label>
-                <select id="v2PayModeSelect" class="form-control">
-                  <option value="Due">Credit / Due</option>
-                  <option value="Partial">Paid Partial</option>
-                  <option value="UPI">Paid UPI</option>
-                  <option value="Cash">Paid Cash</option>
-                </select>
+              <div style="display:grid; grid-template-columns:1fr 1fr; gap:10px; margin-bottom:10px;">
+                <div>
+                  <label for="v2PurchasedBySelect" style="display:block; font-size:0.78rem; font-weight:800; margin-bottom:4px;">Purchased By</label>
+                  <select id="v2PurchasedBySelect" class="form-control">
+                    <option value="Rauf Azizi">Rauf Azizi</option>
+                    <option value="Rafeeq Azizi">Rafeeq Azizi</option>
+                    <option value="Rafay Azizi">Rafay Azizi</option>
+                  </select>
+                </div>
+                <div>
+                  <label for="v2PayModeSelect" style="display:block; font-size:0.78rem; font-weight:800; margin-bottom:4px;">Payment Status / Mode</label>
+                  <select id="v2PayModeSelect" class="form-control">
+                    <option value="Due">Credit / Due</option>
+                    <option value="Partial">Paid Partial</option>
+                    <option value="UPI">Paid UPI</option>
+                    <option value="Cash">Paid Cash</option>
+                  </select>
+                </div>
               </div>
-            </div>
-            <div style="display:grid; grid-template-columns:1fr 1fr 1fr; gap:8px; margin-bottom:10px;">
-              <div>
-                <label for="v2DateInput" style="display:block; font-size:0.74rem; font-weight:800; margin-bottom:3px;">Date (dd-mm-yyyy)</label>
-                <input type="text" id="v2DateInput" class="form-control" maxlength="10" inputmode="numeric" />
+              <div style="display:grid; grid-template-columns:1fr 1fr 1fr; gap:8px; margin-bottom:10px;">
+                <div>
+                  <label for="v2DateInput" style="display:block; font-size:0.74rem; font-weight:800; margin-bottom:3px;">Date (dd-mm-yyyy)</label>
+                  <input type="text" id="v2DateInput" class="form-control" maxlength="10" inputmode="numeric" />
+                </div>
+                <div>
+                  <label for="v2TimeInput" style="display:block; font-size:0.74rem; font-weight:800; margin-bottom:3px;">Time (AM/PM)</label>
+                  <input type="text" id="v2TimeInput" class="form-control" placeholder="12:30 PM" />
+                </div>
+                <div>
+                  <label for="v2DueDateInput" style="display:block; font-size:0.74rem; font-weight:800; color:#b45309; margin-bottom:3px;">Due Date (+15 Days)</label>
+                  <input type="text" id="v2DueDateInput" class="form-control" maxlength="10" inputmode="numeric" style="background:#fffbeb;" />
+                </div>
               </div>
-              <div>
-                <label for="v2TimeInput" style="display:block; font-size:0.74rem; font-weight:800; margin-bottom:3px;">Time (AM/PM)</label>
-                <input type="text" id="v2TimeInput" class="form-control" placeholder="12:30 PM" />
+              <div style="display:grid; grid-template-columns:1fr 1fr 1fr; gap:8px; margin-bottom:10px;">
+                <div>
+                  <label for="v2TotalBillInput" style="display:block; font-size:0.75rem; font-weight:800; margin-bottom:3px;">Total Bill (₹) *</label>
+                  <input type="number" id="v2TotalBillInput" class="form-control" min="0.01" step="0.01" placeholder="0.00" required />
+                </div>
+                <div>
+                  <label for="v2PaidInput" style="display:block; font-size:0.75rem; font-weight:800; color:#15803d; margin-bottom:3px;">Paid (₹)</label>
+                  <input type="number" id="v2PaidInput" class="form-control" min="0" step="0.01" value="0" />
+                </div>
+                <div>
+                  <label style="display:block; font-size:0.75rem; font-weight:800; color:#b45309; margin-bottom:3px;">Balance (Auto)</label>
+                  <div id="v2BalancePreview" style="padding:9px 10px; background:#fffbeb; border:1px solid #fcd34d; border-radius:9px; font-weight:900; color:#b45309;">₹0.00</div>
+                </div>
               </div>
-              <div>
-                <label for="v2DueDateInput" style="display:block; font-size:0.74rem; font-weight:800; color:#b45309; margin-bottom:3px;">Due Date (+15 Days)</label>
-                <input type="text" id="v2DueDateInput" class="form-control" maxlength="10" inputmode="numeric" style="background:#fffbeb;" />
+              <div style="display:flex; gap:8px; align-items:center; margin-bottom:10px;">
+                <label for="v2ScreenshotInput" style="background:#1e3a8a; color:#ffffff; border-radius:9px; padding:9px 12px; font-size:0.8rem; font-weight:900; cursor:pointer; white-space:nowrap;">📷 Screenshot</label>
+                <input type="file" id="v2ScreenshotInput" accept="image/*" capture="environment" class="hidden" />
+                <input type="text" id="v2NoteInput" class="form-control" placeholder="Bill No / Remarks (optional)" style="flex:1;" />
               </div>
-            </div>
-            <div style="display:grid; grid-template-columns:1fr 1fr 1fr; gap:8px; margin-bottom:10px;">
-              <div>
-                <label for="v2TotalBillInput" style="display:block; font-size:0.75rem; font-weight:800; margin-bottom:3px;">Total Bill (₹) *</label>
-                <input type="number" id="v2TotalBillInput" class="form-control" min="0.01" step="0.01" placeholder="0.00" required />
+              <div id="v2PhotoPreviewWrap" class="hidden" style="margin-bottom:10px; display:flex; align-items:center; gap:10px; background:#f8fafc; padding:6px 8px; border-radius:8px; border:1px solid #cbd5e1;">
+                <img id="v2PhotoPreviewImg" class="bill-photo-thumb" alt="Screenshot" />
+                <span style="font-size:0.78rem; font-weight:800; color:#15803d; flex:1;">Screenshot attached ✓</span>
+                <button type="button" id="v2ClearPhotoBtn" class="mini-btn del">Remove</button>
               </div>
-              <div>
-                <label for="v2PaidInput" style="display:block; font-size:0.75rem; font-weight:800; color:#15803d; margin-bottom:3px;">Paid (₹)</label>
-                <input type="number" id="v2PaidInput" class="form-control" min="0" step="0.01" value="0" />
-              </div>
-              <div>
-                <label style="display:block; font-size:0.75rem; font-weight:800; color:#b45309; margin-bottom:3px;">Balance (Auto)</label>
-                <div id="v2BalancePreview" style="padding:9px 10px; background:#ffffff; border:1px solid #cbd5e1; border-radius:9px; font-weight:900; color:#b45309;">₹0.00</div>
-              </div>
-            </div>
-            <div style="display:flex; gap:8px; align-items:center; margin-bottom:10px;">
-              <label for="v2ScreenshotInput" style="background:#1e3a8a; color:#ffffff; border-radius:9px; padding:9px 12px; font-size:0.8rem; font-weight:900; cursor:pointer; white-space:nowrap;">📷 Screenshot</label>
-              <input type="file" id="v2ScreenshotInput" accept="image/*" capture="environment" class="hidden" />
-              <input type="text" id="v2NoteInput" class="form-control" placeholder="Bill No / Remarks (optional)" style="flex:1;" />
-            </div>
-            <div id="v2PhotoPreviewWrap" class="hidden" style="margin-bottom:10px; display:flex; align-items:center; gap:10px; background:#ffffff; padding:6px 8px; border-radius:8px; border:1px solid #cbd5e1;">
-              <img id="v2PhotoPreviewImg" class="bill-photo-thumb" alt="Screenshot" />
-              <span style="font-size:0.78rem; font-weight:800; color:#15803d; flex:1;">Screenshot attached ✓</span>
-              <button type="button" id="v2ClearPhotoBtn" class="mini-btn del">Remove</button>
-            </div>
-            <button type="submit" class="btn-primary" style="width:100%; background:#7c3aed;">✅ Save Purchase Entry</button>
-          </form>
+              <button type="submit" class="btn-primary" style="width:100%; background:#4338ca;">✅ Save Purchase Entry</button>
+            </form>
+          </div>
         </div>
 
         <!-- PAGE 3: Payment Details + WhatsApp Alert -->
         <div id="vndPage3" class="hidden">
-          <div class="card-title" style="color:#065f46;"><span>3️⃣ Payment Details</span></div>
-          <form id="vndPage3Form" style="background:#ecfdf5; border:1.5px solid #6ee7b7; border-radius:12px; padding:14px;">
-            <div style="display:grid; grid-template-columns:1fr 1fr; gap:10px; margin-bottom:10px;">
-              <div>
-                <label for="v3ShopSelect" style="display:block; font-size:0.78rem; font-weight:800; margin-bottom:4px;">Shop Name *</label>
-                <select id="v3ShopSelect" class="form-control" required></select>
-              </div>
-              <div>
-                <label for="v3PayModeSelect" style="display:block; font-size:0.78rem; font-weight:800; margin-bottom:4px;">Payment Mode</label>
-                <select id="v3PayModeSelect" class="form-control">
-                  <option value="UPI">📱 UPI</option>
-                  <option value="Cash">💵 Cash</option>
-                  <option value="Bank Transfer">🏦 Bank Transfer</option>
-                </select>
-              </div>
+          <div class="vnd-section-box" style="margin-bottom:0;">
+            <div class="vnd-section-head">
+              <span class="vnd-section-title" style="color:#065f46;">💸 Record Vendor Payment &amp; WhatsApp Receipt</span>
             </div>
-            <div style="display:grid; grid-template-columns:1fr 1fr; gap:10px; margin-bottom:10px;">
-              <div>
-                <label for="v3PaidBySelect" style="display:block; font-size:0.78rem; font-weight:800; margin-bottom:4px;">Paid By</label>
-                <select id="v3PaidBySelect" class="form-control">
-                  <option value="Rauf Azizi">Rauf Azizi</option>
-                  <option value="Rafay Azizi">Rafay Azizi</option>
-                  <option value="Rafeeq Azizi">Rafeeq Azizi</option>
-                </select>
+            <form id="vndPage3Form">
+              <div style="display:grid; grid-template-columns:1fr 1fr; gap:10px; margin-bottom:10px;">
+                <div>
+                  <label for="v3ShopSelect" style="display:block; font-size:0.78rem; font-weight:800; margin-bottom:4px;">Shop Name *</label>
+                  <select id="v3ShopSelect" class="form-control" required></select>
+                </div>
+                <div>
+                  <label for="v3PayModeSelect" style="display:block; font-size:0.78rem; font-weight:800; margin-bottom:4px;">Payment Mode</label>
+                  <select id="v3PayModeSelect" class="form-control">
+                    <option value="UPI">📱 UPI</option>
+                    <option value="Cash">💵 Cash</option>
+                    <option value="Bank Transfer">🏦 Bank Transfer</option>
+                  </select>
+                </div>
               </div>
-              <div>
-                <label for="v3PayAmountInput" style="display:block; font-size:0.78rem; font-weight:800; color:#065f46; margin-bottom:4px;">Bill Amount (Auto if Due) *</label>
-                <input type="number" id="v3PayAmountInput" class="form-control" min="0.01" step="0.01" required style="font-weight:900;" />
+              <div style="display:grid; grid-template-columns:1fr 1fr; gap:10px; margin-bottom:10px;">
+                <div>
+                  <label for="v3PaidBySelect" style="display:block; font-size:0.78rem; font-weight:800; margin-bottom:4px;">Paid By</label>
+                  <select id="v3PaidBySelect" class="form-control">
+                    <option value="Rauf Azizi">Rauf Azizi</option>
+                    <option value="Rafay Azizi">Rafay Azizi</option>
+                    <option value="Rafeeq Azizi">Rafeeq Azizi</option>
+                  </select>
+                </div>
+                <div>
+                  <label for="v3PayAmountInput" style="display:block; font-size:0.78rem; font-weight:800; color:#065f46; margin-bottom:4px;">Paid Amount (Auto if Due) *</label>
+                  <input type="number" id="v3PayAmountInput" class="form-control" min="0.01" step="0.01" required style="font-weight:900;" />
+                </div>
               </div>
-            </div>
-            <div id="v3DueInfoBanner" style="background:#ffffff; border:1px solid #a7f3d0; border-radius:9px; padding:8px 10px; margin-bottom:10px; font-size:0.8rem; font-weight:800; color:#065f46;">
-              Current Due Balance for Shop: ₹0.00
-            </div>
-            <div style="display:grid; grid-template-columns:1fr 1fr; gap:10px; margin-bottom:10px;">
-              <div>
-                <label for="v3DateInput" style="display:block; font-size:0.75rem; font-weight:800; margin-bottom:3px;">Date (dd-mm-yyyy)</label>
-                <input type="text" id="v3DateInput" class="form-control" maxlength="10" inputmode="numeric" />
+              <div id="v3DueInfoBanner" style="background:#ecfdf5; border:1px solid #6ee7b7; border-radius:9px; padding:8px 10px; margin-bottom:10px; font-size:0.8rem; font-weight:800; color:#065f46;">
+                Current Due Balance for Shop: ₹0.00
               </div>
-              <div>
-                <label for="v3TimeInput" style="display:block; font-size:0.75rem; font-weight:800; margin-bottom:3px;">Time (AM/PM)</label>
-                <input type="text" id="v3TimeInput" class="form-control" placeholder="12:30 PM" />
+              <div style="display:grid; grid-template-columns:1fr 1fr; gap:10px; margin-bottom:10px;">
+                <div>
+                  <label for="v3DateInput" style="display:block; font-size:0.75rem; font-weight:800; margin-bottom:3px;">Date (dd-mm-yyyy)</label>
+                  <input type="text" id="v3DateInput" class="form-control" maxlength="10" inputmode="numeric" />
+                </div>
+                <div>
+                  <label for="v3TimeInput" style="display:block; font-size:0.75rem; font-weight:800; margin-bottom:3px;">Time (AM/PM)</label>
+                  <input type="text" id="v3TimeInput" class="form-control" placeholder="12:30 PM" />
+                </div>
               </div>
-            </div>
-            <div style="display:flex; gap:8px; align-items:center; margin-bottom:10px;">
-              <input type="text" id="v3UpiRefInput" class="form-control" placeholder="UPI Reference ID (optional)" style="flex:1;" />
-              <label for="v3PhotoInput" style="background:#0369a1; color:#ffffff; border-radius:9px; padding:9px 12px; font-size:0.8rem; font-weight:900; cursor:pointer; white-space:nowrap;">📷 Photo</label>
-              <input type="file" id="v3PhotoInput" accept="image/*" capture="environment" class="hidden" />
-            </div>
-            <div id="v3PhotoPreviewWrap" class="hidden" style="margin-bottom:10px; display:flex; align-items:center; gap:10px; background:#ffffff; padding:6px 8px; border-radius:8px; border:1px solid #cbd5e1;">
-              <img id="v3PhotoPreviewImg" class="bill-photo-thumb" alt="Proof" />
-              <span style="font-size:0.78rem; font-weight:800; color:#15803d; flex:1;">Photo attached ✓</span>
-              <button type="button" id="v3ClearPhotoBtn" class="mini-btn del">Remove</button>
-            </div>
-            <button type="submit" class="btn-primary" style="width:100%; background:#16a34a; font-size:0.94rem;">💬 Confirm &amp; Record Bill Payment + WhatsApp Alert</button>
-          </form>
+              <div style="display:flex; gap:8px; align-items:center; margin-bottom:10px;">
+                <input type="text" id="v3UpiRefInput" class="form-control" placeholder="UPI Reference ID (optional)" style="flex:1;" />
+                <label for="v3PhotoInput" style="background:#0369a1; color:#ffffff; border-radius:9px; padding:9px 12px; font-size:0.8rem; font-weight:900; cursor:pointer; white-space:nowrap;">📷 Photo</label>
+                <input type="file" id="v3PhotoInput" accept="image/*" capture="environment" class="hidden" />
+              </div>
+              <div id="v3PhotoPreviewWrap" class="hidden" style="margin-bottom:10px; display:flex; align-items:center; gap:10px; background:#f8fafc; padding:6px 8px; border-radius:8px; border:1px solid #cbd5e1;">
+                <img id="v3PhotoPreviewImg" class="bill-photo-thumb" alt="Proof" />
+                <span style="font-size:0.78rem; font-weight:800; color:#15803d; flex:1;">Photo attached ✓</span>
+                <button type="button" id="v3ClearPhotoBtn" class="mini-btn del">Remove</button>
+              </div>
+              <button type="submit" class="btn-primary" style="width:100%; background:#16a34a; font-size:0.94rem;">💬 Confirm &amp; Record Bill Payment + WhatsApp Alert</button>
+            </form>
+          </div>
         </div>
       </div>
 
@@ -1904,6 +2123,29 @@
             <button type="submit" class="btn-primary" style="background:#059669; padding:9px 14px;">+ Add</button>
           </div>
         </form>
+        <div class="mgr-filter-bar" style="background:#f0fdf4; border-color:#86efac; flex-direction:column; align-items:stretch; gap:8px;">
+          <div style="display:flex; flex-wrap:wrap; gap:6px; align-items:center; justify-content:space-between;">
+            <div style="display:flex; flex-wrap:wrap; gap:6px; align-items:center;">
+              <span style="font-size:0.76rem; font-weight:900; color:#065f46;">QUICK RANGE:</span>
+              <button type="button" class="mini-btn" data-exp-preset="daily" style="background:#ffffff; border-color:#6ee7b7; color:#065f46;">Daily</button>
+              <button type="button" class="mini-btn" data-exp-preset="weekly" style="background:#ffffff; border-color:#6ee7b7; color:#065f46;">Weekly</button>
+              <button type="button" class="mini-btn" data-exp-preset="monthly" style="background:#ffffff; border-color:#6ee7b7; color:#065f46;">Monthly</button>
+              <button type="button" class="mini-btn" data-exp-preset="quarterly" style="background:#ffffff; border-color:#6ee7b7; color:#065f46;">Quarterly</button>
+              <button type="button" class="mini-btn" data-exp-preset="all" style="background:#ffffff; border-color:#6ee7b7; color:#065f46;">All Time</button>
+            </div>
+            <span id="expFilteredTotalBadge" style="font-size:0.78rem; font-weight:900; color:#b91c1c; background:#fee2e2; padding:3px 9px; border-radius:999px;">Filtered Total: ₹0.00</span>
+          </div>
+          <div style="display:flex; flex-wrap:wrap; gap:8px; align-items:center;">
+            <div class="mgr-filter-group" style="color:#065f46;">
+              <label for="expFromDateInput">From Date:</label>
+              <input type="text" id="expFromDateInput" placeholder="dd-mm-yyyy" maxlength="10" inputmode="numeric" style="width:108px; border-color:#6ee7b7; text-align:center;" />
+            </div>
+            <div class="mgr-filter-group" style="color:#065f46;">
+              <label for="expToDateInput">To Date:</label>
+              <input type="text" id="expToDateInput" placeholder="dd-mm-yyyy" maxlength="10" inputmode="numeric" style="width:108px; border-color:#6ee7b7; text-align:center;" />
+            </div>
+          </div>
+        </div>
         <div class="mgr-table-wrap">
           <table class="mgr-table">
             <thead><tr><th>Date</th><th>Type</th><th>Category</th><th>Particulars</th><th>Mode</th><th>Amount</th><th>Del</th></tr></thead>
@@ -2066,7 +2308,7 @@
           <span>👥 Staff Management, PINs &amp; Rewards</span>
         </div>
 
-        <div class="mgr-8kpi-grid" style="grid-template-columns:repeat(3, minmax(0, 1fr)); margin-bottom:14px;">
+        <div class="mgr-8kpi-grid" style="margin-bottom:14px;">
           <div class="kpi-tile tile-orange" style="min-height:84px;">
             <div class="kpi-tile-title">🥇 Most Days Present</div>
             <div class="kpi-tile-val" id="repTopAttendance" style="font-size:0.96rem;">—</div>
@@ -2078,6 +2320,10 @@
           <div class="kpi-tile tile-navy" style="min-height:84px;">
             <div class="kpi-tile-title">🥇 Top Billing Amount</div>
             <div class="kpi-tile-val" id="repTopBilling" style="font-size:0.96rem;">—</div>
+          </div>
+          <div class="kpi-tile tile-teal" style="min-height:84px;">
+            <div class="kpi-tile-title">👑 Customer Champion • Most Bills</div>
+            <div class="kpi-tile-val" id="repTopBillsCount" style="font-size:0.96rem;">—</div>
           </div>
         </div>
 
@@ -4286,27 +4532,85 @@
         });
       }
 
+      function applyQuickDateRangeToInputs(preset, fromInputId, toInputId, renderCallback) {
+        const now = new Date();
+        const todayKey = getTodayKey(now);
+        const fInp = document.getElementById(fromInputId);
+        const tInp = document.getElementById(toInputId);
+        if (!fInp || !tInp) return;
+
+        if (preset === "all") {
+          fInp.value = "";
+          tInp.value = "";
+        } else {
+          let fromKey = todayKey;
+          if (preset === "weekly") {
+            const dayOfWeek = now.getDay();
+            const diffToMon = dayOfWeek === 0 ? 6 : dayOfWeek - 1;
+            const mon = new Date(now.getFullYear(), now.getMonth(), now.getDate() - diffToMon);
+            fromKey = getTodayKey(mon);
+          } else if (preset === "monthly") {
+            fromKey = `${now.getFullYear()}-${String(now.getMonth() + 1).padStart(2, "0")}-01`;
+          } else if (preset === "quarterly") {
+            const qStartMonth = Math.floor(now.getMonth() / 3) * 3;
+            fromKey = `${now.getFullYear()}-${String(qStartMonth + 1).padStart(2, "0")}-01`;
+          }
+          fInp.value = formatDateKeyToDDMMYYYY(fromKey);
+          tInp.value = formatDateKeyToDDMMYYYY(todayKey);
+        }
+        if (typeof renderCallback === "function") renderCallback();
+      }
+
       function renderCashOnlineTab() {
+        const fInp = document.getElementById("coFromDateInput");
+        const tInp = document.getElementById("coToDateInput");
+        let fromKey = parseDDMMYYYYToDateKey(fInp ? fInp.value : "");
+        let toKey = parseDDMMYYYYToDateKey(tInp ? tInp.value : "");
+        if (fromKey && toKey && fromKey > toKey) {
+          const tmp = fromKey; fromKey = toKey; toKey = tmp;
+        }
+        const badgeEl = document.getElementById("coPeriodBadge");
+        if (badgeEl) {
+          badgeEl.textContent = (fromKey || toKey)
+            ? `${fromKey ? formatDateKeyToDDMMYYYY(fromKey) : "Start"} → ${toKey ? formatDateKeyToDDMMYYYY(toKey) : "Today"}`
+            : "All Time";
+        }
+
         let cashIn = 0, onlineIn = 0, cashOut = 0, onlineOut = 0;
         const rows = [];
         (state.savedBills || []).forEach((b) => {
+          if (fromKey && b.dateKey < fromKey) return;
+          if (toKey && b.dateKey > toKey) return;
           const amt = Number(b.finalAmount || 0);
           if (b.payMode === "online") onlineIn += amt;
           else if (b.payMode === "partial") { onlineIn += Number(b.onlineAmount || 0); cashIn += Number(b.cashAmount || 0); }
           else cashIn += amt;
-          rows.push({ d: formatDateKeyToDDMMYYYY(b.dateKey, b.displayDate), t: getBillDisplayTime(b), desc: `Bill ${b.estNo}`, mode: (b.payMode || "cash").toUpperCase(), inAmt: amt, outAmt: 0 });
+          rows.push({ ts: Number(b.createdAt || 0), d: formatDateKeyToDDMMYYYY(b.dateKey, b.displayDate), t: getBillDisplayTime(b), desc: `Bill ${b.estNo}`, mode: (b.payMode || "cash").toUpperCase(), inAmt: amt, outAmt: 0 });
         });
         (state.accountsLedger || []).forEach((e) => {
+          if (fromKey && e.dateKey < fromKey) return;
+          if (toKey && e.dateKey > toKey) return;
           const amt = Number(e.amount || 0);
           const isOn = (e.payMode || "").toLowerCase().includes("online") || (e.payMode || "").toLowerCase().includes("upi");
           if (e.type === "income") { if (isOn) onlineIn += amt; else cashIn += amt; }
           else { if (isOn) onlineOut += amt; else cashOut += amt; }
-          rows.push({ d: formatDateKeyToDDMMYYYY(e.dateKey), t: e.displayTime || "", desc: e.description || e.category, mode: e.payMode || "Cash", inAmt: e.type === "income" ? amt : 0, outAmt: e.type === "expense" ? amt : 0 });
+          rows.push({ ts: Number(e.createdAt || 0), d: formatDateKeyToDDMMYYYY(e.dateKey), t: e.displayTime || "", desc: e.description || e.category, mode: e.payMode || "Cash", inAmt: e.type === "income" ? amt : 0, outAmt: e.type === "expense" ? amt : 0 });
         });
+        (state.vendorEntries || []).forEach((v) => {
+          if (fromKey && v.dateKey < fromKey) return;
+          if (toKey && v.dateKey > toKey) return;
+          const paid = Number(v.paidAmount || 0);
+          if (paid > 0) {
+            const isOn = v.payMode === "UPI" || v.payMode === "Bank Transfer";
+            if (isOn) onlineOut += paid; else cashOut += paid;
+            rows.push({ ts: Number(v.createdAt || 0), d: formatDateKeyToDDMMYYYY(v.dateKey), t: v.displayTime || "", desc: `Vendor: ${v.shopName}`, mode: v.payMode || "Cash", inAmt: 0, outAmt: paid });
+          }
+        });
+        rows.sort((a, b) => b.ts - a.ts);
         document.getElementById("coCashNetVal").textContent = formatMoney(cashIn - cashOut);
         document.getElementById("coOnlineNetVal").textContent = formatMoney(onlineIn - onlineOut);
         document.getElementById("coCombinedVal").textContent = formatMoney((cashIn + onlineIn) - (cashOut + onlineOut));
-        document.getElementById("coLedgerBody").innerHTML = rows.slice(0, 80).map((r) => `<tr><td>${escapeHtml(r.d)} ${escapeHtml(r.t)}</td><td><strong>${escapeHtml(r.desc)}</strong></td><td>${escapeHtml(r.mode)}</td><td style="color:#15803d; font-weight:800;">${r.inAmt > 0 ? formatMoney(r.inAmt) : "—"}</td><td style="color:#dc2626; font-weight:800;">${r.outAmt > 0 ? formatMoney(r.outAmt) : "—"}</td></tr>`).join("") || `<tr><td colspan="5" style="text-align:center; padding:14px;">No transactions yet.</td></tr>`;
+        document.getElementById("coLedgerBody").innerHTML = rows.slice(0, 120).map((r) => `<tr><td>${escapeHtml(r.d)} ${escapeHtml(r.t)}</td><td><strong>${escapeHtml(r.desc)}</strong></td><td>${escapeHtml(r.mode)}</td><td style="color:#15803d; font-weight:800;">${r.inAmt > 0 ? formatMoney(r.inAmt) : "—"}</td><td style="color:#dc2626; font-weight:800;">${r.outAmt > 0 ? formatMoney(r.outAmt) : "—"}</td></tr>`).join("") || `<tr><td colspan="5" style="text-align:center; padding:14px;">No transactions found for selected dates.</td></tr>`;
       }
 
       function renderManagerBillsList() {
@@ -4348,15 +4652,17 @@
       }
 
       /* =====================================================================
-         4-PAGE VENDOR MANAGEMENT (Dashboard + Page 1 + Page 2 + Page 3)
+         4-PAGE VENDOR MANAGEMENT (Overview + Purchase + Payment + Directory)
          ===================================================================== */
       let pendingV2Photo = "";
       let pendingV3Photo = "";
 
-      function getVendorStats(vendorId) {
+      function getVendorStats(vendorId, fromKey, toKey) {
         let totalPurchased = 0, totalPaid = 0;
         (state.vendorEntries || []).forEach((e) => {
           if (e.vendorId !== vendorId) return;
+          if (fromKey && e.dateKey < fromKey) return;
+          if (toKey && e.dateKey > toKey) return;
           totalPurchased += Number(e.billAmount || 0);
           totalPaid += Number(e.paidAmount || 0);
         });
@@ -4366,8 +4672,7 @@
       function switchVendorSubPage(page) {
         document.querySelectorAll("[data-vnd-page]").forEach((b) => {
           const act = b.getAttribute("data-vnd-page") === page;
-          b.className = act ? "btn-resume" : "btn-secondary";
-          b.style.background = act ? "#3730a3" : "";
+          b.classList.toggle("active", act);
         });
         document.getElementById("vndPageDashboard").classList.toggle("hidden", page !== "dashboard");
         document.getElementById("vndPage1").classList.toggle("hidden", page !== "page1");
@@ -4382,26 +4687,53 @@
 
       function renderVendorDashboard() {
         const vendors = state.vendors || [];
-        const entries = state.vendorEntries || [];
+        const allEntries = state.vendorEntries || [];
+
+        const fInp = document.getElementById("vndFromDateInput");
+        const tInp = document.getElementById("vndToDateInput");
+        const shopSel = document.getElementById("vndShopFilterSelect");
+        let fromKey = parseDDMMYYYYToDateKey(fInp ? fInp.value : "");
+        let toKey = parseDDMMYYYYToDateKey(tInp ? tInp.value : "");
+        if (fromKey && toKey && fromKey > toKey) {
+          const tmp = fromKey; fromKey = toKey; toKey = tmp;
+        }
+
+        if (shopSel) {
+          const prevVal = shopSel.value || "ALL";
+          shopSel.innerHTML = `<option value="ALL">All Vendors (${vendors.length})</option>` +
+            vendors.map((v) => `<option value="${escapeHtml(v.id)}">${escapeHtml(v.name)}</option>`).join("");
+          if (prevVal === "ALL" || vendors.some((v) => v.id === prevVal)) shopSel.value = prevVal;
+        }
+        const selectedVendorId = shopSel ? shopSel.value : "ALL";
+
+        const badgeEl = document.getElementById("vndPeriodBadge");
+        if (badgeEl) {
+          badgeEl.textContent = (fromKey || toKey)
+            ? `${fromKey ? formatDateKeyToDDMMYYYY(fromKey) : "Start"} → ${toKey ? formatDateKeyToDDMMYYYY(toKey) : "Today"}`
+            : "All Time";
+        }
+
         let gPurch = 0, gPaid = 0;
         const todayKey = getTodayKey();
         const alerts = [];
+        const visibleVendors = selectedVendorId === "ALL" ? vendors : vendors.filter((v) => v.id === selectedVendorId);
 
-        vendors.forEach((v) => {
-          const st = getVendorStats(v.id);
+        visibleVendors.forEach((v) => {
+          const st = getVendorStats(v.id, fromKey, toKey);
           gPurch += st.totalPurchased; gPaid += st.totalPaid;
-          if (st.due > 0) {
-            const vBills = entries.filter((e) => e.vendorId === v.id && Number(e.billAmount || 0) > 0);
+          const overallSt = getVendorStats(v.id);
+          if (overallSt.due > 0) {
+            const vBills = allEntries.filter((e) => e.vendorId === v.id && Number(e.billAmount || 0) > 0);
             let dueKey = "";
             vBills.forEach((b) => {
               const dk = b.dueDateKey || addDaysToDateKey(b.dateKey || todayKey, 15);
               if (!dueKey || dk < dueKey) dueKey = dk;
             });
-            alerts.push({ name: v.name, due: st.due, dueDisp: formatDateKeyToDDMMYYYY(dueKey || addDaysToDateKey(todayKey, 15)), overdue: dueKey && dueKey <= todayKey });
+            alerts.push({ name: v.name, due: overallSt.due, dueDisp: formatDateKeyToDDMMYYYY(dueKey || addDaysToDateKey(todayKey, 15)), overdue: dueKey && dueKey <= todayKey });
           }
         });
 
-        document.getElementById("vndDashKpiCount").textContent = String(vendors.length);
+        document.getElementById("vndDashKpiCount").textContent = String(visibleVendors.length);
         document.getElementById("vndDashKpiPurchased").textContent = formatMoney(gPurch);
         document.getElementById("vndDashKpiPaid").textContent = formatMoney(gPaid);
         document.getElementById("vndDashKpiDue").textContent = formatMoney(Math.max(0, gPurch - gPaid));
@@ -4413,25 +4745,38 @@
           document.getElementById("vndDueAlertList").innerHTML = alerts.map((a) => `<div style="display:flex; justify-content:space-between; background:#fff; padding:6px 9px; border-radius:8px; border:1px solid #fecaca;"><span><strong>${escapeHtml(a.name)}</strong> • Due: <strong style="color:#b91c1c;">${formatMoney(a.due)}</strong></span><span style="background:${a.overdue ? "#dc2626" : "#f59e0b"}; color:#fff; padding:2px 7px; border-radius:6px; font-weight:900; font-size:0.72rem;">${a.overdue ? "DUE NOW" : "DUE " + escapeHtml(a.dueDisp)}</span></div>`).join("");
         }
 
-        document.getElementById("vndDashSummaryBody").innerHTML = vendors.length === 0
-          ? `<tr><td colspan="7" style="text-align:center; padding:14px;">No vendors added yet.</td></tr>`
-          : vendors.map((v) => {
-              const st = getVendorStats(v.id);
-              return `<tr><td><strong>${escapeHtml(v.name)}</strong></td><td>${escapeHtml(v.personName || "—")}</td><td>${escapeHtml(v.phone || "—")}</td><td>${escapeHtml(v.category || "General")}</td><td>${formatMoney(st.totalPurchased)}</td><td style="color:#15803d; font-weight:800;">${formatMoney(st.totalPaid)}</td><td style="color:${st.due > 0 ? "#dc2626" : "#15803d"}; font-weight:900;">${formatMoney(st.due)}</td></tr>`;
-            }).join("");
+        document.getElementById("vndDashSummaryBody").innerHTML = visibleVendors.length === 0
+          ? `<tr><td colspan="6" style="text-align:center; padding:14px;">No vendors added yet.</td></tr>`
+          : visibleVendors.map((v) => {
+              const st = getVendorStats(v.id, fromKey, toKey);
+              const contactLine = [v.personName, v.phone].filter(Boolean).join(" • ") || "—";
+              return `<tr><td><strong>${escapeHtml(v.name)}</strong></td><td>${escapeHtml(contactLine)}</td><td><span class="vnd-type-pill" style="margin-left:0;">${escapeHtml(v.category || "General")}</span></td><td>${formatMoney(st.totalPurchased)}</td><td style="color:#15803d; font-weight:800;">${formatMoney(st.totalPaid)}</td><td style="color:${st.due > 0 ? "#dc2626" : "#15803d"}; font-weight:900;">${formatMoney(st.due)}</td></tr>`;
+            }).join("") +
+            `<tr class="total-row"><td colspan="3">TOTAL (${visibleVendors.length} Vendors)</td><td>${formatMoney(gPurch)}</td><td style="color:#15803d;">${formatMoney(gPaid)}</td><td style="color:#dc2626;">${formatMoney(Math.max(0, gPurch - gPaid))}</td></tr>`;
+
+        const filteredEntries = allEntries.filter((e) => {
+          if (selectedVendorId !== "ALL" && e.vendorId !== selectedVendorId) return false;
+          if (fromKey && e.dateKey < fromKey) return false;
+          if (toKey && e.dateKey > toKey) return false;
+          return true;
+        });
+
+        const cntBadge = document.getElementById("vndLedgerCountBadge");
+        if (cntBadge) cntBadge.textContent = `${filteredEntries.length} ${filteredEntries.length === 1 ? "entry" : "entries"}`;
 
         const ledgerEl = document.getElementById("vndDashLedgerList");
-        ledgerEl.innerHTML = entries.length === 0
-          ? `<div class="empty-bill">No purchase bills or payments recorded yet.</div>`
-          : entries.map((e) => {
+        ledgerEl.innerHTML = filteredEntries.length === 0
+          ? `<div class="empty-bill">No purchase bills or payments found for selected dates.</div>`
+          : filteredEntries.map((e) => {
               const isPay = Number(e.billAmount || 0) <= 0;
               const imgHtml = e.photoData ? `<img src="${e.photoData}" class="bill-photo-thumb" data-vnd-photo="${escapeHtml(e.id)}" />` : "";
-              return `<div class="bill-item-row" style="background:${isPay ? "#ecfdf5" : "#fff"};"><div style="display:flex; gap:9px; align-items:center;">${imgHtml}<div><strong>${escapeHtml(e.shopName)}</strong> ${isPay ? "(PAYMENT)" : `[${escapeHtml(e.category || "General")}]`}<div style="font-size:0.78rem; font-weight:800;">${isPay ? `Paid: ${formatMoney(e.paidAmount)} (${escapeHtml(e.payMode)})` : `Bill: ${formatMoney(e.billAmount)} • Paid: ${formatMoney(e.paidAmount)} • Bal: ${formatMoney(Math.max(0, e.billAmount - e.paidAmount))}`}</div><div style="font-size:0.72rem; color:var(--muted);">${escapeHtml(formatDateKeyToDDMMYYYY(e.dateKey))} • ${escapeHtml(e.displayTime || "")}${e.dueDateKey ? " • Due: " + escapeHtml(formatDateKeyToDDMMYYYY(e.dueDateKey)) : ""}${e.purchasedBy ? " • By: " + escapeHtml(e.purchasedBy) : ""}${e.paidBy ? " • Paid By: " + escapeHtml(e.paidBy) : ""}</div></div></div><button type="button" class="mini-btn del" data-del-vnde="${escapeHtml(e.id)}">✕</button></div>`;
+              const pillLabel = isPay ? `PAYMENT • ${escapeHtml(e.payMode || "Cash")}` : escapeHtml(e.category || "Purchase");
+              return `<div class="vnd-ledger-card ${isPay ? "payment" : ""}"><div style="display:flex; gap:10px; align-items:center;">${imgHtml}<div><div style="font-size:0.9rem;"><strong>${escapeHtml(e.shopName)}</strong><span class="vnd-type-pill">${pillLabel}</span></div><div style="font-size:0.8rem; font-weight:800; margin-top:2px;">${isPay ? `Paid: <span style="color:#15803d;">${formatMoney(e.paidAmount)}</span>` : `Bill: ${formatMoney(e.billAmount)} • Paid: <span style="color:#15803d;">${formatMoney(e.paidAmount)}</span> • Bal: <span style="color:#b45309;">${formatMoney(Math.max(0, e.billAmount - e.paidAmount))}</span>`}</div><div style="font-size:0.73rem; color:var(--muted); margin-top:2px;">${escapeHtml(formatDateKeyToDDMMYYYY(e.dateKey))} • ${escapeHtml(e.displayTime || "")}${e.dueDateKey ? " • Due: " + escapeHtml(formatDateKeyToDDMMYYYY(e.dueDateKey)) : ""}${e.purchasedBy ? " • By: " + escapeHtml(e.purchasedBy) : ""}${e.paidBy ? " • Paid By: " + escapeHtml(e.paidBy) : ""}${e.note ? " • " + escapeHtml(e.note) : ""}</div></div></div><button type="button" class="mini-btn del" data-del-vnde="${escapeHtml(e.id)}">✕</button></div>`;
             }).join("");
 
         ledgerEl.querySelectorAll("[data-vnd-photo]").forEach((img) => {
           img.addEventListener("click", () => {
-            const found = entries.find((x) => x.id === img.getAttribute("data-vnd-photo"));
+            const found = allEntries.find((x) => x.id === img.getAttribute("data-vnd-photo"));
             if (found && found.photoData) { document.getElementById("photoViewerImg").src = found.photoData; document.getElementById("photoViewerModal").classList.remove("hidden"); }
           });
         });
@@ -4492,10 +4837,29 @@
          EXPENSES, BUSINESS REPORTS, STAFF HUB & OTHER SHOPS TABS
          ===================================================================== */
       function renderExpensesTab() {
-        document.getElementById("accDateInput").value = formatDisplayDate(new Date());
-        const list = state.accountsLedger || [];
+        const accDateEl = document.getElementById("accDateInput");
+        if (accDateEl && !accDateEl.value) accDateEl.value = formatDisplayDate(new Date());
+
+        const fInp = document.getElementById("expFromDateInput");
+        const tInp = document.getElementById("expToDateInput");
+        let fromKey = parseDDMMYYYYToDateKey(fInp ? fInp.value : "");
+        let toKey = parseDDMMYYYYToDateKey(tInp ? tInp.value : "");
+        if (fromKey && toKey && fromKey > toKey) {
+          const tmp = fromKey; fromKey = toKey; toKey = tmp;
+        }
+
+        const list = (state.accountsLedger || []).filter((e) => {
+          if (fromKey && e.dateKey < fromKey) return false;
+          if (toKey && e.dateKey > toKey) return false;
+          return true;
+        });
+
+        const totalFilteredExp = list.reduce((sum, e) => sum + (e.type === "income" ? 0 : Number(e.amount || 0)), 0);
+        const totBadge = document.getElementById("expFilteredTotalBadge");
+        if (totBadge) totBadge.textContent = `Filtered Total: ${formatMoney(totalFilteredExp)} (${list.length})`;
+
         document.getElementById("mgrAccountsTableBody").innerHTML = list.length === 0
-          ? `<tr><td colspan="7" style="text-align:center; padding:14px;">No manual expenses or extra income added yet.</td></tr>`
+          ? `<tr><td colspan="7" style="text-align:center; padding:14px;">No expenses recorded for selected dates.</td></tr>`
           : list.map((e) => `
             <tr>
               <td>${escapeHtml(formatDateKeyToDDMMYYYY(e.dateKey))}</td>
@@ -4520,6 +4884,7 @@
             if (entry) {
               entry.amount = newAmt;
               saveState();
+              renderExpensesTab();
               showToast(`Updated amount to ${formatMoney(newAmt)} ✓`);
             }
           });
@@ -5040,7 +5405,7 @@
           }
         }
 
-        let topAtt = null, topCom = null, topBill = null;
+        let topAtt = null, topCom = null, topBill = null, topBillsCount = null;
         const staffMetrics = state.staff.map((s) => {
           let billsAmt = 0, comAmt = 0, billsCnt = 0;
           (state.savedBills || []).forEach((b) => {
@@ -5059,12 +5424,15 @@
           if (!topAtt || presDays > topAtt.days) topAtt = { name: s.name, days: presDays };
           if (!topCom || comAmt > topCom.val) topCom = { name: s.name, val: comAmt };
           if (!topBill || billsAmt > topBill.val) topBill = { name: s.name, val: billsAmt };
+          if (!topBillsCount || billsCnt > topBillsCount.cnt) topBillsCount = { id: s.id, name: s.name, code: s.code, cnt: billsCnt, amt: billsAmt, presDays };
           return { staff: s, billsCnt, billsAmt, comAmt, presDays };
         });
 
         document.getElementById("repTopAttendance").textContent = topAtt && topAtt.days > 0 ? `${topAtt.name} (${topAtt.days}d)` : "—";
         document.getElementById("repTopCommission").textContent = topCom && topCom.val > 0 ? `${topCom.name} (${formatMoney(topCom.val)})` : "—";
         document.getElementById("repTopBilling").textContent = topBill && topBill.val > 0 ? `${topBill.name} (${formatMoney(topBill.val)})` : "—";
+        const topCntEl = document.getElementById("repTopBillsCount");
+        if (topCntEl) topCntEl.textContent = topBillsCount && topBillsCount.cnt > 0 ? `${topBillsCount.name} (${topBillsCount.cnt} Bills)` : "—";
 
         document.getElementById("mgrStaffEditRows").innerHTML = state.staff.map((s, i) => `
           <tr>
@@ -5105,22 +5473,34 @@
             })
             .sort((a, b) => (b.score - a.score) || (b.billsAmt - a.billsAmt));
 
+          const legendLeader = ranked.reduce((best, cur) => (!best || cur.billsCnt > best.billsCnt) ? cur : best, null);
+
           if (podiumEl) {
             const podiumStyles = [
-              { cls: "gold", medal: "🥇 #1 STAR PERFORMER", tag: "Eligible: Gold Bonus" },
-              { cls: "silver", medal: "🥈 #2 RUNNER-UP", tag: "Eligible: Silver Bonus" },
-              { cls: "bronze", medal: "🥉 #3 TOP ACHIEVER", tag: "Eligible: Merit Award" }
+              { cls: "gold", medal: "🥇 #1 STAR PERFORMER" },
+              { cls: "silver", medal: "🥈 #2 RUNNER-UP" },
+              { cls: "bronze", medal: "🥉 #3 TOP ACHIEVER" }
             ];
-            podiumEl.innerHTML = ranked.slice(0, 3).map((m, idx) => {
+            const top3Html = ranked.slice(0, 3).map((m, idx) => {
               const st = podiumStyles[idx];
               return `
                 <div class="perf-podium-card ${st.cls}">
                   <div class="perf-podium-rank">${st.medal}</div>
                   <div class="perf-podium-name">${escapeHtml(m.staff.name.toUpperCase())} (${escapeHtml(m.staff.code)})</div>
                   <div class="perf-podium-stat">Sales: <strong style="color:#ffffff;">${formatMoney(m.billsAmt)}</strong> (${m.sharePct}% share)</div>
-                  <div class="perf-podium-stat">${m.presDays}d Present • Avg/Bill: ${formatMoney(m.avgTicket)} • Score: <strong style="color:#6ee7b7;">${m.score}/100</strong></div>
+                  <div class="perf-podium-stat">${m.billsCnt} Bills • ${m.presDays}d Present • Score: <strong style="color:#6ee7b7;">${m.score}/100</strong></div>
                 </div>`;
             }).join("");
+
+            const legendHtml = (legendLeader && legendLeader.billsCnt > 0) ? `
+              <div class="perf-podium-card legend">
+                <div class="perf-podium-rank">👑 CUSTOMER CHAMPION • MOST BILLS</div>
+                <div class="perf-podium-name">${escapeHtml(legendLeader.staff.name.toUpperCase())} (${escapeHtml(legendLeader.staff.code)})</div>
+                <div class="perf-podium-stat">Highest Bills: <strong style="color:#5eead4;">${legendLeader.billsCnt} Bills</strong></div>
+                <div class="perf-podium-stat">Sales: ${formatMoney(legendLeader.billsAmt)} • ${legendLeader.presDays}d Present</div>
+              </div>` : "";
+
+            podiumEl.innerHTML = top3Html + legendHtml;
           }
 
           graphEl.innerHTML = `
@@ -5140,13 +5520,18 @@
                 ${ranked.map((m, idx) => {
                   const rankNum = idx + 1;
                   const rCls = rankNum === 1 ? "r1" : rankNum === 2 ? "r2" : rankNum === 3 ? "r3" : "";
-                  const rewardBadge = rankNum === 1
+                  const isBillsLegend = legendLeader && legendLeader.billsCnt > 0 && m.staff.id === legendLeader.staff.id;
+                  const tierBadge = rankNum === 1
                     ? `<span class="perf-reward-tag">🏆 Star Performer</span>`
                     : rankNum === 2
                       ? `<span class="perf-reward-tag" style="background:#e2e8f0; color:#334155;">⭐ Silver Tier</span>`
                       : rankNum === 3
                         ? `<span class="perf-reward-tag" style="background:#ffedd5; color:#9a3412;">🎖 Bronze Tier</span>`
                         : "";
+                  const legendBadge = isBillsLegend
+                    ? `<span class="perf-reward-tag" style="background:#ccfbf1; color:#0f766e; margin-left:${tierBadge ? "4px" : "0"};">👑 Customer Champion</span>`
+                    : "";
+                  const rewardBadge = tierBadge + legendBadge;
                   return `
                     <tr>
                       <td><span class="perf-rank-pill ${rCls}">#${rankNum}</span></td>
@@ -6092,8 +6477,15 @@
           renderMgrOtherShopsTab(); showToast(`Other shop "${name}" saved ✓`);
         });
 
-        // Vendor 4-Page Sub-Navigation & Forms
+        // Vendor 4-Page Sub-Navigation, Quick Range Filters & Forms
         document.querySelectorAll("[data-vnd-page]").forEach((btn) => btn.addEventListener("click", () => switchVendorSubPage(btn.getAttribute("data-vnd-page"))));
+        document.querySelectorAll("[data-vnd-jump]").forEach((btn) => btn.addEventListener("click", () => switchVendorSubPage(btn.getAttribute("data-vnd-jump"))));
+        document.querySelectorAll("[data-vnd-preset]").forEach((btn) => {
+          btn.addEventListener("click", () => applyQuickDateRangeToInputs(btn.getAttribute("data-vnd-preset"), "vndFromDateInput", "vndToDateInput", renderVendorDashboard));
+        });
+        attachDDMMYYYYMask(document.getElementById("vndFromDateInput"), renderVendorDashboard);
+        attachDDMMYYYYMask(document.getElementById("vndToDateInput"), renderVendorDashboard);
+        document.getElementById("vndShopFilterSelect").addEventListener("change", renderVendorDashboard);
         document.getElementById("v1PhoneInput").addEventListener("input", (e) => { e.target.value = e.target.value.replace(/\D/g, "").slice(0, 10); });
         document.getElementById("vndPage1Form").addEventListener("submit", (e) => {
           e.preventDefault();
@@ -6254,6 +6646,20 @@
           showToast("Payment recorded! Opening WhatsApp...");
           try { window.open(waUrl, "_blank"); } catch (err) {}
         });
+
+        // Cash & Online A/C Date Range & Quick Presets
+        document.querySelectorAll("[data-co-preset]").forEach((btn) => {
+          btn.addEventListener("click", () => applyQuickDateRangeToInputs(btn.getAttribute("data-co-preset"), "coFromDateInput", "coToDateInput", renderCashOnlineTab));
+        });
+        attachDDMMYYYYMask(document.getElementById("coFromDateInput"), renderCashOnlineTab);
+        attachDDMMYYYYMask(document.getElementById("coToDateInput"), renderCashOnlineTab);
+
+        // Expenses Date Range & Quick Presets
+        document.querySelectorAll("[data-exp-preset]").forEach((btn) => {
+          btn.addEventListener("click", () => applyQuickDateRangeToInputs(btn.getAttribute("data-exp-preset"), "expFromDateInput", "expToDateInput", renderExpensesTab));
+        });
+        attachDDMMYYYYMask(document.getElementById("expFromDateInput"), renderExpensesTab);
+        attachDDMMYYYYMask(document.getElementById("expToDateInput"), renderExpensesTab);
 
         // Expenses & Business Reports
         attachDDMMYYYYMask(document.getElementById("accDateInput"));
