@@ -267,19 +267,40 @@
     .key-correct { background: var(--warning-soft); color: var(--warning); border-color: #fde68a; }
     .key-multiply { grid-row: 3 / span 2; grid-column: 4; background: #dbeafe; color: var(--primary); border-color: #93c5fd; font-size: 1.85rem; height: 100%; }
     .quick-add-banner-btn {
-      grid-column: 1 / span 4;
+      grid-column: 1 / span 2;
       background: linear-gradient(180deg, #f59e0b 0%, #d97706 100%);
       color: #ffffff;
       border: 1.5px solid #b45309;
       border-radius: 12px;
-      padding: 14px 12px;
+      padding: 14px 8px;
       min-height: 54px;
-      font-size: 1.02rem;
+      font-size: 0.96rem;
       font-weight: 900;
-      letter-spacing: 0.4px;
+      letter-spacing: 0.3px;
       text-transform: uppercase;
       cursor: pointer;
+      display: flex;
+      align-items: center;
+      justify-content: center;
     }
+    .quick-save-banner-btn {
+      grid-column: 3 / span 2;
+      background: linear-gradient(180deg, #22c55e 0%, #16a34a 100%);
+      color: #ffffff;
+      border: 1.5px solid #15803d;
+      border-radius: 12px;
+      padding: 14px 8px;
+      min-height: 54px;
+      font-size: 0.96rem;
+      font-weight: 900;
+      letter-spacing: 0.3px;
+      text-transform: uppercase;
+      cursor: pointer;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+    .quick-add-banner-btn:active, .quick-save-banner-btn:active { transform: scale(0.98); }
 
     .bill-tabs-bar { display: flex; align-items: center; gap: 8px; flex-wrap: wrap; margin-bottom: 10px; }
     .bill-tab-pill { border-radius: 999px; padding: 7px 14px; font-size: 0.84rem; font-weight: 800; cursor: pointer; border: 1.5px solid #cbd5e1; background: #ffffff; color: #334155; }
@@ -534,14 +555,17 @@
     .est-receipt-pre { font-family: "Courier New", Courier, monospace; font-size: 12.5px; font-weight: 700; line-height: 1.35; color: #000000; white-space: pre; margin: 0; }
 
     @media print {
-      @page { size: 75mm auto; margin: 0mm !important; }
-      html, body { width: 75mm !important; max-width: 75mm !important; margin: 0 !important; padding: 0 !important; background: #ffffff !important; }
-      body > *:not(#printModal) { display: none !important; }
-      #printModal { position: static !important; background: transparent !important; padding: 0 !important; display: block !important; width: 75mm !important; }
-      #printModal .modal-box { box-shadow: none !important; border: none !important; padding: 0 !important; width: 75mm !important; }
-      #printModal .modal-header, #printModal .print-modal-actions { display: none !important; }
-      #printArea { width: 75mm !important; max-width: 75mm !important; margin: 0 !important; padding: 0 !important; border: none !important; }
-      .est-receipt-pre { width: 75mm !important; max-width: 75mm !important; font-size: 11.5px !important; line-height: 1.28 !important; font-weight: 700 !important; color: #000000 !important; }
+      body:not(.printing-report) { width: 75mm !important; max-width: 75mm !important; margin: 0 !important; padding: 0 !important; background: #ffffff !important; }
+      body:not(.printing-report) > *:not(#printModal) { display: none !important; }
+      body:not(.printing-report) #printModal { position: static !important; background: transparent !important; padding: 0 !important; display: block !important; width: 75mm !important; }
+      body:not(.printing-report) #printModal .modal-box { box-shadow: none !important; border: none !important; padding: 0 !important; width: 75mm !important; }
+      body:not(.printing-report) #printModal .modal-header, body:not(.printing-report) #printModal .print-modal-actions { display: none !important; }
+      body:not(.printing-report) #printArea { width: 75mm !important; max-width: 75mm !important; margin: 0 !important; padding: 0 !important; border: none !important; }
+      body:not(.printing-report) .est-receipt-pre { width: 75mm !important; max-width: 75mm !important; font-size: 11.5px !important; line-height: 1.28 !important; font-weight: 700 !important; color: #000000 !important; }
+
+      body.printing-report { background: #ffffff !important; margin: 0 !important; padding: 12px !important; }
+      body.printing-report > *:not(#reportPdfPrintSheet) { display: none !important; }
+      body.printing-report #reportPdfPrintSheet { display: block !important; width: 100% !important; color: #0f172a !important; font-family: Arial, sans-serif !important; }
     }
 
     /* Full-Screen Category-Wise Store Notepad with Checkboxes & Custom Categories */
@@ -1545,7 +1569,8 @@
             <button type="button" class="key-btn" data-key="00">00</button>
             <button type="button" class="key-btn" data-key=".">.</button>
 
-            <button type="button" class="quick-add-banner-btn" data-action="add">⚡ QUICK ADD (QTY 1)</button>
+            <button type="button" class="quick-add-banner-btn" data-action="add">⚡ ADD (QTY)</button>
+            <button type="button" class="quick-save-banner-btn" data-action="quicksave">💾 QUICK SAVE</button>
           </div>
         </div>
 
@@ -1686,18 +1711,28 @@
 
       <!-- TAB 1: OVERVIEW -->
       <div id="mgrTabOverview" style="display:flex; flex-direction:column; gap:14px;">
-        <div class="mgr-period-card">
-          <label for="mgrPeriodModeSelect" class="mgr-period-label">PERIOD FILTER</label>
-          <div class="mgr-period-row">
-            <select id="mgrPeriodModeSelect" class="mgr-period-select">
-              <option value="today">Today</option>
-              <option value="date">Specific Date</option>
-              <option value="month">This Month</option>
-              <option value="all">All Time (3 Years)</option>
-            </select>
-            <input type="text" id="mgrDateInput" class="form-control hidden" placeholder="dd-mm-yyyy" maxlength="10" inputmode="numeric" style="width:125px;" />
-            <input type="month" id="mgrMonthInput" class="form-control hidden" style="width:155px;" />
-            <button type="button" class="mini-btn" id="mgrExportOverviewCsvBtn" style="background:#dcfce7; color:#15803d; border-color:#86efac; padding:9px 11px;">⬇ CSV</button>
+        <div class="mgr-period-card" style="background:#fffbeb; border-color:#fde68a;">
+          <div style="display:flex; flex-wrap:wrap; gap:6px; align-items:center; margin-bottom:9px;">
+            <span style="font-size:0.74rem; font-weight:900; color:#92400e;">PERIOD:</span>
+            <button type="button" class="mini-btn" data-ov-preset="today" style="background:#1e3a8a; border-color:#1e3a8a; color:#ffffff;">Today</button>
+            <button type="button" class="mini-btn" data-ov-preset="yesterday" style="background:#ffffff; border-color:#fcd34d; color:#92400e;">Yesterday</button>
+            <button type="button" class="mini-btn" data-ov-preset="week" style="background:#ffffff; border-color:#fcd34d; color:#92400e;">This Week (Weekly)</button>
+            <button type="button" class="mini-btn" data-ov-preset="month" style="background:#ffffff; border-color:#fcd34d; color:#92400e;">This Month (Monthly)</button>
+            <button type="button" class="mini-btn" data-ov-preset="quarter" style="background:#ffffff; border-color:#fcd34d; color:#92400e;">Quarterly</button>
+            <button type="button" class="mini-btn" id="ovAllTimeBtn" style="background:#ffffff; border-color:#fcd34d; color:#92400e;">All Time</button>
+          </div>
+          <div style="display:flex; flex-wrap:wrap; gap:8px; align-items:center; justify-content:space-between;">
+            <div style="display:flex; flex-wrap:wrap; gap:8px; align-items:center;">
+              <div class="mgr-filter-group">
+                <label for="ovFromDateInput">From Date:</label>
+                <input type="text" id="ovFromDateInput" placeholder="dd-mm-yyyy" maxlength="10" inputmode="numeric" style="width:108px; text-align:center;" />
+              </div>
+              <div class="mgr-filter-group">
+                <label for="ovToDateInput">To Date:</label>
+                <input type="text" id="ovToDateInput" placeholder="dd-mm-yyyy" maxlength="10" inputmode="numeric" style="width:108px; text-align:center;" />
+              </div>
+            </div>
+            <button type="button" class="mini-btn" id="mgrExportOverviewCsvBtn" style="background:#dcfce7; color:#15803d; border-color:#86efac; padding:8px 12px;">⬇ CSV</button>
           </div>
         </div>
 
@@ -1778,27 +1813,6 @@
       <div id="mgrTabCashOnline" class="card hidden" style="border-top:4px solid #0284c7;">
         <div class="card-title" style="color:#0369a1;">
           <span>💵 Cash &amp; 📱 Online A/C Ledger</span>
-          <span id="coPeriodBadge" style="font-size:0.75rem; color:#0369a1; background:#e0f2fe; padding:3px 9px; border-radius:999px;">All Time</span>
-        </div>
-        <div class="mgr-filter-bar" style="background:#f0f9ff; border-color:#bae6fd; flex-direction:column; align-items:stretch; gap:8px;">
-          <div style="display:flex; flex-wrap:wrap; gap:6px; align-items:center;">
-            <span style="font-size:0.76rem; font-weight:900; color:#0369a1;">QUICK RANGE:</span>
-            <button type="button" class="mini-btn" data-co-preset="daily" style="background:#ffffff; border-color:#7dd3fc; color:#0369a1;">Daily</button>
-            <button type="button" class="mini-btn" data-co-preset="weekly" style="background:#ffffff; border-color:#7dd3fc; color:#0369a1;">Weekly</button>
-            <button type="button" class="mini-btn" data-co-preset="monthly" style="background:#ffffff; border-color:#7dd3fc; color:#0369a1;">Monthly</button>
-            <button type="button" class="mini-btn" data-co-preset="quarterly" style="background:#ffffff; border-color:#7dd3fc; color:#0369a1;">Quarterly</button>
-            <button type="button" class="mini-btn" data-co-preset="all" style="background:#ffffff; border-color:#7dd3fc; color:#0369a1;">All Time</button>
-          </div>
-          <div style="display:flex; flex-wrap:wrap; gap:8px; align-items:center;">
-            <div class="mgr-filter-group" style="color:#0369a1;">
-              <label for="coFromDateInput">From Date:</label>
-              <input type="text" id="coFromDateInput" placeholder="dd-mm-yyyy" maxlength="10" inputmode="numeric" style="width:108px; border-color:#7dd3fc; text-align:center;" />
-            </div>
-            <div class="mgr-filter-group" style="color:#0369a1;">
-              <label for="coToDateInput">To Date:</label>
-              <input type="text" id="coToDateInput" placeholder="dd-mm-yyyy" maxlength="10" inputmode="numeric" style="width:108px; border-color:#7dd3fc; text-align:center;" />
-            </div>
-          </div>
         </div>
         <div class="mgr-8kpi-grid" style="grid-template-columns:repeat(3, minmax(0, 1fr));">
           <div class="kpi-tile tile-emerald" style="min-height:86px;">
@@ -1886,32 +1900,10 @@
 
         <!-- VENDOR OVERVIEW DASHBOARD -->
         <div id="vndPageDashboard">
-          <!-- Period Filter Bar: Daily / Weekly / Monthly / Quarterly / All Time + From Date / To Date -->
-          <div class="mgr-filter-bar" style="background:#eef2ff; border-color:#c7d2fe; flex-direction:column; align-items:stretch; gap:8px; margin-bottom:14px;">
-            <div style="display:flex; flex-wrap:wrap; gap:6px; align-items:center; justify-content:space-between;">
-              <div style="display:flex; flex-wrap:wrap; gap:6px; align-items:center;">
-                <span style="font-size:0.76rem; font-weight:900; color:#312e81;">QUICK RANGE:</span>
-                <button type="button" class="mini-btn" data-vnd-preset="daily" style="background:#ffffff; border-color:#a5b4fc; color:#312e81;">Daily</button>
-                <button type="button" class="mini-btn" data-vnd-preset="weekly" style="background:#ffffff; border-color:#a5b4fc; color:#312e81;">Weekly</button>
-                <button type="button" class="mini-btn" data-vnd-preset="monthly" style="background:#ffffff; border-color:#a5b4fc; color:#312e81;">Monthly</button>
-                <button type="button" class="mini-btn" data-vnd-preset="quarterly" style="background:#ffffff; border-color:#a5b4fc; color:#312e81;">Quarterly</button>
-                <button type="button" class="mini-btn" data-vnd-preset="all" style="background:#ffffff; border-color:#a5b4fc; color:#312e81;">All Time</button>
-              </div>
-              <button type="button" class="mini-btn" id="vndExportCsvBtn" style="background:#dcfce7; color:#15803d; border-color:#86efac;">⬇ Export CSV</button>
-            </div>
-            <div style="display:flex; flex-wrap:wrap; gap:8px; align-items:center;">
-              <div class="mgr-filter-group" style="color:#312e81;">
-                <label for="vndFromDateInput">From Date:</label>
-                <input type="text" id="vndFromDateInput" placeholder="dd-mm-yyyy" maxlength="10" inputmode="numeric" style="width:108px; border-color:#a5b4fc; text-align:center;" />
-              </div>
-              <div class="mgr-filter-group" style="color:#312e81;">
-                <label for="vndToDateInput">To Date:</label>
-                <input type="text" id="vndToDateInput" placeholder="dd-mm-yyyy" maxlength="10" inputmode="numeric" style="width:108px; border-color:#a5b4fc; text-align:center;" />
-              </div>
-              <div class="mgr-filter-group" style="color:#312e81; flex:1; min-width:130px;">
-                <label for="vndShopFilterSelect">Vendor:</label>
-                <select id="vndShopFilterSelect" style="flex:1; border-color:#a5b4fc;"><option value="ALL">All Vendors</option></select>
-              </div>
+          <div class="mgr-filter-bar" style="background:#eef2ff; border-color:#c7d2fe; margin-bottom:14px;">
+            <div class="mgr-filter-group" style="color:#312e81; flex:1; min-width:150px;">
+              <label for="vndShopFilterSelect">Vendor:</label>
+              <select id="vndShopFilterSelect" style="flex:1; border-color:#a5b4fc;"><option value="ALL">All Vendors</option></select>
             </div>
           </div>
 
@@ -2149,28 +2141,8 @@
                   <input type="number" id="v3PayAmountInput" class="form-control" min="0.01" step="0.01" required style="font-weight:900;" />
                 </div>
               </div>
-              <div style="background:#f0fdf4; border:1px solid #86efac; border-radius:10px; padding:9px 10px; margin-bottom:10px;">
-                <div style="display:flex; flex-wrap:wrap; gap:5px; align-items:center; margin-bottom:7px;">
-                  <span style="font-size:0.72rem; font-weight:900; color:#065f46;">DUE PERIOD:</span>
-                  <button type="button" class="mini-btn" data-v3-preset="daily" style="background:#ffffff; border-color:#6ee7b7; color:#065f46; padding:3px 7px; font-size:0.72rem;">Daily</button>
-                  <button type="button" class="mini-btn" data-v3-preset="weekly" style="background:#ffffff; border-color:#6ee7b7; color:#065f46; padding:3px 7px; font-size:0.72rem;">Weekly</button>
-                  <button type="button" class="mini-btn" data-v3-preset="monthly" style="background:#ffffff; border-color:#6ee7b7; color:#065f46; padding:3px 7px; font-size:0.72rem;">Monthly</button>
-                  <button type="button" class="mini-btn" data-v3-preset="quarterly" style="background:#ffffff; border-color:#6ee7b7; color:#065f46; padding:3px 7px; font-size:0.72rem;">Quarterly</button>
-                  <button type="button" class="mini-btn" data-v3-preset="all" style="background:#ffffff; border-color:#6ee7b7; color:#065f46; padding:3px 7px; font-size:0.72rem;">All Time</button>
-                </div>
-                <div class="vnd-form-grid-2" style="margin-bottom:7px;">
-                  <div>
-                    <label for="v3FromDateInput" style="display:block; font-size:0.72rem; font-weight:800; color:#065f46; margin-bottom:2px;">From Date (dd-mm-yyyy)</label>
-                    <input type="text" id="v3FromDateInput" class="form-control" placeholder="dd-mm-yyyy" maxlength="10" inputmode="numeric" style="padding:6px 8px; font-size:0.84rem; border-color:#6ee7b7;" />
-                  </div>
-                  <div>
-                    <label for="v3ToDateInput" style="display:block; font-size:0.72rem; font-weight:800; color:#065f46; margin-bottom:2px;">To Date (dd-mm-yyyy)</label>
-                    <input type="text" id="v3ToDateInput" class="form-control" placeholder="dd-mm-yyyy" maxlength="10" inputmode="numeric" style="padding:6px 8px; font-size:0.84rem; border-color:#6ee7b7;" />
-                  </div>
-                </div>
-                <div id="v3DueInfoBanner" style="background:#ffffff; border:1px solid #a7f3d0; border-radius:8px; padding:7px 9px; font-size:0.8rem; font-weight:900; color:#065f46;">
-                  Current Due Balance for Shop: ₹0.00
-                </div>
+              <div id="v3DueInfoBanner" style="background:#ecfdf5; border:1px solid #6ee7b7; border-radius:9px; padding:8px 10px; margin-bottom:10px; font-size:0.8rem; font-weight:800; color:#065f46;">
+                Current Due Balance for Shop: ₹0.00
               </div>
               <div class="vnd-form-grid-2">
                 <div>
@@ -2242,29 +2214,7 @@
             <button type="submit" class="btn-primary" style="background:#059669; padding:9px 14px;">+ Add</button>
           </div>
         </form>
-        <div class="mgr-filter-bar" style="background:#f0fdf4; border-color:#86efac; flex-direction:column; align-items:stretch; gap:8px;">
-          <div style="display:flex; flex-wrap:wrap; gap:6px; align-items:center; justify-content:space-between;">
-            <div style="display:flex; flex-wrap:wrap; gap:6px; align-items:center;">
-              <span style="font-size:0.76rem; font-weight:900; color:#065f46;">QUICK RANGE:</span>
-              <button type="button" class="mini-btn" data-exp-preset="daily" style="background:#ffffff; border-color:#6ee7b7; color:#065f46;">Daily</button>
-              <button type="button" class="mini-btn" data-exp-preset="weekly" style="background:#ffffff; border-color:#6ee7b7; color:#065f46;">Weekly</button>
-              <button type="button" class="mini-btn" data-exp-preset="monthly" style="background:#ffffff; border-color:#6ee7b7; color:#065f46;">Monthly</button>
-              <button type="button" class="mini-btn" data-exp-preset="quarterly" style="background:#ffffff; border-color:#6ee7b7; color:#065f46;">Quarterly</button>
-              <button type="button" class="mini-btn" data-exp-preset="all" style="background:#ffffff; border-color:#6ee7b7; color:#065f46;">All Time</button>
-            </div>
-            <span id="expFilteredTotalBadge" style="font-size:0.78rem; font-weight:900; color:#b91c1c; background:#fee2e2; padding:3px 9px; border-radius:999px;">Filtered Total: ₹0.00</span>
-          </div>
-          <div style="display:flex; flex-wrap:wrap; gap:8px; align-items:center;">
-            <div class="mgr-filter-group" style="color:#065f46;">
-              <label for="expFromDateInput">From Date:</label>
-              <input type="text" id="expFromDateInput" placeholder="dd-mm-yyyy" maxlength="10" inputmode="numeric" style="width:108px; border-color:#6ee7b7; text-align:center;" />
-            </div>
-            <div class="mgr-filter-group" style="color:#065f46;">
-              <label for="expToDateInput">To Date:</label>
-              <input type="text" id="expToDateInput" placeholder="dd-mm-yyyy" maxlength="10" inputmode="numeric" style="width:108px; border-color:#6ee7b7; text-align:center;" />
-            </div>
-          </div>
-        </div>
+
         <div class="mgr-table-wrap">
           <table class="mgr-table">
             <thead><tr><th>Date</th><th>Type</th><th>Category</th><th>Particulars</th><th>Mode</th><th>Amount</th><th>Del</th></tr></thead>
@@ -2273,32 +2223,72 @@
         </div>
       </div>
 
-      <!-- TAB 6: BUSINESS REPORTS -->
+      <!-- TAB 6: BUSINESS REPORTS (All Reports Under One Roof + PDF & CSV Export) -->
       <div id="mgrTabReports" class="card hidden" style="border-top:4px solid #d97706;">
-        <div class="card-title" style="color:#92400e;">
-          <span>📈 Business Reports</span>
-          <button type="button" class="mini-btn" id="vypExportCsvBtn" style="background:#dcfce7; color:#15803d; border-color:#86efac;">⬇ Export CSV</button>
+        <div class="card-title" style="color:#92400e; flex-wrap:wrap; gap:8px;">
+          <div>
+            <span>📈 Business Reports Center</span>
+            <div id="vypActiveRangeSub" style="font-size:0.74rem; font-weight:700; color:#78350f; margin-top:2px;">Period: Today</div>
+          </div>
+          <div style="display:flex; gap:6px; flex-wrap:wrap;">
+            <button type="button" class="mini-btn" id="vypExportPdfBtn" style="background:#fee2e2; color:#b91c1c; border-color:#fca5a5; padding:7px 11px;">📄 Download PDF</button>
+            <button type="button" class="mini-btn" id="vypExportCsvBtn" style="background:#dcfce7; color:#15803d; border-color:#86efac; padding:7px 11px;">⬇ Export CSV</button>
+          </div>
         </div>
-        <div class="mgr-filter-bar" style="background:#fffbeb; border-color:#fde68a;">
-          <div class="mgr-filter-group">
-            <label for="vypReportTypeSelect">Report:</label>
-            <select id="vypReportTypeSelect">
-              <option value="pnl">1. Profit &amp; Loss Statement (P&amp;L)</option>
-              <option value="daybook">2. Day Book (All Transactions)</option>
-              <option value="cashflow">3. Cash &amp; Online Flow Report</option>
-              <option value="party">4. Party Statement (Other Shops &amp; Vendors)</option>
+
+        <div class="mgr-filter-bar" style="background:#fffbeb; border-color:#fde68a; flex-direction:column; align-items:stretch; gap:9px;">
+          <div class="mgr-filter-group" style="width:100%;">
+            <label for="vypReportTypeSelect" style="white-space:nowrap;">Select Report:</label>
+            <select id="vypReportTypeSelect" style="flex:1; font-weight:900; color:#0f172a; padding:8px 10px;">
+              <optgroup label="PURCHASE REPORT">
+                <option value="purch_highest">• Highest Purchased from Vendor</option>
+                <option value="purch_vendorwise">• Vendor Wise Report</option>
+              </optgroup>
+              <optgroup label="ATTENDANCE REPORT">
+                <option value="att_highest">• Highest Wise Attendance Report</option>
+              </optgroup>
+              <optgroup label="COMMISSION REPORT">
+                <option value="com_highest">• Highest Commission Report</option>
+              </optgroup>
+              <optgroup label="ACCOUNTING REPORTS">
+                <option value="pnl" selected>• P&amp;L Report (Profit &amp; Loss)</option>
+                <option value="daybook">• Day Book</option>
+                <option value="cashflow">• Cash and Online Flow</option>
+                <option value="party">• Party Statement</option>
+              </optgroup>
+              <optgroup label="SALES REPORT">
+                <option value="sales_othershops">• Other Shops Report</option>
+                <option value="sales_highest_emp">• Highest Sales by Employee</option>
+              </optgroup>
+              <optgroup label="EXPENSES REPORT">
+                <option value="exp_all">• All Expenses</option>
+                <option value="exp_highest">• Highest Spent Amount</option>
+              </optgroup>
             </select>
           </div>
-          <div class="mgr-filter-group">
-            <label for="vypFromDateInput">From:</label>
-            <input type="text" id="vypFromDateInput" placeholder="dd-mm-yyyy" maxlength="10" inputmode="numeric" style="width:100px;" />
+
+          <div style="display:flex; flex-wrap:wrap; gap:6px; align-items:center;">
+            <span style="font-size:0.74rem; font-weight:900; color:#92400e;">PERIOD:</span>
+            <button type="button" class="mini-btn" data-vyp-preset="today" style="background:#ffffff; border-color:#fcd34d; color:#92400e;">Today</button>
+            <button type="button" class="mini-btn" data-vyp-preset="yesterday" style="background:#ffffff; border-color:#fcd34d; color:#92400e;">Yesterday</button>
+            <button type="button" class="mini-btn" data-vyp-preset="week" style="background:#ffffff; border-color:#fcd34d; color:#92400e;">This Week (Weekly)</button>
+            <button type="button" class="mini-btn" data-vyp-preset="month" style="background:#ffffff; border-color:#fcd34d; color:#92400e;">This Month (Monthly)</button>
+            <button type="button" class="mini-btn" data-vyp-preset="quarter" style="background:#ffffff; border-color:#fcd34d; color:#92400e;">Quarterly</button>
+            <button type="button" class="mini-btn" id="vypAllTimeBtn" style="background:#ffffff; border-color:#fcd34d; color:#92400e;">All Time</button>
           </div>
-          <div class="mgr-filter-group">
-            <label for="vypToDateInput">To:</label>
-            <input type="text" id="vypToDateInput" placeholder="dd-mm-yyyy" maxlength="10" inputmode="numeric" style="width:100px;" />
+
+          <div style="display:flex; flex-wrap:wrap; gap:8px; align-items:center;">
+            <div class="mgr-filter-group">
+              <label for="vypFromDateInput">From Date:</label>
+              <input type="text" id="vypFromDateInput" placeholder="dd-mm-yyyy" maxlength="10" inputmode="numeric" style="width:108px; text-align:center;" />
+            </div>
+            <div class="mgr-filter-group">
+              <label for="vypToDateInput">To Date:</label>
+              <input type="text" id="vypToDateInput" placeholder="dd-mm-yyyy" maxlength="10" inputmode="numeric" style="width:108px; text-align:center;" />
+            </div>
           </div>
-          <button type="button" class="mini-btn" id="vypAllTimeBtn">All Time</button>
         </div>
+
         <div id="vypReportContentArea"></div>
       </div>
 
@@ -2313,28 +2303,10 @@
           ℹ️ <strong>Auto-Attendance Rule:</strong> Any staff member who logs in and saves/prints their <strong>1st bill</strong> of the day is automatically marked <strong>Present ✓</strong> (otherwise <strong>Absent</strong>).
         </div>
 
-        <!-- From Date -> To Date Range Filter + Quick Period Buttons (Today, Weekly, Monthly, Quarterly) -->
-        <div class="mgr-filter-bar" style="background:#f0fdfa; border-color:#99f6e4; flex-direction:column; align-items:stretch; gap:8px;">
-          <div style="display:flex; flex-wrap:wrap; gap:6px; align-items:center;">
-            <span style="font-size:0.76rem; font-weight:900; color:#0f766e;">QUICK RANGE:</span>
-            <button type="button" class="mini-btn" data-att-preset="today" style="background:#ffffff; border-color:#5eead4; color:#0f766e;">Today</button>
-            <button type="button" class="mini-btn" data-att-preset="week" style="background:#ffffff; border-color:#5eead4; color:#0f766e;">This Week</button>
-            <button type="button" class="mini-btn" data-att-preset="month" style="background:#ffffff; border-color:#5eead4; color:#0f766e;">This Month</button>
-            <button type="button" class="mini-btn" data-att-preset="quarter" style="background:#ffffff; border-color:#5eead4; color:#0f766e;">This Quarter</button>
-          </div>
-          <div style="display:flex; flex-wrap:wrap; gap:8px; align-items:center;">
-            <div class="mgr-filter-group" style="color:#0f766e;">
-              <label for="attFromDateInput">From Date:</label>
-              <input type="text" id="attFromDateInput" placeholder="dd-mm-yyyy" maxlength="10" inputmode="numeric" style="width:108px; border-color:#5eead4; text-align:center;" />
-            </div>
-            <div class="mgr-filter-group" style="color:#0f766e;">
-              <label for="attToDateInput">To Date:</label>
-              <input type="text" id="attToDateInput" placeholder="dd-mm-yyyy" maxlength="10" inputmode="numeric" style="width:108px; border-color:#5eead4; text-align:center;" />
-            </div>
-            <div class="mgr-filter-group" style="color:#0f766e;">
-              <label for="attDateCheckInput">Status Date:</label>
-              <input type="text" id="attDateCheckInput" placeholder="dd-mm-yyyy" maxlength="10" inputmode="numeric" style="width:108px; border-color:#5eead4; text-align:center;" />
-            </div>
+        <div class="mgr-filter-bar" style="background:#f0fdfa; border-color:#99f6e4;">
+          <div class="mgr-filter-group" style="color:#0f766e;">
+            <label for="attDateCheckInput">Check Date (dd-mm-yyyy):</label>
+            <input type="text" id="attDateCheckInput" placeholder="dd-mm-yyyy" maxlength="10" inputmode="numeric" style="width:112px; border-color:#5eead4; text-align:center;" />
           </div>
         </div>
 
@@ -2481,15 +2453,7 @@
             <span id="staffGraphRangeBadge" class="perf-corp-range-pill">All Time</span>
           </div>
 
-          <div class="perf-corp-filterbar">
-            <label for="staffGraphFromInput">From:</label>
-            <input type="text" id="staffGraphFromInput" placeholder="dd-mm-yyyy" maxlength="10" inputmode="numeric" />
-            <label for="staffGraphToInput">To:</label>
-            <input type="text" id="staffGraphToInput" placeholder="dd-mm-yyyy" maxlength="10" inputmode="numeric" />
-            <button type="button" class="perf-corp-preset-btn" id="staffGraphTodayBtn">Today</button>
-            <button type="button" class="perf-corp-preset-btn" id="staffGraphMonthBtn">This Month</button>
-            <button type="button" class="perf-corp-preset-btn" id="staffGraphAllBtn">All Time</button>
-          </div>
+
 
           <!-- Top 3 Champions Podium -->
           <div id="staffPodiumContainer" class="perf-podium-grid"></div>
@@ -2806,7 +2770,7 @@
         <button type="button" class="mgr-pin-close-red" id="closeManagerLockBtn">✕</button>
       </div>
       <div class="mgr-pin-body">
-        <div class="mgr-pin-subtitle">Type PIN on keyboard or tap below (Default: 1234)</div>
+        <div class="mgr-pin-subtitle">Type PIN on keyboard or tap below</div>
         <div class="mgr-pin-display-box" id="mgrPinDisplayBox">- - - -</div>
         <div id="managerLockError" class="pin-error-text hidden" style="margin-bottom:8px;">Incorrect PIN. Try again.</div>
         <div class="mgr-pin-pad" id="mgrPinKeypad">
@@ -2880,7 +2844,7 @@
       function createInitialState() {
         return {
           businessName: "Shanti Kangan Hall",
-          managerPassword: "1234",
+          managerPassword: "",
           cloudSyncUrl: DEFAULT_CLOUD_SYNC_URL,
           cloudSyncKey: DEFAULT_CLOUD_SYNC_KEY,
           lastCloudSyncAt: 0,
@@ -3132,7 +3096,7 @@
         const fresh = createInitialState();
         if (!rawObj || typeof rawObj !== "object") return fresh;
         fresh.businessName = (rawObj.businessName || fresh.businessName).trim() || fresh.businessName;
-        fresh.managerPassword = (typeof rawObj.managerPassword === "string" && rawObj.managerPassword.trim()) ? rawObj.managerPassword.trim() : "1234";
+        fresh.managerPassword = (typeof rawObj.managerPassword === "string" && rawObj.managerPassword.trim()) ? rawObj.managerPassword.trim() : "";
         fresh.cloudSyncUrl = (typeof rawObj.cloudSyncUrl === "string" && rawObj.cloudSyncUrl.trim()) ? rawObj.cloudSyncUrl.trim() : DEFAULT_CLOUD_SYNC_URL;
         fresh.cloudSyncKey = (typeof rawObj.cloudSyncKey === "string" && rawObj.cloudSyncKey.trim()) ? rawObj.cloudSyncKey.trim() : DEFAULT_CLOUD_SYNC_KEY;
         fresh.lastCloudSyncAt = Number(rawObj.lastCloudSyncAt || 0);
@@ -3514,6 +3478,7 @@
         pruneExpiredThreeYearData(state);
         writeStorage(state, false);
         updateStorageStatusLabel();
+        updateNetworkStatusUI();
         if (!skipCloudPush && state.cloudSyncUrl && state.cloudSyncUrl.trim()) {
           if (cloudPushDebounceTimer) clearTimeout(cloudPushDebounceTimer);
           cloudPushDebounceTimer = setTimeout(() => syncWithGoogleDrive(false, true), 1200);
@@ -3567,8 +3532,14 @@
         const pill = document.getElementById("networkStatusPill");
         if (!pill) return;
         const isOnline = typeof navigator !== "undefined" ? navigator.onLine !== false : true;
-        pill.textContent = isOnline ? "● Online" : "● Offline Ready";
-        pill.classList.toggle("offline", !isOnline);
+        const unsyncedCount = (state.savedBills || []).filter((b) => Number(b.createdAt || 0) > Number(state.lastCloudSyncAt || 0)).length;
+        if (isOnline) {
+          pill.textContent = "● Online";
+          pill.classList.remove("offline");
+        } else {
+          pill.textContent = unsyncedCount > 0 ? `● Offline (${unsyncedCount} queued)` : "● Offline Ready";
+          pill.classList.add("offline");
+        }
       }
 
       /* =====================================================================
@@ -4095,14 +4066,24 @@
       function renderManagerPinDisplay() {
         const box = document.getElementById("mgrPinDisplayBox");
         if (!box) return;
-        const len = Math.max(4, (state.managerPassword || "1234").length, managerPinBuffer.length);
+        const len = Math.max(4, (state.managerPassword || "").length, managerPinBuffer.length);
         box.textContent = Array.from({ length: len }, (_, i) => (i < managerPinBuffer.length ? "●" : "-")).join(" ");
       }
 
       function openManagerLockModal() {
         managerPinBuffer = "";
-        document.getElementById("managerLockError").classList.add("hidden");
+        const errEl = document.getElementById("managerLockError");
+        const subEl = document.querySelector("#managerLockModal .mgr-pin-subtitle");
+        const btnEl = document.getElementById("mgrPinUnlockSubmitBtn");
+        errEl.classList.add("hidden");
         document.getElementById("mgrPinDisplayBox").classList.remove("error");
+        if (!state.managerPassword) {
+          if (subEl) subEl.textContent = "Create your new Manager PIN (min 4 digits)";
+          if (btnEl) btnEl.textContent = "SET PIN & UNLOCK";
+        } else {
+          if (subEl) subEl.textContent = "Type PIN on keyboard or tap below";
+          if (btnEl) btnEl.textContent = "UNLOCK MANAGER";
+        }
         renderManagerPinDisplay();
         document.getElementById("managerLockModal").classList.remove("hidden");
       }
@@ -4113,10 +4094,28 @@
       }
 
       function submitManagerPinAttempt() {
+        if (!state.managerPassword) {
+          if (managerPinBuffer.length < 4) {
+            const errEl = document.getElementById("managerLockError");
+            errEl.textContent = "Enter at least 4 digits to set your Manager PIN.";
+            errEl.classList.remove("hidden");
+            document.getElementById("mgrPinDisplayBox").classList.add("error");
+            return;
+          }
+          state.managerPassword = managerPinBuffer;
+          state.settingsUpdatedAt = Date.now();
+          saveState();
+          closeManagerLockModal();
+          openManagerDashboard();
+          showToast("Manager PIN set ✓");
+          return;
+        }
         if (managerPinBuffer === state.managerPassword) {
           closeManagerLockModal(); openManagerDashboard();
         } else {
-          document.getElementById("managerLockError").classList.remove("hidden");
+          const errEl = document.getElementById("managerLockError");
+          errEl.textContent = "Incorrect PIN. Try again.";
+          errEl.classList.remove("hidden");
           document.getElementById("mgrPinDisplayBox").classList.add("error");
           managerPinBuffer = ""; renderManagerPinDisplay();
         }
@@ -4146,7 +4145,7 @@
         const usedMul = calcExpr.includes("x");
         document.getElementById("multiplyKeyBtn").disabled = usedMul && !parsed.valid;
         const addBtn = document.querySelector("#calcKeypad [data-action='add']");
-        if (addBtn) addBtn.textContent = usedMul ? `⚡ ADD (${formatQtyValue(parsed.qty)} × ₹${parsed.price.toFixed(0)})` : "⚡ QUICK ADD (QTY 1)";
+        if (addBtn) addBtn.textContent = usedMul ? `⚡ ADD (${formatQtyValue(parsed.qty)} × ₹${parsed.price.toFixed(0)})` : "⚡ ADD (QTY)";
         document.getElementById("calcPreviewDisplay").textContent = `${formatQtyValue(parsed.qty)} ${parsed.qty === 1 ? "unit" : "units"} × ${formatMoney(parsed.price)} = ${formatMoney(parsed.total)}`;
       }
 
@@ -4167,7 +4166,7 @@
       }
 
       function handleCalcAction(act) {
-        playSoftCalcBeep(act === "add" ? "add" : act === "clear" || act === "backspace" ? "clear" : "digit");
+        playSoftCalcBeep(act === "add" || act === "quicksave" ? "add" : act === "clear" || act === "backspace" ? "clear" : "digit");
         if (act === "clear") { calcExpr = ""; updateCalcUI(); return; }
         if (act === "backspace") { calcExpr = calcExpr.slice(0, -1); updateCalcUI(); return; }
         if (act === "multiply") {
@@ -4188,6 +4187,16 @@
           if (!p.valid) { showToast("Enter a valid price first"); return; }
           currentItems.push({ qty: p.qty, price: p.price, total: p.total });
           calcExpr = ""; updateCalcUI(); renderCurrentBill();
+        }
+        if (act === "quicksave") {
+          const p = parseCalcExpression(calcExpr);
+          if (p.valid) {
+            currentItems.push({ qty: p.qty, price: p.price, total: p.total });
+            calcExpr = ""; updateCalcUI(); renderCurrentBill();
+          }
+          if (currentItems.length === 0) { showToast("Enter a valid price first"); return; }
+          finalizeAndCommitCurrentBill();
+          showToast("Bill saved ✓");
         }
       }
 
@@ -4514,9 +4523,9 @@
         document.getElementById("otherShopWorkspace").classList.add("hidden");
         document.getElementById("managerDashboardSection").classList.remove("hidden");
 
-        document.getElementById("mgrPeriodModeSelect").value = "today";
-        document.getElementById("mgrDateInput").value = formatDisplayDate(new Date());
-        document.getElementById("mgrMonthInput").value = getMonthKey(new Date());
+        const todayDisp = formatDisplayDate(new Date());
+        document.getElementById("ovFromDateInput").value = todayDisp;
+        document.getElementById("ovToDateInput").value = todayDisp;
         document.getElementById("mgrBillStaffFilter").innerHTML = `<option value="ALL">All Staff</option>` + state.staff.map((s) => `<option value="${escapeHtml(s.id)}">${escapeHtml(s.name)}</option>`).join("");
 
         switchManagerTab("overview");
@@ -4560,20 +4569,72 @@
         }
       }
 
+      let activeOverviewPreset = "today";
+
+      function highlightOverviewPresetBtn(presetName) {
+        activeOverviewPreset = presetName || "";
+        document.querySelectorAll("[data-ov-preset]").forEach((b) => {
+          const isAct = b.getAttribute("data-ov-preset") === activeOverviewPreset;
+          b.style.background = isAct ? "#1e3a8a" : "#ffffff";
+          b.style.borderColor = isAct ? "#1e3a8a" : "#fcd34d";
+          b.style.color = isAct ? "#ffffff" : "#92400e";
+        });
+        const allBtn = document.getElementById("ovAllTimeBtn");
+        if (allBtn) {
+          const isAll = activeOverviewPreset === "all";
+          allBtn.style.background = isAll ? "#1e3a8a" : "#ffffff";
+          allBtn.style.borderColor = isAll ? "#1e3a8a" : "#fcd34d";
+          allBtn.style.color = isAll ? "#ffffff" : "#92400e";
+        }
+      }
+
+      function applyOverviewPreset(preset) {
+        const now = new Date();
+        const todayKey = getTodayKey(now);
+        const fInp = document.getElementById("ovFromDateInput");
+        const tInp = document.getElementById("ovToDateInput");
+        if (!fInp || !tInp) return;
+
+        let fromKey = todayKey;
+        let toKey = todayKey;
+        if (preset === "yesterday") {
+          const yKey = addDaysToDateKey(todayKey, -1);
+          fromKey = yKey;
+          toKey = yKey;
+        } else if (preset === "week") {
+          const dayOfWeek = now.getDay();
+          const diffToMon = dayOfWeek === 0 ? 6 : dayOfWeek - 1;
+          const mon = new Date(now.getFullYear(), now.getMonth(), now.getDate() - diffToMon);
+          fromKey = getTodayKey(mon);
+        } else if (preset === "month") {
+          fromKey = `${now.getFullYear()}-${String(now.getMonth() + 1).padStart(2, "0")}-01`;
+        } else if (preset === "quarter") {
+          const qStartMonth = Math.floor(now.getMonth() / 3) * 3;
+          fromKey = `${now.getFullYear()}-${String(qStartMonth + 1).padStart(2, "0")}-01`;
+        }
+        fInp.value = formatDateKeyToDDMMYYYY(fromKey);
+        tInp.value = formatDateKeyToDDMMYYYY(toKey);
+        highlightOverviewPresetBtn(preset);
+        renderManagerOverview();
+      }
+
       function filterByPeriod(dateKey) {
-        const mode = document.getElementById("mgrPeriodModeSelect").value || "today";
-        const todayKey = getTodayKey();
-        if (mode === "today") return dateKey === todayKey;
-        if (mode === "date") return dateKey === (parseDDMMYYYYToDateKey(document.getElementById("mgrDateInput").value) || todayKey);
-        if (mode === "month") return String(dateKey || "").startsWith(document.getElementById("mgrMonthInput").value || getMonthKey());
+        let fromKey = parseDDMMYYYYToDateKey((document.getElementById("ovFromDateInput") || {}).value || "");
+        let toKey = parseDDMMYYYYToDateKey((document.getElementById("ovToDateInput") || {}).value || "");
+        if (fromKey && toKey && fromKey > toKey) {
+          const tmp = fromKey; fromKey = toKey; toKey = tmp;
+        }
+        if (fromKey && dateKey < fromKey) return false;
+        if (toKey && dateKey > toKey) return false;
         return true;
       }
 
       function renderManagerOverview() {
-        const mode = document.getElementById("mgrPeriodModeSelect").value || "today";
-        document.getElementById("mgrDateInput").classList.toggle("hidden", mode !== "date");
-        document.getElementById("mgrMonthInput").classList.toggle("hidden", mode !== "month");
-        document.getElementById("kpiSalesLabel").textContent = mode === "today" ? "TODAY'S TOTAL SALES" : "PERIOD TOTAL SALES";
+        const fromKey = parseDDMMYYYYToDateKey((document.getElementById("ovFromDateInput") || {}).value || "");
+        const toKey = parseDDMMYYYYToDateKey((document.getElementById("ovToDateInput") || {}).value || "");
+        const todayKey = getTodayKey();
+        const isTodayOnly = fromKey === todayKey && toKey === todayKey;
+        document.getElementById("kpiSalesLabel").textContent = isTodayOnly ? "TODAY'S TOTAL SALES" : "PERIOD TOTAL SALES";
 
         let totalSales = 0, totalBills = 0, totalCom = 0, cashSales = 0, onlineSales = 0;
         const staffAgg = {};
@@ -4682,25 +4743,9 @@
       }
 
       function renderCashOnlineTab() {
-        const fInp = document.getElementById("coFromDateInput");
-        const tInp = document.getElementById("coToDateInput");
-        let fromKey = parseDDMMYYYYToDateKey(fInp ? fInp.value : "");
-        let toKey = parseDDMMYYYYToDateKey(tInp ? tInp.value : "");
-        if (fromKey && toKey && fromKey > toKey) {
-          const tmp = fromKey; fromKey = toKey; toKey = tmp;
-        }
-        const badgeEl = document.getElementById("coPeriodBadge");
-        if (badgeEl) {
-          badgeEl.textContent = (fromKey || toKey)
-            ? `${fromKey ? formatDateKeyToDDMMYYYY(fromKey) : "Start"} → ${toKey ? formatDateKeyToDDMMYYYY(toKey) : "Today"}`
-            : "All Time";
-        }
-
         let cashIn = 0, onlineIn = 0, cashOut = 0, onlineOut = 0;
         const rows = [];
         (state.savedBills || []).forEach((b) => {
-          if (fromKey && b.dateKey < fromKey) return;
-          if (toKey && b.dateKey > toKey) return;
           const amt = Number(b.finalAmount || 0);
           if (b.payMode === "online") onlineIn += amt;
           else if (b.payMode === "partial") { onlineIn += Number(b.onlineAmount || 0); cashIn += Number(b.cashAmount || 0); }
@@ -4708,8 +4753,6 @@
           rows.push({ ts: Number(b.createdAt || 0), d: formatDateKeyToDDMMYYYY(b.dateKey, b.displayDate), t: getBillDisplayTime(b), desc: `Bill ${b.estNo}`, mode: (b.payMode || "cash").toUpperCase(), inAmt: amt, outAmt: 0 });
         });
         (state.accountsLedger || []).forEach((e) => {
-          if (fromKey && e.dateKey < fromKey) return;
-          if (toKey && e.dateKey > toKey) return;
           const amt = Number(e.amount || 0);
           const isOn = (e.payMode || "").toLowerCase().includes("online") || (e.payMode || "").toLowerCase().includes("upi");
           if (e.type === "income") { if (isOn) onlineIn += amt; else cashIn += amt; }
@@ -4717,8 +4760,6 @@
           rows.push({ ts: Number(e.createdAt || 0), d: formatDateKeyToDDMMYYYY(e.dateKey), t: e.displayTime || "", desc: e.description || e.category, mode: e.payMode || "Cash", inAmt: e.type === "income" ? amt : 0, outAmt: e.type === "expense" ? amt : 0 });
         });
         (state.vendorEntries || []).forEach((v) => {
-          if (fromKey && v.dateKey < fromKey) return;
-          if (toKey && v.dateKey > toKey) return;
           const paid = Number(v.paidAmount || 0);
           if (paid > 0) {
             const isOn = v.payMode === "UPI" || v.payMode === "Bank Transfer";
@@ -4730,7 +4771,7 @@
         document.getElementById("coCashNetVal").textContent = formatMoney(cashIn - cashOut);
         document.getElementById("coOnlineNetVal").textContent = formatMoney(onlineIn - onlineOut);
         document.getElementById("coCombinedVal").textContent = formatMoney((cashIn + onlineIn) - (cashOut + onlineOut));
-        document.getElementById("coLedgerBody").innerHTML = rows.slice(0, 120).map((r) => `<tr><td>${escapeHtml(r.d)} ${escapeHtml(r.t)}</td><td><strong>${escapeHtml(r.desc)}</strong></td><td>${escapeHtml(r.mode)}</td><td style="color:#15803d; font-weight:800;">${r.inAmt > 0 ? formatMoney(r.inAmt) : "—"}</td><td style="color:#dc2626; font-weight:800;">${r.outAmt > 0 ? formatMoney(r.outAmt) : "—"}</td></tr>`).join("") || `<tr><td colspan="5" style="text-align:center; padding:14px;">No transactions found for selected dates.</td></tr>`;
+        document.getElementById("coLedgerBody").innerHTML = rows.slice(0, 120).map((r) => `<tr><td>${escapeHtml(r.d)} ${escapeHtml(r.t)}</td><td><strong>${escapeHtml(r.desc)}</strong></td><td>${escapeHtml(r.mode)}</td><td style="color:#15803d; font-weight:800;">${r.inAmt > 0 ? formatMoney(r.inAmt) : "—"}</td><td style="color:#dc2626; font-weight:800;">${r.outAmt > 0 ? formatMoney(r.outAmt) : "—"}</td></tr>`).join("") || `<tr><td colspan="5" style="text-align:center; padding:14px;">No transactions recorded yet.</td></tr>`;
       }
 
       function renderManagerBillsList() {
@@ -4808,15 +4849,7 @@
       function renderVendorDashboard() {
         const vendors = state.vendors || [];
         const allEntries = state.vendorEntries || [];
-
-        const fInp = document.getElementById("vndFromDateInput");
-        const tInp = document.getElementById("vndToDateInput");
         const shopSel = document.getElementById("vndShopFilterSelect");
-        let fromKey = parseDDMMYYYYToDateKey(fInp ? fInp.value : "");
-        let toKey = parseDDMMYYYYToDateKey(tInp ? tInp.value : "");
-        if (fromKey && toKey && fromKey > toKey) {
-          const tmp = fromKey; fromKey = toKey; toKey = tmp;
-        }
 
         if (shopSel) {
           const prevVal = shopSel.value || "ALL";
@@ -4826,30 +4859,22 @@
         }
         const selectedVendorId = shopSel ? shopSel.value : "ALL";
 
-        const badgeEl = document.getElementById("vndPeriodBadge");
-        if (badgeEl) {
-          badgeEl.textContent = (fromKey || toKey)
-            ? `${fromKey ? formatDateKeyToDDMMYYYY(fromKey) : "Start"} → ${toKey ? formatDateKeyToDDMMYYYY(toKey) : "Today"}`
-            : "All Time";
-        }
-
         let gPurch = 0, gPaid = 0;
         const todayKey = getTodayKey();
         const alerts = [];
         const visibleVendors = selectedVendorId === "ALL" ? vendors : vendors.filter((v) => v.id === selectedVendorId);
 
         visibleVendors.forEach((v) => {
-          const st = getVendorStats(v.id, fromKey, toKey);
+          const st = getVendorStats(v.id);
           gPurch += st.totalPurchased; gPaid += st.totalPaid;
-          const overallSt = getVendorStats(v.id);
-          if (overallSt.due > 0) {
+          if (st.due > 0) {
             const vBills = allEntries.filter((e) => e.vendorId === v.id && Number(e.billAmount || 0) > 0);
             let dueKey = "";
             vBills.forEach((b) => {
               const dk = b.dueDateKey || addDaysToDateKey(b.dateKey || todayKey, 15);
               if (!dueKey || dk < dueKey) dueKey = dk;
             });
-            alerts.push({ name: v.name, due: overallSt.due, dueDisp: formatDateKeyToDDMMYYYY(dueKey || addDaysToDateKey(todayKey, 15)), overdue: dueKey && dueKey <= todayKey });
+            alerts.push({ name: v.name, due: st.due, dueDisp: formatDateKeyToDDMMYYYY(dueKey || addDaysToDateKey(todayKey, 15)), overdue: dueKey && dueKey <= todayKey });
           }
         });
 
@@ -4868,7 +4893,7 @@
         document.getElementById("vndDashSummaryBody").innerHTML = visibleVendors.length === 0
           ? `<tr><td colspan="6" style="text-align:center; padding:14px;">No vendors added yet.</td></tr>`
           : visibleVendors.map((v) => {
-              const st = getVendorStats(v.id, fromKey, toKey);
+              const st = getVendorStats(v.id);
               const contactLine = [v.personName, v.phone].filter(Boolean).join(" • ") || "—";
               return `<tr><td><strong>${escapeHtml(v.name)}</strong></td><td>${escapeHtml(contactLine)}</td><td><span class="vnd-type-pill" style="margin-left:0;">${escapeHtml(v.category || "General")}</span></td><td>${formatMoney(st.totalPurchased)}</td><td style="color:#15803d; font-weight:800;">${formatMoney(st.totalPaid)}</td><td style="color:${st.due > 0 ? "#dc2626" : "#15803d"}; font-weight:900;">${formatMoney(st.due)}</td></tr>`;
             }).join("") +
@@ -4876,8 +4901,6 @@
 
         const filteredEntries = allEntries.filter((e) => {
           if (selectedVendorId !== "ALL" && e.vendorId !== selectedVendorId) return false;
-          if (fromKey && e.dateKey < fromKey) return false;
-          if (toKey && e.dateKey > toKey) return false;
           return true;
         });
 
@@ -4948,19 +4971,8 @@
 
       function updateV3DueAutofill() {
         const vid = document.getElementById("v3ShopSelect").value;
-        const fInp = document.getElementById("v3FromDateInput");
-        const tInp = document.getElementById("v3ToDateInput");
-        let fromKey = parseDDMMYYYYToDateKey(fInp ? fInp.value : "");
-        let toKey = parseDDMMYYYYToDateKey(tInp ? tInp.value : "");
-        if (fromKey && toKey && fromKey > toKey) {
-          const tmp = fromKey; fromKey = toKey; toKey = tmp;
-        }
-        const st = vid ? getVendorStats(vid, fromKey, toKey) : { totalPurchased: 0, totalPaid: 0, due: 0 };
-        const rangeTag = (fromKey || toKey)
-          ? ` (${fromKey ? formatDateKeyToDDMMYYYY(fromKey) : "Start"} → ${toKey ? formatDateKeyToDDMMYYYY(toKey) : "Today"})`
-          : " (All Time)";
-        document.getElementById("v3DueInfoBanner").textContent =
-          `Due Balance${rangeTag}: ${formatMoney(st.due)}  [Purchased: ${formatMoney(st.totalPurchased)} • Paid: ${formatMoney(st.totalPaid)}]`;
+        const st = vid ? getVendorStats(vid) : { due: 0 };
+        document.getElementById("v3DueInfoBanner").textContent = `Current Due Balance for Shop: ${formatMoney(st.due)}`;
         document.getElementById("v3PayAmountInput").value = st.due > 0 ? st.due.toFixed(2) : "";
       }
 
@@ -4970,24 +4982,7 @@
       function renderExpensesTab() {
         const accDateEl = document.getElementById("accDateInput");
         if (accDateEl && !accDateEl.value) accDateEl.value = formatDisplayDate(new Date());
-
-        const fInp = document.getElementById("expFromDateInput");
-        const tInp = document.getElementById("expToDateInput");
-        let fromKey = parseDDMMYYYYToDateKey(fInp ? fInp.value : "");
-        let toKey = parseDDMMYYYYToDateKey(tInp ? tInp.value : "");
-        if (fromKey && toKey && fromKey > toKey) {
-          const tmp = fromKey; fromKey = toKey; toKey = tmp;
-        }
-
-        const list = (state.accountsLedger || []).filter((e) => {
-          if (fromKey && e.dateKey < fromKey) return false;
-          if (toKey && e.dateKey > toKey) return false;
-          return true;
-        });
-
-        const totalFilteredExp = list.reduce((sum, e) => sum + (e.type === "income" ? 0 : Number(e.amount || 0)), 0);
-        const totBadge = document.getElementById("expFilteredTotalBadge");
-        if (totBadge) totBadge.textContent = `Filtered Total: ${formatMoney(totalFilteredExp)} (${list.length})`;
+        const list = state.accountsLedger || [];
 
         document.getElementById("mgrAccountsTableBody").innerHTML = list.length === 0
           ? `<tr><td colspan="7" style="text-align:center; padding:14px;">No expenses recorded for selected dates.</td></tr>`
@@ -5031,122 +5026,401 @@
         });
       }
 
+      let currentBusinessReportExport = {
+        category: "Accounting Reports",
+        title: "P&L Report (Profit & Loss)",
+        periodText: "Today",
+        headers: [],
+        rows: [],
+        htmlTable: ""
+      };
+
+      function applyBusinessReportPreset(preset) {
+        const now = new Date();
+        const todayKey = getTodayKey(now);
+        const fInp = document.getElementById("vypFromDateInput");
+        const tInp = document.getElementById("vypToDateInput");
+        if (!fInp || !tInp) return;
+
+        let fromKey = todayKey;
+        let toKey = todayKey;
+        if (preset === "yesterday") {
+          const yKey = addDaysToDateKey(todayKey, -1);
+          fromKey = yKey;
+          toKey = yKey;
+        } else if (preset === "week") {
+          const dayOfWeek = now.getDay();
+          const diffToMon = dayOfWeek === 0 ? 6 : dayOfWeek - 1;
+          const mon = new Date(now.getFullYear(), now.getMonth(), now.getDate() - diffToMon);
+          fromKey = getTodayKey(mon);
+        } else if (preset === "month") {
+          fromKey = `${now.getFullYear()}-${String(now.getMonth() + 1).padStart(2, "0")}-01`;
+        } else if (preset === "quarter") {
+          const qStartMonth = Math.floor(now.getMonth() / 3) * 3;
+          fromKey = `${now.getFullYear()}-${String(qStartMonth + 1).padStart(2, "0")}-01`;
+        }
+        fInp.value = formatDateKeyToDDMMYYYY(fromKey);
+        tInp.value = formatDateKeyToDDMMYYYY(toKey);
+        renderBusinessReportsTab();
+      }
+
       function renderBusinessReportsTab() {
         const repType = document.getElementById("vypReportTypeSelect").value || "pnl";
-        const fromKey = parseDDMMYYYYToDateKey(document.getElementById("vypFromDateInput").value);
-        const toKey = parseDDMMYYYYToDateKey(document.getElementById("vypToDateInput").value);
+        let fromKey = parseDDMMYYYYToDateKey(document.getElementById("vypFromDateInput").value);
+        let toKey = parseDDMMYYYYToDateKey(document.getElementById("vypToDateInput").value);
+        if (fromKey && toKey && fromKey > toKey) {
+          const tmp = fromKey; fromKey = toKey; toKey = tmp;
+        }
         const container = document.getElementById("vypReportContentArea");
+        const periodText = (fromKey || toKey)
+          ? `${fromKey ? formatDateKeyToDDMMYYYY(fromKey) : "Start"} to ${toKey ? formatDateKeyToDDMMYYYY(toKey) : "Today"}`
+          : "All Time (3 Years)";
+        const rangeSubEl = document.getElementById("vypActiveRangeSub");
+        if (rangeSubEl) rangeSubEl.textContent = `Period: ${periodText}`;
 
-        let sales = 0, com = 0, vPurch = 0, opExp = 0, otherInc = 0;
-        (state.savedBills || []).forEach((b) => {
-          if (fromKey && b.dateKey < fromKey) return;
-          if (toKey && b.dateKey > toKey) return;
-          sales += Number(b.finalAmount || 0); com += Number(b.commissionEarned || 0);
-        });
-        (state.vendorEntries || []).forEach((e) => {
-          if (fromKey && e.dateKey < fromKey) return;
-          if (toKey && e.dateKey > toKey) return;
-          vPurch += Number(e.billAmount || 0);
-        });
-        (state.accountsLedger || []).forEach((e) => {
-          if (fromKey && e.dateKey < fromKey) return;
-          if (toKey && e.dateKey > toKey) return;
-          if (e.type === "income") otherInc += Number(e.amount || 0);
-          else opExp += Number(e.amount || 0);
-        });
+        const inRange = (dk) => {
+          if (fromKey && dk < fromKey) return false;
+          if (toKey && dk > toKey) return false;
+          return true;
+        };
 
-        if (repType === "pnl") {
-          const net = (sales + otherInc) - (vPurch + opExp + com);
-          container.innerHTML = `<div class="mgr-table-wrap"><table class="mgr-table"><thead><tr><th>Business Profit &amp; Loss Head</th><th style="text-align:right;">Amount (₹)</th></tr></thead><tbody><tr><td>Counter Sales Revenue</td><td style="text-align:right; color:#15803d; font-weight:800;">${formatMoney(sales)}</td></tr><tr><td>Other Income</td><td style="text-align:right; color:#15803d; font-weight:800;">${formatMoney(otherInc)}</td></tr><tr><td>Vendor Purchases</td><td style="text-align:right; color:#dc2626;">- ${formatMoney(vPurch)}</td></tr><tr><td>Shop Operating Expenses</td><td style="text-align:right; color:#dc2626;">- ${formatMoney(opExp)}</td></tr><tr><td>Staff Commission</td><td style="text-align:right; color:#dc2626;">- ${formatMoney(com)}</td></tr><tr class="total-row"><td>NET PROFIT / LOSS</td><td style="text-align:right; color:${net >= 0 ? "#1d4ed8" : "#dc2626"};">${formatMoney(net)}</td></tr></tbody></table></div>`;
-        } else if (repType === "party") {
-          const rows = [
-            ...(state.otherShops || []).map((s) => { const st = getOtherShopStats(s.id); return `<tr><td>Other Shop</td><td><strong>${escapeHtml(s.name)}</strong> (${escapeHtml(s.personName || "—")})</td><td>${formatMoney(st.totalTaken)}</td><td>${formatMoney(st.totalPaid)}</td><td style="font-weight:900; color:#b45309;">${formatMoney(st.due)}</td></tr>`; }),
-            ...(state.vendors || []).map((v) => { const st = getVendorStats(v.id); return `<tr><td>Vendor</td><td><strong>${escapeHtml(v.name)}</strong> (${escapeHtml(v.personName || "—")})</td><td>${formatMoney(st.totalPurchased)}</td><td>${formatMoney(st.totalPaid)}</td><td style="font-weight:900; color:#dc2626;">${formatMoney(st.due)}</td></tr>`; })
-          ];
-          container.innerHTML = `<div class="mgr-table-wrap"><table class="mgr-table"><thead><tr><th>Party Type</th><th>Shop &amp; Person</th><th>Total Billed</th><th>Paid</th><th>Due</th></tr></thead><tbody>${rows.join("")}</tbody></table></div>`;
-        } else if (repType === "daybook") {
-          const entries = [];
-          (state.savedBills || []).forEach((b) => {
-            if (fromKey && b.dateKey < fromKey) return;
-            if (toKey && b.dateKey > toKey) return;
-            const stf = getStaffById(b.staffId);
-            entries.push({
-              ts: Number(b.createdAt || 0),
-              date: formatDateKeyToDDMMYYYY(b.dateKey, b.displayDate),
-              time: getBillDisplayTime(b),
-              type: "SALE BILL",
-              desc: `${b.estNo} (${stf ? stf.name : b.staffId})`,
-              mode: (b.payMode || "cash").toUpperCase(),
-              inAmt: Number(b.finalAmount || 0),
-              outAmt: 0
+        let catLabel = "Accounting Reports";
+        let repTitle = "Report";
+        let headers = [];
+        let csvRows = [];
+        let bodyHtml = "";
+
+        if (repType === "purch_highest" || repType === "purch_vendorwise") {
+          catLabel = "Purchase Report";
+          repTitle = repType === "purch_highest" ? "Highest Purchased from Vendor" : "Vendor Wise Report";
+          const vMap = new Map();
+          (state.vendors || []).forEach((v) => {
+            vMap.set(v.id, { name: v.name, person: v.personName || "—", phone: v.phone || "—", category: v.category || "General", bills: 0, purchased: 0, paid: 0 });
+          });
+          (state.vendorEntries || []).forEach((e) => {
+            if (!inRange(e.dateKey)) return;
+            if (!vMap.has(e.vendorId)) {
+              vMap.set(e.vendorId, { name: e.shopName || "Vendor", person: "—", phone: "—", category: e.category || "General", bills: 0, purchased: 0, paid: 0 });
+            }
+            const rec = vMap.get(e.vendorId);
+            const bAmt = Number(e.billAmount || 0);
+            const pAmt = Number(e.paidAmount || 0);
+            if (bAmt > 0) rec.bills += 1;
+            rec.purchased += bAmt;
+            rec.paid += pAmt;
+          });
+          let list = Array.from(vMap.values()).map((r) => ({ ...r, due: Math.max(0, r.purchased - r.paid) }));
+          if (repType === "purch_highest") {
+            list.sort((a, b) => b.purchased - a.purchased);
+          } else {
+            list.sort((a, b) => a.name.localeCompare(b.name));
+          }
+          const totPurch = list.reduce((s, x) => s + x.purchased, 0);
+          const totPaid = list.reduce((s, x) => s + x.paid, 0);
+          const totDue = list.reduce((s, x) => s + x.due, 0);
+          headers = ["Rank / #", "Vendor Shop", "Category", "Bills", "Purchased (₹)", "Paid (₹)", "Balance Due (₹)"];
+          csvRows = list.map((r, i) => [i + 1, r.name, r.category, r.bills, r.purchased.toFixed(2), r.paid.toFixed(2), r.due.toFixed(2)]);
+          csvRows.push(["", "TOTAL", "", list.reduce((s, x) => s + x.bills, 0), totPurch.toFixed(2), totPaid.toFixed(2), totDue.toFixed(2)]);
+          bodyHtml = `<div class="mgr-table-wrap"><table class="mgr-table"><thead><tr><th>#</th><th>Vendor Shop</th><th>Category</th><th>Bills</th><th>Purchased</th><th>Paid</th><th>Balance Due</th></tr></thead><tbody>` +
+            (list.length === 0 ? `<tr><td colspan="7" style="text-align:center; padding:14px;">No vendor records found.</td></tr>`
+              : list.map((r, i) => `<tr><td><strong>${i === 0 && repType === "purch_highest" && r.purchased > 0 ? "🥇 1" : i + 1}</strong></td><td><strong>${escapeHtml(r.name)}</strong></td><td>${escapeHtml(r.category)}</td><td>${r.bills}</td><td style="font-weight:900; color:#1e3a8a;">${formatMoney(r.purchased)}</td><td style="color:#15803d; font-weight:800;">${formatMoney(r.paid)}</td><td style="color:${r.due > 0 ? "#dc2626" : "#15803d"}; font-weight:900;">${formatMoney(r.due)}</td></tr>`).join("") +
+                `<tr class="total-row"><td colspan="3">TOTAL (${list.length} Vendors)</td><td>${list.reduce((s, x) => s + x.bills, 0)}</td><td>${formatMoney(totPurch)}</td><td style="color:#15803d;">${formatMoney(totPaid)}</td><td style="color:#dc2626;">${formatMoney(totDue)}</td></tr>`) +
+            `</tbody></table></div>`;
+
+        } else if (repType === "att_highest") {
+          catLabel = "Attendance Report";
+          repTitle = "Highest Wise Attendance Report";
+          const todayKey = getTodayKey();
+          const effFrom = fromKey || `${todayKey.slice(0, 7)}-01`;
+          const effTo = toKey || todayKey;
+          const totalDays = Math.max(1, getInclusiveDaysBetweenKeys(effFrom, effTo));
+          const list = (state.staff || []).map((s) => {
+            const logArr = (state.attendanceLog && Array.isArray(state.attendanceLog[s.id])) ? state.attendanceLog[s.id] : [];
+            const pres = (fromKey || toKey)
+              ? logArr.filter((d) => (!fromKey || d >= fromKey) && (!toKey || d <= toKey)).length
+              : Math.max(Number(s.daysPresent || 0), logArr.length);
+            const abs = (fromKey || toKey) ? Math.max(0, totalDays - pres) : 0;
+            const pct = (fromKey || toKey) ? Math.round((pres / totalDays) * 100) : 100;
+            return { name: s.name, code: s.code, pres, abs, pct };
+          }).sort((a, b) => b.pres - a.pres);
+          headers = ["Rank", "Staff Name", "Code", "Present Days", "Absent Days", "Attendance %"];
+          csvRows = list.map((r, i) => [i + 1, r.name, r.code, r.pres, (fromKey || toKey) ? r.abs : "—", (fromKey || toKey) ? `${r.pct}%` : "—"]);
+          bodyHtml = `<div class="mgr-table-wrap"><table class="mgr-table"><thead><tr><th>Rank</th><th>Staff Name</th><th>Code</th><th>Present Days</th><th>Absent Days</th><th>Attendance %</th></tr></thead><tbody>` +
+            list.map((r, i) => `<tr><td><strong>${i === 0 && r.pres > 0 ? "🥇 1" : i + 1}</strong></td><td><strong>${escapeHtml(r.name.toUpperCase())}</strong></td><td>${escapeHtml(r.code)}</td><td style="color:#15803d; font-weight:900;">${r.pres} days</td><td style="color:#dc2626; font-weight:800;">${(fromKey || toKey) ? r.abs + " days" : "—"}</td><td><strong>${(fromKey || toKey) ? r.pct + "%" : "—"}</strong></td></tr>`).join("") +
+            `</tbody></table></div>`;
+
+        } else if (repType === "com_highest") {
+          catLabel = "Commission Report";
+          repTitle = "Highest Commission Report";
+          const list = (state.staff || []).map((s) => {
+            let bills = 0, sales = 0, com = 0;
+            (state.savedBills || []).forEach((b) => {
+              if (b.staffId !== s.id || !inRange(b.dateKey)) return;
+              bills += 1; sales += Number(b.finalAmount || 0); com += Number(b.commissionEarned || 0);
             });
+            return { name: s.name, code: s.code, rate: s.commissionRate, bills, sales, com };
+          }).sort((a, b) => b.com - a.com);
+          const totBills = list.reduce((s, x) => s + x.bills, 0);
+          const totSales = list.reduce((s, x) => s + x.sales, 0);
+          const totCom = list.reduce((s, x) => s + x.com, 0);
+          headers = ["Rank", "Staff Name", "Code", "Bills", "Sales (₹)", "Com %", "Commission Earned (₹)"];
+          csvRows = list.map((r, i) => [i + 1, r.name, r.code, r.bills, r.sales.toFixed(2), `${r.rate}%`, r.com.toFixed(2)]);
+          csvRows.push(["", "TOTAL", "", totBills, totSales.toFixed(2), "—", totCom.toFixed(2)]);
+          bodyHtml = `<div class="mgr-table-wrap"><table class="mgr-table"><thead><tr><th>Rank</th><th>Staff Name</th><th>Bills</th><th>Sales</th><th>Com %</th><th>Commission Earned</th></tr></thead><tbody>` +
+            list.map((r, i) => `<tr><td><strong>${i === 0 && r.com > 0 ? "🥇 1" : i + 1}</strong></td><td><strong>${escapeHtml(r.name.toUpperCase())} (${escapeHtml(r.code)})</strong></td><td>${r.bills}</td><td>${formatMoney(r.sales)}</td><td>${r.rate}%</td><td style="color:#6d28d9; font-weight:900;">${formatMoney(r.com)}</td></tr>`).join("") +
+            `<tr class="total-row"><td colspan="2">TOTAL</td><td>${totBills}</td><td>${formatMoney(totSales)}</td><td>—</td><td style="color:#6d28d9;">${formatMoney(totCom)}</td></tr>` +
+            `</tbody></table></div>`;
+
+        } else if (repType === "sales_othershops") {
+          catLabel = "Sales Report";
+          repTitle = "Other Shops Report";
+          const list = (state.otherShops || []).map((shop) => {
+            let taken = 0, paid = 0, entriesCnt = 0;
+            (state.otherShopEntries || []).forEach((e) => {
+              if (e.shopId !== shop.id || !inRange(e.dateKey)) return;
+              entriesCnt += 1;
+              if (e.type === "pay") paid += Number(e.amount || 0);
+              else taken += Number(e.total || 0);
+            });
+            return { name: shop.name, person: shop.personName || "—", phone: shop.phone || "—", entriesCnt, taken, paid, due: Math.max(0, taken - paid) };
+          }).sort((a, b) => b.taken - a.taken);
+          const totTaken = list.reduce((s, x) => s + x.taken, 0);
+          const totPaid = list.reduce((s, x) => s + x.paid, 0);
+          const totDue = list.reduce((s, x) => s + x.due, 0);
+          headers = ["Shop Name", "Contact Person", "Phone", "Entries", "Total Taken (₹)", "Paid (₹)", "Balance Due (₹)"];
+          csvRows = list.map((r) => [r.name, r.person, r.phone, r.entriesCnt, r.taken.toFixed(2), r.paid.toFixed(2), r.due.toFixed(2)]);
+          csvRows.push(["TOTAL", "", "", list.reduce((s, x) => s + x.entriesCnt, 0), totTaken.toFixed(2), totPaid.toFixed(2), totDue.toFixed(2)]);
+          bodyHtml = `<div class="mgr-table-wrap"><table class="mgr-table"><thead><tr><th>Shop Name</th><th>Person</th><th>Entries</th><th>Total Taken</th><th>Paid</th><th>Balance Due</th></tr></thead><tbody>` +
+            (list.length === 0 ? `<tr><td colspan="6" style="text-align:center; padding:14px;">No Other Shops added yet.</td></tr>`
+              : list.map((r) => `<tr><td><strong>${escapeHtml(r.name)}</strong></td><td>${escapeHtml(r.person)}</td><td>${r.entriesCnt}</td><td style="font-weight:900; color:#0f766e;">${formatMoney(r.taken)}</td><td style="color:#15803d; font-weight:800;">${formatMoney(r.paid)}</td><td style="color:${r.due > 0 ? "#b45309" : "#15803d"}; font-weight:900;">${formatMoney(r.due)}</td></tr>`).join("") +
+                `<tr class="total-row"><td colspan="2">TOTAL</td><td>${list.reduce((s, x) => s + x.entriesCnt, 0)}</td><td>${formatMoney(totTaken)}</td><td style="color:#15803d;">${formatMoney(totPaid)}</td><td style="color:#b45309;">${formatMoney(totDue)}</td></tr>`) +
+            `</tbody></table></div>`;
+
+        } else if (repType === "sales_highest_emp") {
+          catLabel = "Sales Report";
+          repTitle = "Highest Sales by Employee";
+          const list = (state.staff || []).map((s) => {
+            let bills = 0, sales = 0, com = 0;
+            (state.savedBills || []).forEach((b) => {
+              if (b.staffId !== s.id || !inRange(b.dateKey)) return;
+              bills += 1; sales += Number(b.finalAmount || 0); com += Number(b.commissionEarned || 0);
+            });
+            const avgBill = bills > 0 ? sales / bills : 0;
+            return { name: s.name, code: s.code, bills, sales, avgBill, com };
+          }).sort((a, b) => b.sales - a.sales);
+          const totBills = list.reduce((s, x) => s + x.bills, 0);
+          const totSales = list.reduce((s, x) => s + x.sales, 0);
+          const totCom = list.reduce((s, x) => s + x.com, 0);
+          headers = ["Rank", "Employee", "Code", "Bills", "Total Sales (₹)", "Avg Bill (₹)", "Commission (₹)"];
+          csvRows = list.map((r, i) => [i + 1, r.name, r.code, r.bills, r.sales.toFixed(2), r.avgBill.toFixed(2), r.com.toFixed(2)]);
+          csvRows.push(["", "TOTAL", "", totBills, totSales.toFixed(2), totBills > 0 ? (totSales / totBills).toFixed(2) : "0.00", totCom.toFixed(2)]);
+          bodyHtml = `<div class="mgr-table-wrap"><table class="mgr-table"><thead><tr><th>Rank</th><th>Employee</th><th>Bills</th><th>Total Sales</th><th>Avg Bill</th><th>Commission</th></tr></thead><tbody>` +
+            list.map((r, i) => `<tr><td><strong>${i === 0 && r.sales > 0 ? "🥇 1" : i + 1}</strong></td><td><strong>${escapeHtml(r.name.toUpperCase())} (${escapeHtml(r.code)})</strong></td><td>${r.bills}</td><td style="color:#1e3a8a; font-weight:900;">${formatMoney(r.sales)}</td><td>${formatMoney(r.avgBill)}</td><td style="color:#15803d; font-weight:800;">${formatMoney(r.com)}</td></tr>`).join("") +
+            `<tr class="total-row"><td colspan="2">TOTAL</td><td>${totBills}</td><td>${formatMoney(totSales)}</td><td>${formatMoney(totBills > 0 ? totSales / totBills : 0)}</td><td style="color:#15803d;">${formatMoney(totCom)}</td></tr>` +
+            `</tbody></table></div>`;
+
+        } else if (repType === "exp_all" || repType === "exp_highest") {
+          catLabel = "Expenses Report";
+          repTitle = repType === "exp_all" ? "All Expenses Report" : "Highest Spent Amount Report";
+          const expList = (state.accountsLedger || []).filter((e) => e.type !== "income" && inRange(e.dateKey));
+          if (repType === "exp_all") {
+            const sorted = [...expList].sort((a, b) => Number(b.createdAt || 0) - Number(a.createdAt || 0));
+            const totExp = sorted.reduce((s, x) => s + Number(x.amount || 0), 0);
+            headers = ["Date", "Category", "Particulars", "Mode", "Amount (₹)"];
+            csvRows = sorted.map((e) => [formatDateKeyToDDMMYYYY(e.dateKey), e.category, e.description || "—", e.payMode || "Cash", Number(e.amount || 0).toFixed(2)]);
+            csvRows.push(["TOTAL", "", `${sorted.length} Entries`, "", totExp.toFixed(2)]);
+            bodyHtml = `<div class="mgr-table-wrap"><table class="mgr-table"><thead><tr><th>Date</th><th>Category</th><th>Particulars</th><th>Mode</th><th>Amount</th></tr></thead><tbody>` +
+              (sorted.length === 0 ? `<tr><td colspan="5" style="text-align:center; padding:14px;">No expenses found for selected period.</td></tr>`
+                : sorted.map((e) => `<tr><td>${escapeHtml(formatDateKeyToDDMMYYYY(e.dateKey))}</td><td><strong>${escapeHtml(e.category)}</strong></td><td>${escapeHtml(e.description || "—")}</td><td>${escapeHtml(e.payMode || "Cash")}</td><td style="color:#dc2626; font-weight:900;">${formatMoney(e.amount)}</td></tr>`).join("") +
+                  `<tr class="total-row"><td colspan="4">TOTAL (${sorted.length} Expenses)</td><td style="color:#dc2626;">${formatMoney(totExp)}</td></tr>`) +
+              `</tbody></table></div>`;
+          } else {
+            const catMap = new Map();
+            expList.forEach((e) => {
+              const cat = e.category || "General Expense";
+              if (!catMap.has(cat)) catMap.set(cat, { category: cat, count: 0, total: 0, maxSingle: 0 });
+              const rec = catMap.get(cat);
+              const amt = Number(e.amount || 0);
+              rec.count += 1;
+              rec.total += amt;
+              if (amt > rec.maxSingle) rec.maxSingle = amt;
+            });
+            const catList = Array.from(catMap.values()).sort((a, b) => b.total - a.total);
+            const grandExp = catList.reduce((s, x) => s + x.total, 0);
+            headers = ["Rank", "Expense Category", "Entries", "Highest Single Bill (₹)", "Total Spent (₹)", "Share %"];
+            csvRows = catList.map((r, i) => [i + 1, r.category, r.count, r.maxSingle.toFixed(2), r.total.toFixed(2), grandExp > 0 ? `${Math.round((r.total / grandExp) * 100)}%` : "0%"]);
+            csvRows.push(["", "TOTAL", expList.length, "", grandExp.toFixed(2), "100%"]);
+            bodyHtml = `<div class="mgr-table-wrap"><table class="mgr-table"><thead><tr><th>Rank</th><th>Expense Category</th><th>Entries</th><th>Highest Single Bill</th><th>Total Spent</th><th>Share %</th></tr></thead><tbody>` +
+              (catList.length === 0 ? `<tr><td colspan="6" style="text-align:center; padding:14px;">No expenses found for selected period.</td></tr>`
+                : catList.map((r, i) => `<tr><td><strong>${i === 0 ? "🥇 1" : i + 1}</strong></td><td><strong>${escapeHtml(r.category)}</strong></td><td>${r.count}</td><td>${formatMoney(r.maxSingle)}</td><td style="color:#dc2626; font-weight:900;">${formatMoney(r.total)}</td><td><strong>${grandExp > 0 ? Math.round((r.total / grandExp) * 100) : 0}%</strong></td></tr>`).join("") +
+                  `<tr class="total-row"><td colspan="2">TOTAL</td><td>${expList.length}</td><td>—</td><td style="color:#dc2626;">${formatMoney(grandExp)}</td><td>100%</td></tr>`) +
+              `</tbody></table></div>`;
+          }
+
+        } else if (repType === "pnl") {
+          catLabel = "Accounting Reports";
+          repTitle = "P&L Report (Profit & Loss Statement)";
+          let sales = 0, com = 0, vPurch = 0, opExp = 0, otherInc = 0;
+          (state.savedBills || []).forEach((b) => {
+            if (!inRange(b.dateKey)) return;
+            sales += Number(b.finalAmount || 0); com += Number(b.commissionEarned || 0);
+          });
+          (state.vendorEntries || []).forEach((e) => {
+            if (!inRange(e.dateKey)) return;
+            vPurch += Number(e.billAmount || 0);
           });
           (state.accountsLedger || []).forEach((e) => {
-            if (fromKey && e.dateKey < fromKey) return;
-            if (toKey && e.dateKey > toKey) return;
-            entries.push({
-              ts: Number(e.createdAt || 0),
-              date: formatDateKeyToDDMMYYYY(e.dateKey),
-              time: e.displayTime || "",
-              type: "EXPENSE",
-              desc: `${e.category}${e.description ? " — " + e.description : ""}`,
-              mode: e.payMode || "Cash",
-              inAmt: 0,
-              outAmt: Number(e.amount || 0)
-            });
+            if (!inRange(e.dateKey)) return;
+            if (e.type === "income") otherInc += Number(e.amount || 0);
+            else opExp += Number(e.amount || 0);
+          });
+          const net = (sales + otherInc) - (vPurch + opExp + com);
+          headers = ["Business Profit & Loss Head", "Amount (₹)"];
+          csvRows = [
+            ["Counter Sales Revenue", sales.toFixed(2)],
+            ["Other Income", otherInc.toFixed(2)],
+            ["Vendor Purchases", (-vPurch).toFixed(2)],
+            ["Shop Operating Expenses", (-opExp).toFixed(2)],
+            ["Staff Commission", (-com).toFixed(2)],
+            ["NET PROFIT / LOSS", net.toFixed(2)]
+          ];
+          bodyHtml = `<div class="mgr-table-wrap"><table class="mgr-table"><thead><tr><th>Business Profit &amp; Loss Head</th><th style="text-align:right;">Amount (₹)</th></tr></thead><tbody><tr><td>Counter Sales Revenue</td><td style="text-align:right; color:#15803d; font-weight:800;">${formatMoney(sales)}</td></tr><tr><td>Other Income</td><td style="text-align:right; color:#15803d; font-weight:800;">${formatMoney(otherInc)}</td></tr><tr><td>Vendor Purchases</td><td style="text-align:right; color:#dc2626;">- ${formatMoney(vPurch)}</td></tr><tr><td>Shop Operating Expenses</td><td style="text-align:right; color:#dc2626;">- ${formatMoney(opExp)}</td></tr><tr><td>Staff Commission</td><td style="text-align:right; color:#dc2626;">- ${formatMoney(com)}</td></tr><tr class="total-row"><td>NET PROFIT / LOSS</td><td style="text-align:right; color:${net >= 0 ? "#1d4ed8" : "#dc2626"};">${formatMoney(net)}</td></tr></tbody></table></div>`;
+
+        } else if (repType === "party") {
+          catLabel = "Accounting Reports";
+          repTitle = "Party Statement (Other Shops & Vendors)";
+          const pList = [
+            ...(state.otherShops || []).map((s) => { const st = getOtherShopStats(s.id); return { pType: "Other Shop", name: s.name, person: s.personName || "—", billed: st.totalTaken, paid: st.totalPaid, due: st.due }; }),
+            ...(state.vendors || []).map((v) => { const st = getVendorStats(v.id); return { pType: "Vendor", name: v.name, person: v.personName || "—", billed: st.totalPurchased, paid: st.totalPaid, due: st.due }; })
+          ];
+          headers = ["Party Type", "Shop Name", "Contact Person", "Total Billed (₹)", "Paid (₹)", "Due (₹)"];
+          csvRows = pList.map((r) => [r.pType, r.name, r.person, r.billed.toFixed(2), r.paid.toFixed(2), r.due.toFixed(2)]);
+          bodyHtml = `<div class="mgr-table-wrap"><table class="mgr-table"><thead><tr><th>Party Type</th><th>Shop &amp; Person</th><th>Total Billed</th><th>Paid</th><th>Due</th></tr></thead><tbody>` +
+            pList.map((r) => `<tr><td>${escapeHtml(r.pType)}</td><td><strong>${escapeHtml(r.name)}</strong> (${escapeHtml(r.person)})</td><td>${formatMoney(r.billed)}</td><td>${formatMoney(r.paid)}</td><td style="font-weight:900; color:${r.pType === "Vendor" ? "#dc2626" : "#b45309"};">${formatMoney(r.due)}</td></tr>`).join("") +
+            `</tbody></table></div>`;
+
+        } else if (repType === "daybook") {
+          catLabel = "Accounting Reports";
+          repTitle = "Day Book (All Transactions)";
+          const entries = [];
+          (state.savedBills || []).forEach((b) => {
+            if (!inRange(b.dateKey)) return;
+            const stf = getStaffById(b.staffId);
+            entries.push({ ts: Number(b.createdAt || 0), date: formatDateKeyToDDMMYYYY(b.dateKey, b.displayDate), time: getBillDisplayTime(b), type: "SALE BILL", desc: `${b.estNo} (${stf ? stf.name : b.staffId})`, mode: (b.payMode || "cash").toUpperCase(), inAmt: Number(b.finalAmount || 0), outAmt: 0 });
+          });
+          (state.accountsLedger || []).forEach((e) => {
+            if (!inRange(e.dateKey)) return;
+            entries.push({ ts: Number(e.createdAt || 0), date: formatDateKeyToDDMMYYYY(e.dateKey), time: e.displayTime || "", type: "EXPENSE", desc: `${e.category}${e.description ? " — " + e.description : ""}`, mode: e.payMode || "Cash", inAmt: 0, outAmt: Number(e.amount || 0) });
           });
           (state.vendorEntries || []).forEach((v) => {
-            if (fromKey && v.dateKey < fromKey) return;
-            if (toKey && v.dateKey > toKey) return;
-            entries.push({
-              ts: Number(v.createdAt || 0),
-              date: formatDateKeyToDDMMYYYY(v.dateKey),
-              time: v.displayTime || "",
-              type: Number(v.billAmount || 0) > 0 ? "VENDOR BILL" : "VENDOR PAY",
-              desc: `${v.shopName}${v.note ? " — " + v.note : ""}`,
-              mode: v.payMode || "Cash",
-              inAmt: 0,
-              outAmt: Number(v.paidAmount || v.billAmount || 0)
-            });
+            if (!inRange(v.dateKey)) return;
+            entries.push({ ts: Number(v.createdAt || 0), date: formatDateKeyToDDMMYYYY(v.dateKey), time: v.displayTime || "", type: Number(v.billAmount || 0) > 0 ? "VENDOR BILL" : "VENDOR PAY", desc: `${v.shopName}${v.note ? " — " + v.note : ""}`, mode: v.payMode || "Cash", inAmt: 0, outAmt: Number(v.paidAmount || v.billAmount || 0) });
           });
           entries.sort((a, b) => b.ts - a.ts);
           const totIn = entries.reduce((s, x) => s + x.inAmt, 0);
           const totOut = entries.reduce((s, x) => s + x.outAmt, 0);
-          container.innerHTML = `<div class="mgr-table-wrap"><table class="mgr-table"><thead><tr><th>Date &amp; Time</th><th>Type</th><th>Particulars</th><th>Mode</th><th>Money In</th><th>Money Out</th></tr></thead><tbody>` +
-            (entries.length === 0
-              ? `<tr><td colspan="6" style="text-align:center; padding:14px;">No entries found for selected dates.</td></tr>`
+          headers = ["Date", "Time", "Type", "Particulars", "Mode", "Money In (₹)", "Money Out (₹)"];
+          csvRows = entries.map((r) => [r.date, r.time, r.type, r.desc, r.mode, r.inAmt > 0 ? r.inAmt.toFixed(2) : "0.00", r.outAmt > 0 ? r.outAmt.toFixed(2) : "0.00"]);
+          csvRows.push(["TOTAL", "", "", `${entries.length} Entries`, "", totIn.toFixed(2), totOut.toFixed(2)]);
+          bodyHtml = `<div class="mgr-table-wrap"><table class="mgr-table"><thead><tr><th>Date &amp; Time</th><th>Type</th><th>Particulars</th><th>Mode</th><th>Money In</th><th>Money Out</th></tr></thead><tbody>` +
+            (entries.length === 0 ? `<tr><td colspan="6" style="text-align:center; padding:14px;">No entries found for selected dates.</td></tr>`
               : entries.map((r) => `<tr><td>${escapeHtml(r.date)} ${escapeHtml(r.time)}</td><td><strong>${escapeHtml(r.type)}</strong></td><td>${escapeHtml(r.desc)}</td><td>${escapeHtml(r.mode)}</td><td style="color:#15803d; font-weight:800;">${r.inAmt > 0 ? formatMoney(r.inAmt) : "—"}</td><td style="color:#dc2626; font-weight:800;">${r.outAmt > 0 ? formatMoney(r.outAmt) : "—"}</td></tr>`).join("") +
                 `<tr class="total-row"><td colspan="4">TOTAL (${entries.length} Entries)</td><td style="color:#15803d;">${formatMoney(totIn)}</td><td style="color:#dc2626;">${formatMoney(totOut)}</td></tr>`) +
             `</tbody></table></div>`;
+
         } else {
+          catLabel = "Accounting Reports";
+          repTitle = "Cash and Online Flow Report";
           let cashIn = 0, onlineIn = 0, cashOut = 0, onlineOut = 0;
           (state.savedBills || []).forEach((b) => {
-            if (fromKey && b.dateKey < fromKey) return;
-            if (toKey && b.dateKey > toKey) return;
+            if (!inRange(b.dateKey)) return;
             const amt = Number(b.finalAmount || 0);
             if (b.payMode === "online") onlineIn += amt;
             else if (b.payMode === "partial") { onlineIn += Number(b.onlineAmount || 0); cashIn += Number(b.cashAmount || 0); }
             else cashIn += amt;
           });
           (state.accountsLedger || []).forEach((e) => {
-            if (fromKey && e.dateKey < fromKey) return;
-            if (toKey && e.dateKey > toKey) return;
+            if (!inRange(e.dateKey)) return;
             const amt = Number(e.amount || 0);
             const isOn = (e.payMode || "").toLowerCase().includes("online") || (e.payMode || "").toLowerCase().includes("upi");
             if (isOn) onlineOut += amt; else cashOut += amt;
           });
           (state.vendorEntries || []).forEach((v) => {
-            if (fromKey && v.dateKey < fromKey) return;
-            if (toKey && v.dateKey > toKey) return;
+            if (!inRange(v.dateKey)) return;
             const paid = Number(v.paidAmount || 0);
             if (paid > 0) { if (v.payMode === "UPI" || v.payMode === "Bank Transfer") onlineOut += paid; else cashOut += paid; }
           });
-          container.innerHTML = `<div class="mgr-table-wrap"><table class="mgr-table"><thead><tr><th>Account</th><th>Money In</th><th>Money Out</th><th>Net Balance</th></tr></thead><tbody>
+          headers = ["Account", "Money In (₹)", "Money Out (₹)", "Net Balance (₹)"];
+          csvRows = [
+            ["Cash in Counter", cashIn.toFixed(2), cashOut.toFixed(2), (cashIn - cashOut).toFixed(2)],
+            ["Online / UPI A/C", onlineIn.toFixed(2), onlineOut.toFixed(2), (onlineIn - onlineOut).toFixed(2)],
+            ["COMBINED TOTAL", (cashIn + onlineIn).toFixed(2), (cashOut + onlineOut).toFixed(2), ((cashIn + onlineIn) - (cashOut + onlineOut)).toFixed(2)]
+          ];
+          bodyHtml = `<div class="mgr-table-wrap"><table class="mgr-table"><thead><tr><th>Account</th><th>Money In</th><th>Money Out</th><th>Net Balance</th></tr></thead><tbody>
             <tr><td><strong>💵 Cash in Counter</strong></td><td style="color:#15803d; font-weight:800;">${formatMoney(cashIn)}</td><td style="color:#dc2626; font-weight:800;">${formatMoney(cashOut)}</td><td style="font-weight:900;">${formatMoney(cashIn - cashOut)}</td></tr>
             <tr><td><strong>📱 Online / UPI A/C</strong></td><td style="color:#15803d; font-weight:800;">${formatMoney(onlineIn)}</td><td style="color:#dc2626; font-weight:800;">${formatMoney(onlineOut)}</td><td style="font-weight:900;">${formatMoney(onlineIn - onlineOut)}</td></tr>
             <tr class="total-row"><td>COMBINED TOTAL</td><td style="color:#15803d;">${formatMoney(cashIn + onlineIn)}</td><td style="color:#dc2626;">${formatMoney(cashOut + onlineOut)}</td><td>${formatMoney((cashIn + onlineIn) - (cashOut + onlineOut))}</td></tr>
           </tbody></table></div>`;
         }
+
+        container.innerHTML = bodyHtml;
+        currentBusinessReportExport = { category: catLabel, title: repTitle, periodText, headers, rows: csvRows, htmlTable: bodyHtml };
+      }
+
+      function downloadCurrentBusinessReportPdf() {
+        renderBusinessReportsTab();
+        const exp = currentBusinessReportExport;
+        let sheet = document.getElementById("reportPdfPrintSheet");
+        if (!sheet) {
+          sheet = document.createElement("div");
+          sheet.id = "reportPdfPrintSheet";
+          sheet.className = "hidden";
+          document.body.appendChild(sheet);
+        }
+        const nowStr = `${formatDisplayDate(new Date())} ${formatTime12Hr(new Date())}`;
+        sheet.innerHTML = `
+          <div style="border-bottom:2px solid #1e3a8a; padding-bottom:10px; margin-bottom:14px; display:flex; justify-content:space-between; align-items:flex-end;">
+            <div>
+              <div style="font-size:18px; font-weight:900; color:#1e3a8a;">${escapeHtml(state.businessName || "Shanti Kangan Hall")}</div>
+              <div style="font-size:13px; font-weight:800; color:#475569; margin-top:2px;">${escapeHtml(exp.category)} — ${escapeHtml(exp.title)}</div>
+            </div>
+            <div style="text-align:right; font-size:11px; color:#334155;">
+              <div><strong>Period:</strong> ${escapeHtml(exp.periodText)}</div>
+              <div><strong>Generated:</strong> ${escapeHtml(nowStr)}</div>
+            </div>
+          </div>
+          ${exp.htmlTable}
+        `;
+        document.body.classList.add("printing-report");
+        const cleanup = () => {
+          document.body.classList.remove("printing-report");
+          window.removeEventListener("afterprint", cleanup);
+        };
+        window.addEventListener("afterprint", cleanup);
+        setTimeout(() => {
+          window.print();
+          setTimeout(cleanup, 1200);
+        }, 60);
+      }
+
+      function downloadCurrentBusinessReportCsv() {
+        renderBusinessReportsTab();
+        const exp = currentBusinessReportExport;
+        const allCsv = [
+          [state.businessName || "Shanti Kangan Hall", exp.category, exp.title],
+          ["Period", exp.periodText, "Generated", `${formatDisplayDate(new Date())} ${formatTime12Hr(new Date())}`],
+          [],
+          exp.headers,
+          ...exp.rows
+        ];
+        const csvStr = allCsv.map((r) => r.map((c) => `"${String(c == null ? "" : c).replace(/"/g, '""')}"`).join(",")).join("\r\n");
+        const blob = new Blob(["\uFEFF" + csvStr], { type: "text/csv;charset=utf-8;" });
+        const a = document.createElement("a");
+        a.href = URL.createObjectURL(blob);
+        const safeName = exp.title.replace(/[^a-z0-9]+/gi, "-").replace(/^-|-$/g, "");
+        a.download = `SKH-${safeName}-${formatBackupDateTag(new Date())}.csv`;
+        a.click();
+        showToast(`${exp.title} CSV downloaded ✓`);
       }
 
       /* =====================================================================
@@ -5242,19 +5516,11 @@
       }
 
       function renderAttendanceTab() {
-        const fromInp = document.getElementById("attFromDateInput");
-        const toInp = document.getElementById("attToDateInput");
         const dateInp = document.getElementById("attDateCheckInput");
-
         const todayKey = getTodayKey();
-        let fromKey = parseDDMMYYYYToDateKey(fromInp ? fromInp.value : "") || `${todayKey.slice(0, 7)}-01`;
-        let toKey = parseDDMMYYYYToDateKey(toInp ? toInp.value : "") || todayKey;
-        if (fromKey > toKey) {
-          const tmp = fromKey;
-          fromKey = toKey;
-          toKey = tmp;
-        }
-        const selectedDateKey = parseDDMMYYYYToDateKey(dateInp ? dateInp.value : "") || toKey;
+        const selectedDateKey = parseDDMMYYYYToDateKey(dateInp ? dateInp.value : "") || todayKey;
+        const fromKey = `${selectedDateKey.slice(0, 7)}-01`;
+        const toKey = selectedDateKey;
         const totalRangeDays = Math.max(1, getInclusiveDaysBetweenKeys(fromKey, toKey));
 
         const fromDisp = formatDateKeyToDDMMYYYY(fromKey);
@@ -5459,18 +5725,12 @@
       }
 
       function initAndRenderAttendanceTab() {
-        const fromInp = document.getElementById("attFromDateInput");
-        const toInp = document.getElementById("attToDateInput");
         const dateInp = document.getElementById("attDateCheckInput");
         const calSel = document.getElementById("attCalStaffSelect");
         const calMonthInp = document.getElementById("attCalMonthInput");
 
         const now = new Date();
         const todayKey = getTodayKey(now);
-        const firstOfMonthKey = `${now.getFullYear()}-${String(now.getMonth() + 1).padStart(2, "0")}-01`;
-
-        if (fromInp && !fromInp.value) fromInp.value = formatDateKeyToDDMMYYYY(firstOfMonthKey);
-        if (toInp && !toInp.value) toInp.value = formatDateKeyToDDMMYYYY(todayKey);
         if (dateInp && !dateInp.value) dateInp.value = formatDateKeyToDDMMYYYY(todayKey);
 
         const staffOptionsHtml = state.staff.map((s) => `<option value="${escapeHtml(s.id)}">${escapeHtml(s.name)} (${escapeHtml(s.code)})</option>`).join("");
@@ -5523,18 +5783,8 @@
       }
 
       function renderStaffHubTab() {
-        const fromInp = document.getElementById("staffGraphFromInput");
-        const toInp = document.getElementById("staffGraphToInput");
-        const fromKey = parseDDMMYYYYToDateKey(fromInp ? fromInp.value : "");
-        const toKey = parseDDMMYYYYToDateKey(toInp ? toInp.value : "");
-        const badgeEl = document.getElementById("staffGraphRangeBadge");
-        if (badgeEl) {
-          if (fromKey || toKey) {
-            badgeEl.textContent = `${fromKey ? formatDateKeyToDDMMYYYY(fromKey) : "Start"} → ${toKey ? formatDateKeyToDDMMYYYY(toKey) : "Today"}`;
-          } else {
-            badgeEl.textContent = "All Time";
-          }
-        }
+        const fromKey = "";
+        const toKey = "";
 
         let topAtt = null, topCom = null, topBill = null, topBillsCount = null;
         const staffMetrics = state.staff.map((s) => {
@@ -6585,9 +6835,42 @@
 
         // Manager Dashboard 3x3 Nav & Filters
         document.querySelectorAll("[data-mgr-tab]").forEach((btn) => btn.addEventListener("click", () => switchManagerTab(btn.getAttribute("data-mgr-tab"))));
-        document.getElementById("mgrPeriodModeSelect").addEventListener("change", renderManagerOverview);
-        attachDDMMYYYYMask(document.getElementById("mgrDateInput"), renderManagerOverview);
-        document.getElementById("mgrMonthInput").addEventListener("change", renderManagerOverview);
+        document.querySelectorAll("[data-ov-preset]").forEach((btn) => {
+          btn.addEventListener("click", () => applyOverviewPreset(btn.getAttribute("data-ov-preset")));
+        });
+        document.getElementById("ovAllTimeBtn").addEventListener("click", () => {
+          document.getElementById("ovFromDateInput").value = "";
+          document.getElementById("ovToDateInput").value = "";
+          highlightOverviewPresetBtn("all");
+          renderManagerOverview();
+        });
+        attachDDMMYYYYMask(document.getElementById("ovFromDateInput"), () => { highlightOverviewPresetBtn(""); renderManagerOverview(); });
+        attachDDMMYYYYMask(document.getElementById("ovToDateInput"), () => { highlightOverviewPresetBtn(""); renderManagerOverview(); });
+        document.getElementById("mgrExportOverviewCsvBtn").addEventListener("click", () => {
+          const fromVal = (document.getElementById("ovFromDateInput") || {}).value || "Start";
+          const toVal = (document.getElementById("ovToDateInput") || {}).value || "Today";
+          const rows = [
+            [state.businessName || "Shanti Kangan Hall", "Overview Summary"],
+            ["Period", `${fromVal} to ${toVal}`],
+            [],
+            ["Metric", "Value"],
+            ["Total Sales", document.getElementById("mgrKpiSales").textContent],
+            ["COGS (75%)", document.getElementById("mgrKpiCogs").textContent],
+            ["Gross Profit (25%)", document.getElementById("mgrKpiGrossProfit").textContent],
+            ["Total Commission", document.getElementById("mgrKpiCom").textContent],
+            ["Total Expenses", document.getElementById("mgrKpiExpenses").textContent],
+            ["Net Profit", document.getElementById("mgrKpiNetProfit").textContent],
+            ["Cash A/C Balance", document.getElementById("mgrKpiCashBal").textContent],
+            ["Online A/C Balance", document.getElementById("mgrKpiOnlineBal").textContent]
+          ];
+          const csvStr = rows.map((r) => r.map((c) => `"${String(c == null ? "" : c).replace(/"/g, '""')}"`).join(",")).join("\r\n");
+          const blob = new Blob(["\uFEFF" + csvStr], { type: "text/csv;charset=utf-8;" });
+          const a = document.createElement("a");
+          a.href = URL.createObjectURL(blob);
+          a.download = `SKH-Overview-${formatBackupDateTag(new Date())}.csv`;
+          a.click();
+          showToast("Overview CSV downloaded ✓");
+        });
 
         // Manager Other Shops Form
         document.getElementById("newOtherShopPhoneInput").addEventListener("input", (e) => { e.target.value = e.target.value.replace(/\D/g, "").slice(0, 10); });
@@ -6608,14 +6891,9 @@
           renderMgrOtherShopsTab(); showToast(`Other shop "${name}" saved ✓`);
         });
 
-        // Vendor 4-Page Sub-Navigation, Quick Range Filters & Forms
+        // Vendor 4-Page Sub-Navigation & Forms
         document.querySelectorAll("[data-vnd-page]").forEach((btn) => btn.addEventListener("click", () => switchVendorSubPage(btn.getAttribute("data-vnd-page"))));
         document.querySelectorAll("[data-vnd-jump]").forEach((btn) => btn.addEventListener("click", () => switchVendorSubPage(btn.getAttribute("data-vnd-jump"))));
-        document.querySelectorAll("[data-vnd-preset]").forEach((btn) => {
-          btn.addEventListener("click", () => applyQuickDateRangeToInputs(btn.getAttribute("data-vnd-preset"), "vndFromDateInput", "vndToDateInput", renderVendorDashboard));
-        });
-        attachDDMMYYYYMask(document.getElementById("vndFromDateInput"), renderVendorDashboard);
-        attachDDMMYYYYMask(document.getElementById("vndToDateInput"), renderVendorDashboard);
         document.getElementById("vndShopFilterSelect").addEventListener("change", renderVendorDashboard);
         document.getElementById("v1PhoneInput").addEventListener("input", (e) => { e.target.value = e.target.value.replace(/\D/g, "").slice(0, 10); });
         document.getElementById("vndPage1Form").addEventListener("submit", (e) => {
@@ -6721,11 +6999,6 @@
         });
 
         attachDDMMYYYYMask(document.getElementById("v3DateInput"));
-        attachDDMMYYYYMask(document.getElementById("v3FromDateInput"), updateV3DueAutofill);
-        attachDDMMYYYYMask(document.getElementById("v3ToDateInput"), updateV3DueAutofill);
-        document.querySelectorAll("[data-v3-preset]").forEach((btn) => {
-          btn.addEventListener("click", () => applyQuickDateRangeToInputs(btn.getAttribute("data-v3-preset"), "v3FromDateInput", "v3ToDateInput", updateV3DueAutofill));
-        });
         document.getElementById("v3ShopSelect").addEventListener("change", updateV3DueAutofill);
         document.getElementById("v3PhotoInput").addEventListener("change", (e) => {
           readImageCompressed(e.target.files[0], (url) => {
@@ -6783,21 +7056,7 @@
           try { window.open(waUrl, "_blank"); } catch (err) {}
         });
 
-        // Cash & Online A/C Date Range & Quick Presets
-        document.querySelectorAll("[data-co-preset]").forEach((btn) => {
-          btn.addEventListener("click", () => applyQuickDateRangeToInputs(btn.getAttribute("data-co-preset"), "coFromDateInput", "coToDateInput", renderCashOnlineTab));
-        });
-        attachDDMMYYYYMask(document.getElementById("coFromDateInput"), renderCashOnlineTab);
-        attachDDMMYYYYMask(document.getElementById("coToDateInput"), renderCashOnlineTab);
-
-        // Expenses Date Range & Quick Presets
-        document.querySelectorAll("[data-exp-preset]").forEach((btn) => {
-          btn.addEventListener("click", () => applyQuickDateRangeToInputs(btn.getAttribute("data-exp-preset"), "expFromDateInput", "expToDateInput", renderExpensesTab));
-        });
-        attachDDMMYYYYMask(document.getElementById("expFromDateInput"), renderExpensesTab);
-        attachDDMMYYYYMask(document.getElementById("expToDateInput"), renderExpensesTab);
-
-        // Expenses & Business Reports
+        // Expenses & Business Reports (All Reports Under One Roof + PDF & CSV Download)
         attachDDMMYYYYMask(document.getElementById("accDateInput"));
         document.getElementById("accAddEntryForm").addEventListener("submit", (e) => {
           e.preventDefault();
@@ -6824,25 +7083,18 @@
         document.getElementById("vypReportTypeSelect").addEventListener("change", renderBusinessReportsTab);
         attachDDMMYYYYMask(document.getElementById("vypFromDateInput"), renderBusinessReportsTab);
         attachDDMMYYYYMask(document.getElementById("vypToDateInput"), renderBusinessReportsTab);
+        document.querySelectorAll("[data-vyp-preset]").forEach((btn) => {
+          btn.addEventListener("click", () => applyBusinessReportPreset(btn.getAttribute("data-vyp-preset")));
+        });
         document.getElementById("vypAllTimeBtn").addEventListener("click", () => {
           document.getElementById("vypFromDateInput").value = "";
           document.getElementById("vypToDateInput").value = "";
           renderBusinessReportsTab();
         });
+        document.getElementById("vypExportPdfBtn").addEventListener("click", downloadCurrentBusinessReportPdf);
+        document.getElementById("vypExportCsvBtn").addEventListener("click", downloadCurrentBusinessReportCsv);
 
-        // Attendance Tab Events (From Date -> To Date + Quick Presets + Manual Override)
-        document.querySelectorAll("[data-att-preset]").forEach((btn) => {
-          btn.addEventListener("click", () => applyAttendancePresetRange(btn.getAttribute("data-att-preset")));
-        });
-        attachDDMMYYYYMask(document.getElementById("attFromDateInput"), renderAttendanceTab);
-        attachDDMMYYYYMask(document.getElementById("attToDateInput"), () => {
-          const toKey = parseDDMMYYYYToDateKey(document.getElementById("attToDateInput").value);
-          const statusInp = document.getElementById("attDateCheckInput");
-          if (toKey && toKey.length === 10 && statusInp) {
-            statusInp.value = formatDateKeyToDDMMYYYY(toKey);
-          }
-          renderAttendanceTab();
-        });
+        // Attendance Tab Events
         attachDDMMYYYYMask(document.getElementById("attDateCheckInput"), renderAttendanceTab);
 
         document.getElementById("attExportCsvBtn").addEventListener("click", () => {
@@ -6904,26 +7156,7 @@
           saveState(); renderStaffHubTab(); showToast("Staff details & daily wages saved ✓");
         });
 
-        attachDDMMYYYYMask(document.getElementById("staffGraphFromInput"), renderStaffHubTab);
-        attachDDMMYYYYMask(document.getElementById("staffGraphToInput"), renderStaffHubTab);
-        document.getElementById("staffGraphTodayBtn").addEventListener("click", () => {
-          const tStr = formatDisplayDate(new Date());
-          document.getElementById("staffGraphFromInput").value = tStr;
-          document.getElementById("staffGraphToInput").value = tStr;
-          renderStaffHubTab();
-        });
-        document.getElementById("staffGraphMonthBtn").addEventListener("click", () => {
-          const now = new Date();
-          const fKey = `${now.getFullYear()}-${String(now.getMonth() + 1).padStart(2, "0")}-01`;
-          document.getElementById("staffGraphFromInput").value = formatDateKeyToDDMMYYYY(fKey);
-          document.getElementById("staffGraphToInput").value = formatDisplayDate(now);
-          renderStaffHubTab();
-        });
-        document.getElementById("staffGraphAllBtn").addEventListener("click", () => {
-          document.getElementById("staffGraphFromInput").value = "";
-          document.getElementById("staffGraphToInput").value = "";
-          renderStaffHubTab();
-        });
+
 
         // Settings, Google Drive Two-Way Sync, JSON Backup & Portable HTML Export
         document.getElementById("mgrSavePosSettingsBtn").addEventListener("click", () => {
@@ -7069,8 +7302,13 @@
         updateCloudSyncBadge();
         showFrontScreen();
 
+        // Register Service Worker so GitHub Pages opens 100% offline during power/internet cuts
+        if ("serviceWorker" in navigator && (window.location.protocol === "https:" || window.location.hostname === "localhost" || window.location.hostname === "127.0.0.1")) {
+          navigator.serviceWorker.register("./sw.js").catch(() => {});
+        }
+
         // Pull from hardcoded Google Drive URL immediately on startup (never overwrites cloud with empty local state)
-        if (state.cloudSyncUrl && state.cloudSyncUrl.trim()) {
+        if (state.cloudSyncUrl && state.cloudSyncUrl.trim() && navigator.onLine !== false) {
           syncWithGoogleDrive(false, false);
         }
 
