@@ -1711,28 +1711,18 @@
 
       <!-- TAB 1: OVERVIEW -->
       <div id="mgrTabOverview" style="display:flex; flex-direction:column; gap:14px;">
-        <div class="mgr-period-card" style="background:#fffbeb; border-color:#fde68a;">
-          <div style="display:flex; flex-wrap:wrap; gap:6px; align-items:center; margin-bottom:9px;">
-            <span style="font-size:0.74rem; font-weight:900; color:#92400e;">PERIOD:</span>
-            <button type="button" class="mini-btn" data-ov-preset="today" style="background:#1e3a8a; border-color:#1e3a8a; color:#ffffff;">Today</button>
-            <button type="button" class="mini-btn" data-ov-preset="yesterday" style="background:#ffffff; border-color:#fcd34d; color:#92400e;">Yesterday</button>
-            <button type="button" class="mini-btn" data-ov-preset="week" style="background:#ffffff; border-color:#fcd34d; color:#92400e;">This Week (Weekly)</button>
-            <button type="button" class="mini-btn" data-ov-preset="month" style="background:#ffffff; border-color:#fcd34d; color:#92400e;">This Month (Monthly)</button>
-            <button type="button" class="mini-btn" data-ov-preset="quarter" style="background:#ffffff; border-color:#fcd34d; color:#92400e;">Quarterly</button>
-            <button type="button" class="mini-btn" id="ovAllTimeBtn" style="background:#ffffff; border-color:#fcd34d; color:#92400e;">All Time</button>
-          </div>
-          <div style="display:flex; flex-wrap:wrap; gap:8px; align-items:center; justify-content:space-between;">
-            <div style="display:flex; flex-wrap:wrap; gap:8px; align-items:center;">
-              <div class="mgr-filter-group">
-                <label for="ovFromDateInput">From Date:</label>
-                <input type="text" id="ovFromDateInput" placeholder="dd-mm-yyyy" maxlength="10" inputmode="numeric" style="width:108px; text-align:center;" />
-              </div>
-              <div class="mgr-filter-group">
-                <label for="ovToDateInput">To Date:</label>
-                <input type="text" id="ovToDateInput" placeholder="dd-mm-yyyy" maxlength="10" inputmode="numeric" style="width:108px; text-align:center;" />
-              </div>
-            </div>
-            <button type="button" class="mini-btn" id="mgrExportOverviewCsvBtn" style="background:#dcfce7; color:#15803d; border-color:#86efac; padding:8px 12px;">⬇ CSV</button>
+        <div class="mgr-period-card">
+          <label for="mgrPeriodModeSelect" class="mgr-period-label">PERIOD FILTER</label>
+          <div class="mgr-period-row">
+            <select id="mgrPeriodModeSelect" class="mgr-period-select">
+              <option value="today">Today</option>
+              <option value="date">Specific Date</option>
+              <option value="month">This Month</option>
+              <option value="all">All Time (3 Years)</option>
+            </select>
+            <input type="text" id="mgrDateInput" class="form-control hidden" placeholder="dd-mm-yyyy" maxlength="10" inputmode="numeric" style="width:125px;" />
+            <input type="month" id="mgrMonthInput" class="form-control hidden" style="width:155px;" />
+            <button type="button" class="mini-btn" id="mgrExportOverviewCsvBtn" style="background:#dcfce7; color:#15803d; border-color:#86efac; padding:9px 11px;">⬇ CSV</button>
           </div>
         </div>
 
@@ -3478,7 +3468,6 @@
         pruneExpiredThreeYearData(state);
         writeStorage(state, false);
         updateStorageStatusLabel();
-        updateNetworkStatusUI();
         if (!skipCloudPush && state.cloudSyncUrl && state.cloudSyncUrl.trim()) {
           if (cloudPushDebounceTimer) clearTimeout(cloudPushDebounceTimer);
           cloudPushDebounceTimer = setTimeout(() => syncWithGoogleDrive(false, true), 1200);
@@ -3532,14 +3521,8 @@
         const pill = document.getElementById("networkStatusPill");
         if (!pill) return;
         const isOnline = typeof navigator !== "undefined" ? navigator.onLine !== false : true;
-        const unsyncedCount = (state.savedBills || []).filter((b) => Number(b.createdAt || 0) > Number(state.lastCloudSyncAt || 0)).length;
-        if (isOnline) {
-          pill.textContent = "● Online";
-          pill.classList.remove("offline");
-        } else {
-          pill.textContent = unsyncedCount > 0 ? `● Offline (${unsyncedCount} queued)` : "● Offline Ready";
-          pill.classList.add("offline");
-        }
+        pill.textContent = isOnline ? "● Online" : "● Offline Ready";
+        pill.classList.toggle("offline", !isOnline);
       }
 
       /* =====================================================================
@@ -4523,9 +4506,9 @@
         document.getElementById("otherShopWorkspace").classList.add("hidden");
         document.getElementById("managerDashboardSection").classList.remove("hidden");
 
-        const todayDisp = formatDisplayDate(new Date());
-        document.getElementById("ovFromDateInput").value = todayDisp;
-        document.getElementById("ovToDateInput").value = todayDisp;
+        document.getElementById("mgrPeriodModeSelect").value = "today";
+        document.getElementById("mgrDateInput").value = formatDisplayDate(new Date());
+        document.getElementById("mgrMonthInput").value = getMonthKey(new Date());
         document.getElementById("mgrBillStaffFilter").innerHTML = `<option value="ALL">All Staff</option>` + state.staff.map((s) => `<option value="${escapeHtml(s.id)}">${escapeHtml(s.name)}</option>`).join("");
 
         switchManagerTab("overview");
@@ -4569,72 +4552,20 @@
         }
       }
 
-      let activeOverviewPreset = "today";
-
-      function highlightOverviewPresetBtn(presetName) {
-        activeOverviewPreset = presetName || "";
-        document.querySelectorAll("[data-ov-preset]").forEach((b) => {
-          const isAct = b.getAttribute("data-ov-preset") === activeOverviewPreset;
-          b.style.background = isAct ? "#1e3a8a" : "#ffffff";
-          b.style.borderColor = isAct ? "#1e3a8a" : "#fcd34d";
-          b.style.color = isAct ? "#ffffff" : "#92400e";
-        });
-        const allBtn = document.getElementById("ovAllTimeBtn");
-        if (allBtn) {
-          const isAll = activeOverviewPreset === "all";
-          allBtn.style.background = isAll ? "#1e3a8a" : "#ffffff";
-          allBtn.style.borderColor = isAll ? "#1e3a8a" : "#fcd34d";
-          allBtn.style.color = isAll ? "#ffffff" : "#92400e";
-        }
-      }
-
-      function applyOverviewPreset(preset) {
-        const now = new Date();
-        const todayKey = getTodayKey(now);
-        const fInp = document.getElementById("ovFromDateInput");
-        const tInp = document.getElementById("ovToDateInput");
-        if (!fInp || !tInp) return;
-
-        let fromKey = todayKey;
-        let toKey = todayKey;
-        if (preset === "yesterday") {
-          const yKey = addDaysToDateKey(todayKey, -1);
-          fromKey = yKey;
-          toKey = yKey;
-        } else if (preset === "week") {
-          const dayOfWeek = now.getDay();
-          const diffToMon = dayOfWeek === 0 ? 6 : dayOfWeek - 1;
-          const mon = new Date(now.getFullYear(), now.getMonth(), now.getDate() - diffToMon);
-          fromKey = getTodayKey(mon);
-        } else if (preset === "month") {
-          fromKey = `${now.getFullYear()}-${String(now.getMonth() + 1).padStart(2, "0")}-01`;
-        } else if (preset === "quarter") {
-          const qStartMonth = Math.floor(now.getMonth() / 3) * 3;
-          fromKey = `${now.getFullYear()}-${String(qStartMonth + 1).padStart(2, "0")}-01`;
-        }
-        fInp.value = formatDateKeyToDDMMYYYY(fromKey);
-        tInp.value = formatDateKeyToDDMMYYYY(toKey);
-        highlightOverviewPresetBtn(preset);
-        renderManagerOverview();
-      }
-
       function filterByPeriod(dateKey) {
-        let fromKey = parseDDMMYYYYToDateKey((document.getElementById("ovFromDateInput") || {}).value || "");
-        let toKey = parseDDMMYYYYToDateKey((document.getElementById("ovToDateInput") || {}).value || "");
-        if (fromKey && toKey && fromKey > toKey) {
-          const tmp = fromKey; fromKey = toKey; toKey = tmp;
-        }
-        if (fromKey && dateKey < fromKey) return false;
-        if (toKey && dateKey > toKey) return false;
+        const mode = document.getElementById("mgrPeriodModeSelect").value || "today";
+        const todayKey = getTodayKey();
+        if (mode === "today") return dateKey === todayKey;
+        if (mode === "date") return dateKey === (parseDDMMYYYYToDateKey(document.getElementById("mgrDateInput").value) || todayKey);
+        if (mode === "month") return String(dateKey || "").startsWith(document.getElementById("mgrMonthInput").value || getMonthKey());
         return true;
       }
 
       function renderManagerOverview() {
-        const fromKey = parseDDMMYYYYToDateKey((document.getElementById("ovFromDateInput") || {}).value || "");
-        const toKey = parseDDMMYYYYToDateKey((document.getElementById("ovToDateInput") || {}).value || "");
-        const todayKey = getTodayKey();
-        const isTodayOnly = fromKey === todayKey && toKey === todayKey;
-        document.getElementById("kpiSalesLabel").textContent = isTodayOnly ? "TODAY'S TOTAL SALES" : "PERIOD TOTAL SALES";
+        const mode = document.getElementById("mgrPeriodModeSelect").value || "today";
+        document.getElementById("mgrDateInput").classList.toggle("hidden", mode !== "date");
+        document.getElementById("mgrMonthInput").classList.toggle("hidden", mode !== "month");
+        document.getElementById("kpiSalesLabel").textContent = mode === "today" ? "TODAY'S TOTAL SALES" : "PERIOD TOTAL SALES";
 
         let totalSales = 0, totalBills = 0, totalCom = 0, cashSales = 0, onlineSales = 0;
         const staffAgg = {};
@@ -6835,42 +6766,9 @@
 
         // Manager Dashboard 3x3 Nav & Filters
         document.querySelectorAll("[data-mgr-tab]").forEach((btn) => btn.addEventListener("click", () => switchManagerTab(btn.getAttribute("data-mgr-tab"))));
-        document.querySelectorAll("[data-ov-preset]").forEach((btn) => {
-          btn.addEventListener("click", () => applyOverviewPreset(btn.getAttribute("data-ov-preset")));
-        });
-        document.getElementById("ovAllTimeBtn").addEventListener("click", () => {
-          document.getElementById("ovFromDateInput").value = "";
-          document.getElementById("ovToDateInput").value = "";
-          highlightOverviewPresetBtn("all");
-          renderManagerOverview();
-        });
-        attachDDMMYYYYMask(document.getElementById("ovFromDateInput"), () => { highlightOverviewPresetBtn(""); renderManagerOverview(); });
-        attachDDMMYYYYMask(document.getElementById("ovToDateInput"), () => { highlightOverviewPresetBtn(""); renderManagerOverview(); });
-        document.getElementById("mgrExportOverviewCsvBtn").addEventListener("click", () => {
-          const fromVal = (document.getElementById("ovFromDateInput") || {}).value || "Start";
-          const toVal = (document.getElementById("ovToDateInput") || {}).value || "Today";
-          const rows = [
-            [state.businessName || "Shanti Kangan Hall", "Overview Summary"],
-            ["Period", `${fromVal} to ${toVal}`],
-            [],
-            ["Metric", "Value"],
-            ["Total Sales", document.getElementById("mgrKpiSales").textContent],
-            ["COGS (75%)", document.getElementById("mgrKpiCogs").textContent],
-            ["Gross Profit (25%)", document.getElementById("mgrKpiGrossProfit").textContent],
-            ["Total Commission", document.getElementById("mgrKpiCom").textContent],
-            ["Total Expenses", document.getElementById("mgrKpiExpenses").textContent],
-            ["Net Profit", document.getElementById("mgrKpiNetProfit").textContent],
-            ["Cash A/C Balance", document.getElementById("mgrKpiCashBal").textContent],
-            ["Online A/C Balance", document.getElementById("mgrKpiOnlineBal").textContent]
-          ];
-          const csvStr = rows.map((r) => r.map((c) => `"${String(c == null ? "" : c).replace(/"/g, '""')}"`).join(",")).join("\r\n");
-          const blob = new Blob(["\uFEFF" + csvStr], { type: "text/csv;charset=utf-8;" });
-          const a = document.createElement("a");
-          a.href = URL.createObjectURL(blob);
-          a.download = `SKH-Overview-${formatBackupDateTag(new Date())}.csv`;
-          a.click();
-          showToast("Overview CSV downloaded ✓");
-        });
+        document.getElementById("mgrPeriodModeSelect").addEventListener("change", renderManagerOverview);
+        attachDDMMYYYYMask(document.getElementById("mgrDateInput"), renderManagerOverview);
+        document.getElementById("mgrMonthInput").addEventListener("change", renderManagerOverview);
 
         // Manager Other Shops Form
         document.getElementById("newOtherShopPhoneInput").addEventListener("input", (e) => { e.target.value = e.target.value.replace(/\D/g, "").slice(0, 10); });
@@ -7302,13 +7200,8 @@
         updateCloudSyncBadge();
         showFrontScreen();
 
-        // Register Service Worker so GitHub Pages opens 100% offline during power/internet cuts
-        if ("serviceWorker" in navigator && (window.location.protocol === "https:" || window.location.hostname === "localhost" || window.location.hostname === "127.0.0.1")) {
-          navigator.serviceWorker.register("./sw.js").catch(() => {});
-        }
-
         // Pull from hardcoded Google Drive URL immediately on startup (never overwrites cloud with empty local state)
-        if (state.cloudSyncUrl && state.cloudSyncUrl.trim() && navigator.onLine !== false) {
+        if (state.cloudSyncUrl && state.cloudSyncUrl.trim()) {
           syncWithGoogleDrive(false, false);
         }
 
