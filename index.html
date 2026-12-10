@@ -1711,18 +1711,30 @@
 
       <!-- TAB 1: OVERVIEW -->
       <div id="mgrTabOverview" style="display:flex; flex-direction:column; gap:14px;">
-        <div class="mgr-period-card">
-          <label for="mgrPeriodModeSelect" class="mgr-period-label">PERIOD FILTER</label>
-          <div class="mgr-period-row">
-            <select id="mgrPeriodModeSelect" class="mgr-period-select">
-              <option value="today">Today</option>
-              <option value="date">Specific Date</option>
-              <option value="month">This Month</option>
-              <option value="all">All Time (3 Years)</option>
-            </select>
-            <input type="text" id="mgrDateInput" class="form-control hidden" placeholder="dd-mm-yyyy" maxlength="10" inputmode="numeric" style="width:125px;" />
-            <input type="month" id="mgrMonthInput" class="form-control hidden" style="width:155px;" />
-            <button type="button" class="mini-btn" id="mgrExportOverviewCsvBtn" style="background:#dcfce7; color:#15803d; border-color:#86efac; padding:9px 11px;">⬇ CSV</button>
+        <div class="mgr-period-card" style="background:#fffbeb; border-color:#fde68a;">
+          <div style="display:flex; flex-wrap:wrap; gap:8px; align-items:center; justify-content:space-between;">
+            <div style="display:flex; flex-wrap:wrap; gap:8px; align-items:center; flex:1;">
+              <div class="mgr-filter-group">
+                <label for="ovPeriodSelect">Period:</label>
+                <select id="ovPeriodSelect" style="font-weight:900; color:#0f172a; padding:7px 10px; border-color:#fcd34d; background:#ffffff;">
+                  <option value="today" selected>Today</option>
+                  <option value="yesterday">Yesterday</option>
+                  <option value="week">This Week (Weekly)</option>
+                  <option value="month">This Month (Monthly)</option>
+                  <option value="quarter">Quarterly</option>
+                  <option value="all">All Time</option>
+                </select>
+              </div>
+              <div class="mgr-filter-group">
+                <label for="ovFromDateInput">From Date:</label>
+                <input type="text" id="ovFromDateInput" placeholder="dd-mm-yyyy" maxlength="10" inputmode="numeric" style="width:108px; text-align:center;" />
+              </div>
+              <div class="mgr-filter-group">
+                <label for="ovToDateInput">To Date:</label>
+                <input type="text" id="ovToDateInput" placeholder="dd-mm-yyyy" maxlength="10" inputmode="numeric" style="width:108px; text-align:center;" />
+              </div>
+            </div>
+            <button type="button" class="mini-btn" id="mgrExportOverviewCsvBtn" style="background:#dcfce7; color:#15803d; border-color:#86efac; padding:8px 12px;">⬇ CSV</button>
           </div>
         </div>
 
@@ -2257,17 +2269,18 @@
             </select>
           </div>
 
-          <div style="display:flex; flex-wrap:wrap; gap:6px; align-items:center;">
-            <span style="font-size:0.74rem; font-weight:900; color:#92400e;">PERIOD:</span>
-            <button type="button" class="mini-btn" data-vyp-preset="today" style="background:#ffffff; border-color:#fcd34d; color:#92400e;">Today</button>
-            <button type="button" class="mini-btn" data-vyp-preset="yesterday" style="background:#ffffff; border-color:#fcd34d; color:#92400e;">Yesterday</button>
-            <button type="button" class="mini-btn" data-vyp-preset="week" style="background:#ffffff; border-color:#fcd34d; color:#92400e;">This Week (Weekly)</button>
-            <button type="button" class="mini-btn" data-vyp-preset="month" style="background:#ffffff; border-color:#fcd34d; color:#92400e;">This Month (Monthly)</button>
-            <button type="button" class="mini-btn" data-vyp-preset="quarter" style="background:#ffffff; border-color:#fcd34d; color:#92400e;">Quarterly</button>
-            <button type="button" class="mini-btn" id="vypAllTimeBtn" style="background:#ffffff; border-color:#fcd34d; color:#92400e;">All Time</button>
-          </div>
-
           <div style="display:flex; flex-wrap:wrap; gap:8px; align-items:center;">
+            <div class="mgr-filter-group">
+              <label for="vypPeriodSelect">Period:</label>
+              <select id="vypPeriodSelect" style="font-weight:900; color:#0f172a; padding:7px 10px; border-color:#fcd34d; background:#ffffff;">
+                <option value="today" selected>Today</option>
+                <option value="yesterday">Yesterday</option>
+                <option value="week">This Week (Weekly)</option>
+                <option value="month">This Month (Monthly)</option>
+                <option value="quarter">Quarterly</option>
+                <option value="all">All Time</option>
+              </select>
+            </div>
             <div class="mgr-filter-group">
               <label for="vypFromDateInput">From Date:</label>
               <input type="text" id="vypFromDateInput" placeholder="dd-mm-yyyy" maxlength="10" inputmode="numeric" style="width:108px; text-align:center;" />
@@ -3468,6 +3481,7 @@
         pruneExpiredThreeYearData(state);
         writeStorage(state, false);
         updateStorageStatusLabel();
+        updateNetworkStatusUI();
         if (!skipCloudPush && state.cloudSyncUrl && state.cloudSyncUrl.trim()) {
           if (cloudPushDebounceTimer) clearTimeout(cloudPushDebounceTimer);
           cloudPushDebounceTimer = setTimeout(() => syncWithGoogleDrive(false, true), 1200);
@@ -3521,8 +3535,14 @@
         const pill = document.getElementById("networkStatusPill");
         if (!pill) return;
         const isOnline = typeof navigator !== "undefined" ? navigator.onLine !== false : true;
-        pill.textContent = isOnline ? "● Online" : "● Offline Ready";
-        pill.classList.toggle("offline", !isOnline);
+        const unsyncedCount = (state.savedBills || []).filter((b) => Number(b.createdAt || 0) > Number(state.lastCloudSyncAt || 0)).length;
+        if (isOnline) {
+          pill.textContent = "● Online";
+          pill.classList.remove("offline");
+        } else {
+          pill.textContent = unsyncedCount > 0 ? `● Offline (${unsyncedCount} queued)` : "● Offline Ready";
+          pill.classList.add("offline");
+        }
       }
 
       /* =====================================================================
@@ -4506,9 +4526,9 @@
         document.getElementById("otherShopWorkspace").classList.add("hidden");
         document.getElementById("managerDashboardSection").classList.remove("hidden");
 
-        document.getElementById("mgrPeriodModeSelect").value = "today";
-        document.getElementById("mgrDateInput").value = formatDisplayDate(new Date());
-        document.getElementById("mgrMonthInput").value = getMonthKey(new Date());
+        const todayDisp = formatDisplayDate(new Date());
+        document.getElementById("ovFromDateInput").value = todayDisp;
+        document.getElementById("ovToDateInput").value = todayDisp;
         document.getElementById("mgrBillStaffFilter").innerHTML = `<option value="ALL">All Staff</option>` + state.staff.map((s) => `<option value="${escapeHtml(s.id)}">${escapeHtml(s.name)}</option>`).join("");
 
         switchManagerTab("overview");
@@ -4552,20 +4572,59 @@
         }
       }
 
+      function applyOverviewPreset(preset) {
+        const now = new Date();
+        const todayKey = getTodayKey(now);
+        const fInp = document.getElementById("ovFromDateInput");
+        const tInp = document.getElementById("ovToDateInput");
+        if (!fInp || !tInp) return;
+
+        if (preset === "all") {
+          fInp.value = "";
+          tInp.value = "";
+          renderManagerOverview();
+          return;
+        }
+
+        let fromKey = todayKey;
+        let toKey = todayKey;
+        if (preset === "yesterday") {
+          const yKey = addDaysToDateKey(todayKey, -1);
+          fromKey = yKey;
+          toKey = yKey;
+        } else if (preset === "week") {
+          const dayOfWeek = now.getDay();
+          const diffToMon = dayOfWeek === 0 ? 6 : dayOfWeek - 1;
+          const mon = new Date(now.getFullYear(), now.getMonth(), now.getDate() - diffToMon);
+          fromKey = getTodayKey(mon);
+        } else if (preset === "month") {
+          fromKey = `${now.getFullYear()}-${String(now.getMonth() + 1).padStart(2, "0")}-01`;
+        } else if (preset === "quarter") {
+          const qStartMonth = Math.floor(now.getMonth() / 3) * 3;
+          fromKey = `${now.getFullYear()}-${String(qStartMonth + 1).padStart(2, "0")}-01`;
+        }
+        fInp.value = formatDateKeyToDDMMYYYY(fromKey);
+        tInp.value = formatDateKeyToDDMMYYYY(toKey);
+        renderManagerOverview();
+      }
+
       function filterByPeriod(dateKey) {
-        const mode = document.getElementById("mgrPeriodModeSelect").value || "today";
-        const todayKey = getTodayKey();
-        if (mode === "today") return dateKey === todayKey;
-        if (mode === "date") return dateKey === (parseDDMMYYYYToDateKey(document.getElementById("mgrDateInput").value) || todayKey);
-        if (mode === "month") return String(dateKey || "").startsWith(document.getElementById("mgrMonthInput").value || getMonthKey());
+        let fromKey = parseDDMMYYYYToDateKey((document.getElementById("ovFromDateInput") || {}).value || "");
+        let toKey = parseDDMMYYYYToDateKey((document.getElementById("ovToDateInput") || {}).value || "");
+        if (fromKey && toKey && fromKey > toKey) {
+          const tmp = fromKey; fromKey = toKey; toKey = tmp;
+        }
+        if (fromKey && dateKey < fromKey) return false;
+        if (toKey && dateKey > toKey) return false;
         return true;
       }
 
       function renderManagerOverview() {
-        const mode = document.getElementById("mgrPeriodModeSelect").value || "today";
-        document.getElementById("mgrDateInput").classList.toggle("hidden", mode !== "date");
-        document.getElementById("mgrMonthInput").classList.toggle("hidden", mode !== "month");
-        document.getElementById("kpiSalesLabel").textContent = mode === "today" ? "TODAY'S TOTAL SALES" : "PERIOD TOTAL SALES";
+        const fromKey = parseDDMMYYYYToDateKey((document.getElementById("ovFromDateInput") || {}).value || "");
+        const toKey = parseDDMMYYYYToDateKey((document.getElementById("ovToDateInput") || {}).value || "");
+        const todayKey = getTodayKey();
+        const isTodayOnly = fromKey === todayKey && toKey === todayKey;
+        document.getElementById("kpiSalesLabel").textContent = isTodayOnly ? "TODAY'S TOTAL SALES" : "PERIOD TOTAL SALES";
 
         let totalSales = 0, totalBills = 0, totalCom = 0, cashSales = 0, onlineSales = 0;
         const staffAgg = {};
@@ -4615,7 +4674,6 @@
         document.getElementById("mgrKpiOnlineBal").textContent = formatMoney(onlineSales - onlineOut);
         document.getElementById("mgrKpiOnlineSub").textContent = `Period Online Sales: ${formatMoney(onlineSales)}`;
 
-        const todayKey = getTodayKey();
         let presentCount = 0;
         const tbody = document.getElementById("mgrStaffTableBody");
         tbody.innerHTML = state.staff.map((s) => {
@@ -4972,6 +5030,13 @@
         const fInp = document.getElementById("vypFromDateInput");
         const tInp = document.getElementById("vypToDateInput");
         if (!fInp || !tInp) return;
+
+        if (preset === "all") {
+          fInp.value = "";
+          tInp.value = "";
+          renderBusinessReportsTab();
+          return;
+        }
 
         let fromKey = todayKey;
         let toKey = todayKey;
@@ -6766,9 +6831,36 @@
 
         // Manager Dashboard 3x3 Nav & Filters
         document.querySelectorAll("[data-mgr-tab]").forEach((btn) => btn.addEventListener("click", () => switchManagerTab(btn.getAttribute("data-mgr-tab"))));
-        document.getElementById("mgrPeriodModeSelect").addEventListener("change", renderManagerOverview);
-        attachDDMMYYYYMask(document.getElementById("mgrDateInput"), renderManagerOverview);
-        document.getElementById("mgrMonthInput").addEventListener("change", renderManagerOverview);
+        document.getElementById("ovPeriodSelect").addEventListener("change", (e) => {
+          applyOverviewPreset(e.target.value);
+        });
+        attachDDMMYYYYMask(document.getElementById("ovFromDateInput"), renderManagerOverview);
+        attachDDMMYYYYMask(document.getElementById("ovToDateInput"), renderManagerOverview);
+        document.getElementById("mgrExportOverviewCsvBtn").addEventListener("click", () => {
+          const fromVal = (document.getElementById("ovFromDateInput") || {}).value || "Start";
+          const toVal = (document.getElementById("ovToDateInput") || {}).value || "Today";
+          const rows = [
+            [state.businessName || "Shanti Kangan Hall", "Overview Summary"],
+            ["Period", `${fromVal} to ${toVal}`],
+            [],
+            ["Metric", "Value"],
+            ["Total Sales", document.getElementById("mgrKpiSales").textContent],
+            ["COGS (75%)", document.getElementById("mgrKpiCogs").textContent],
+            ["Gross Profit (25%)", document.getElementById("mgrKpiGrossProfit").textContent],
+            ["Total Commission", document.getElementById("mgrKpiCom").textContent],
+            ["Total Expenses", document.getElementById("mgrKpiExpenses").textContent],
+            ["Net Profit", document.getElementById("mgrKpiNetProfit").textContent],
+            ["Cash A/C Balance", document.getElementById("mgrKpiCashBal").textContent],
+            ["Online A/C Balance", document.getElementById("mgrKpiOnlineBal").textContent]
+          ];
+          const csvStr = rows.map((r) => r.map((c) => `"${String(c == null ? "" : c).replace(/"/g, '""')}"`).join(",")).join("\r\n");
+          const blob = new Blob(["\uFEFF" + csvStr], { type: "text/csv;charset=utf-8;" });
+          const a = document.createElement("a");
+          a.href = URL.createObjectURL(blob);
+          a.download = `SKH-Overview-${formatBackupDateTag(new Date())}.csv`;
+          a.click();
+          showToast("Overview CSV downloaded ✓");
+        });
 
         // Manager Other Shops Form
         document.getElementById("newOtherShopPhoneInput").addEventListener("input", (e) => { e.target.value = e.target.value.replace(/\D/g, "").slice(0, 10); });
@@ -6981,13 +7073,8 @@
         document.getElementById("vypReportTypeSelect").addEventListener("change", renderBusinessReportsTab);
         attachDDMMYYYYMask(document.getElementById("vypFromDateInput"), renderBusinessReportsTab);
         attachDDMMYYYYMask(document.getElementById("vypToDateInput"), renderBusinessReportsTab);
-        document.querySelectorAll("[data-vyp-preset]").forEach((btn) => {
-          btn.addEventListener("click", () => applyBusinessReportPreset(btn.getAttribute("data-vyp-preset")));
-        });
-        document.getElementById("vypAllTimeBtn").addEventListener("click", () => {
-          document.getElementById("vypFromDateInput").value = "";
-          document.getElementById("vypToDateInput").value = "";
-          renderBusinessReportsTab();
+        document.getElementById("vypPeriodSelect").addEventListener("change", (e) => {
+          applyBusinessReportPreset(e.target.value);
         });
         document.getElementById("vypExportPdfBtn").addEventListener("click", downloadCurrentBusinessReportPdf);
         document.getElementById("vypExportCsvBtn").addEventListener("click", downloadCurrentBusinessReportCsv);
@@ -7200,8 +7287,13 @@
         updateCloudSyncBadge();
         showFrontScreen();
 
+        // Register Service Worker so GitHub Pages opens 100% offline during power/internet cuts
+        if ("serviceWorker" in navigator && (window.location.protocol === "https:" || window.location.hostname === "localhost" || window.location.hostname === "127.0.0.1")) {
+          navigator.serviceWorker.register("./sw.js").catch(() => {});
+        }
+
         // Pull from hardcoded Google Drive URL immediately on startup (never overwrites cloud with empty local state)
-        if (state.cloudSyncUrl && state.cloudSyncUrl.trim()) {
+        if (state.cloudSyncUrl && state.cloudSyncUrl.trim() && navigator.onLine !== false) {
           syncWithGoogleDrive(false, false);
         }
 
